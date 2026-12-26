@@ -1,5 +1,5 @@
 /* Trucou! uso sem internet. A versão muda sozinha a cada montagem. */
-const VERSAO='trucou-723987bc49';
+const VERSAO='trucou-d15613c480';
 const ARQUIVOS=[
  "./",
  "./app.js",
@@ -31,6 +31,9 @@ const ARQUIVOS=[
  "./trucou-regras-paulista-en.png",
  "./trucou-regras-paulista-es.png",
  "./trucou-regras-paulista.png",
+ "./trucou-regras-sueca-en.png",
+ "./trucou-regras-sueca-es.png",
+ "./trucou-regras-sueca.png",
  "./trucou-regras-uruguaio-en.png",
  "./trucou-regras-uruguaio-es.png",
  "./trucou-regras-uruguaio.png",

@@ -54,7 +54,7 @@ const TX={
 'Força e sinais':['Strength and signals','Fuerza y señas'],'No paulista, toque na carta que virou, e o app mostra a manilha. Mais abaixo estão os sinais e as regras de cada truco.':['In Paulista, tap the card that was turned up and the app shows the manilha. Further down you will find the signals and rules for each truco.','En el paulista, tocá la carta que se dio vuelta y la app muestra la manilha. Más abajo están las señas y las reglas de cada truco.'],
 'Quem perder é pato':['The loser is a duck','El que pierde es pato'],'No fim da disputa, o app mostra o pato, o resumo e uma imagem para compartilhar.':['At the end of the match, the app shows the duck, the summary and an image to share.','Al final de la serie, la app muestra el pato, el resumen y una imagen para compartir.'],
 'O que achou do Trucou!?':['What do you think of Trucou!?','¿Qué te pareció Trucou!?'],'Aguarde {0} s':['Wait {0} s','Esperá {0} s'],'{0} estrela':['{0} star','{0} estrella'],'{0} estrelas':['{0} stars','{0} estrellas'],'Escolha de 1 a 5 estrelas':['Choose from 1 to 5 stars','Elegí de 1 a 5 estrellas'],'Avaliar':['Rate','Calificar'],'Zerar partida':['Reset game','Reiniciar partida'],'Modo normal':['Normal mode','Modo normal'],'Modo mesa':['Table mode','Modo mesa'],'Virar':['Flip','Girar'],'Desfazer':['Undo','Deshacer'],'Partidas ganhas':['Games won','Partidas ganadas'],'Voltar o valor da mão para {0}':['Set the hand back to {0}','Volver la mano a {0}'],
-'Ranking do grupo':['Group ranking','Ranking del grupo'],'Dupla':['Team','Pareja'],'Vitórias':['Wins','Victorias'],'Pato':['Duck','Pato'],'Compartilhar ranking':['Share ranking','Compartir ranking'],'Nenhuma disputa terminou ainda.':['No match has finished yet.','Todavía no terminó ninguna serie.'],'Cada disputa decidida entra aqui e continua guardada depois de zerar. Troque os nomes no placar para cada dupla ter a sua linha.':['Every finished match is added here and stays saved after a reset. Change the names on the scoreboard so each team has its own row.','Cada serie definida entra acá y queda guardada después de reiniciar. Cambiá los nombres en el tablero para que cada pareja tenga su fila.'],'Zerar o ranking':['Reset the ranking','Reiniciar el ranking'],'Minhas preferências':['My preferences','Mis preferencias'],'Idioma':['Language','Idioma'],'Idioma de cada truco':['Language for each truco','Idioma de cada truco'],'Lembrar minhas preferências':['Remember my preferences','Recordar mis preferencias'],'Não mostrar mais':['Do not show again','No mostrar más'],'Idioma padrão':['Default language','Idioma predeterminado'],'Configuração da partida':['Game setup','Configuración de la partida'],'Começar':['Start','Empezar'],'Resetar minhas preferências':['Reset my preferences','Restablecer mis preferencias'],'Vale para todas as disputas':['Applies to every match','Vale para todas las series'],'Somente nesta disputa':['This match only','Solo para esta serie'],'Jogadores':['Players','Jugadores'],'Corrigir e zerar':['Fix and reset','Corregir y reiniciar'],'Mantenha o botão pressionado':['Hold the button to use it','Mantené apretado el botón'],'Segure':['Hold','Mantené'],'Segure para resetar':['Hold to reset','Mantené apretado para restablecer'],'Pular configurações':['Skip setup','Saltar configuración'],'Perguntas frequentes':['Frequently asked questions','Preguntas frecuentes'],
+'Ranking do grupo':['Group ranking','Ranking del grupo'],'Dupla':['Team','Pareja'],'Vitórias':['Wins','Victorias'],'Pato':['Duck','Pato'],'Compartilhar ranking':['Share ranking','Compartir ranking'],'Nenhuma disputa terminou ainda.':['No match has finished yet.','Todavía no terminó ninguna serie.'],'Cada disputa decidida entra aqui e continua guardada depois de zerar. Troque os nomes no placar para cada dupla ter a sua linha.':['Every finished match is added here and stays saved after a reset. Change the names on the scoreboard so each team has its own row.','Cada serie definida entra acá y queda guardada después de reiniciar. Cambiá los nombres en el tablero para que cada pareja tenga su fila.'],'Zerar o ranking':['Reset the ranking','Reiniciar el ranking'],'Minhas preferências':['My preferences','Mis preferencias'],'Idioma':['Language','Idioma'],'Idioma de cada jogo':['Language for each game','Idioma de cada juego'],'Lembrar minhas preferências':['Remember my preferences','Recordar mis preferencias'],'Não mostrar mais':['Do not show again','No mostrar más'],'Idioma padrão':['Default language','Idioma predeterminado'],'Configuração da partida':['Game setup','Configuración de la partida'],'Começar':['Start','Empezar'],'Resetar minhas preferências':['Reset my preferences','Restablecer mis preferencias'],'Vale para todas as disputas':['Applies to every match','Vale para todas las series'],'Somente nesta disputa':['This match only','Solo para esta serie'],'Jogadores':['Players','Jugadores'],'Corrigir e zerar':['Fix and reset','Corregir y reiniciar'],'Mantenha o botão pressionado':['Hold the button to use it','Mantené apretado el botón'],'Segure':['Hold','Mantené'],'Segure para resetar':['Hold to reset','Mantené apretado para restablecer'],'Pular configurações':['Skip setup','Saltar configuración'],'Perguntas frequentes':['Frequently asked questions','Preguntas frecuentes'],
 'Toque em uma pergunta para ver a resposta. Troque de truco no alto da tela para ver as respostas dele.':['Tap a question to see the answer. Change the truco at the top to see its own answers.','Tocá una pregunta para ver la respuesta. Cambiá el truco arriba para ver sus respuestas.'],
 'Ficou com dúvida? Fale conosco':['Still have a question? Talk to us','¿Te quedó alguna duda? Hablanos'],
 'Envido e flor':['Envido and flor','Envido y flor'],
@@ -83,7 +83,7 @@ const TX={
 const ESPANHA={Abrí:'Abre',Acuerden:'Acordad',Acá:'Aquí',acá:'aquí',Anotá:'Anota',Cambiá:'Cambia',Dejá:'Deja',Dejámelo:'Déjamelo',Deslizá:'Desliza',Elegí:'Elige',Esperá:'Espera',Etiquetá:'Etiqueta',
 Instalá:'Instala',Mantené:'Mantén',Podés:'Puedes',Querés:'Quieres',Sacá:'Quita',Seguinos:'Síguenos',Seguí:'Sigue',Subí:'Sube',Tocalo:'Tócalo',Pegalo:'Pégalo',escribile:'escríbele',patrociná:'patrocina',abrí:'abre',Bajá:'Baja',tenés:'tienes',abrila:'ábrela',Tocá:'Toca',activás:'activas',apagá:'apaga',
 cambiá:'cambia',decí:'di',deslizá:'desliza',escribinos:'escríbenos',escribí:'escribe',escribís:'escribes',inventen:'inventad',mantené:'mantén',nadás:'nadas',restablecés:'restableces',tocá:'toca',tocás:'tocas',
-usala:'úsala',usá:'usa',apretado:'pulsado',celular:'móvil',Celular:'Móvil',puntaje:'marcador',Puntaje:'Marcador',parlante:'altavoz',cachete:'mejilla',cachetes:'mejillas',Cachetes:'Mejillas',aceptás:'aceptas',Revisá:'Revisa',Confirmá:'Confirma',confirmá:'confirma',Creá:'Crea',creá:'crea',mandá:'manda',probá:'prueba',Probá:'Prueba',Entrá:'Entra',Sumate:'Únete',volvé:'vuelve',encontrás:'encuentras',mirá:'mira',elegí:'elige',Escribí:'Escribe',Guardá:'Guarda',Usá:'Usa',Permití:'Permite',adentro:'dentro',Sacar:'Quitar',Escribinos:'Escríbenos'};
+usala:'úsala',usá:'usa',apretado:'pulsado',celular:'móvil',Celular:'Móvil',puntaje:'marcador',Puntaje:'Marcador',parlante:'altavoz',cachete:'mejilla',cachetes:'mejillas',Cachetes:'Mejillas',aceptás:'aceptas',Revisá:'Revisa',Confirmá:'Confirma',confirmá:'confirma',Creá:'Crea',creá:'crea',mandá:'manda',probá:'prueba',Probá:'Prueba',Entrá:'Entra',Sumate:'Únete',volvé:'vuelve',encontrás:'encuentras',mirá:'mira',elegí:'elige',Escribí:'Escribe',Guardá:'Guarda',Usá:'Usa',Permití:'Permite',adentro:'dentro',Sacar:'Quitar',Escribinos:'Escríbenos',Sumá:'Suma',Tréboles:'Tréboles'};
 const NOMES={pt:['Nós','Eles'],en:['We','They'],es:['Nosotros','Ellos']};
 // Verbos: [nós, eles, nome no singular]
 const VERBOS={
@@ -148,6 +148,34 @@ es:({U,T,p})=>[
 // y = truco uruguaio (muestra e peças); e = truc valenciano (22 cartas, envit e joc fora).
 // Fontes: Wikipédia em espanhol, trucouruguayo.uy, servicioti.com.uy e Ludoteka (uruguaio); regulamento publicado em fallas.com e truconline.com (valenciano).
 const REGRASX={
+s:{
+pt:({p})=>[
+['Para começar','São duas duplas, e os parceiros sentam-se frente a frente. Retire os 8, os 9, os 10 e os coringas. Ficam 40 cartas, dez para cada jogador.','Quem dá as cartas mostra uma das suas. O naipe dela é o trunfo da mão.'],
+['Força das cartas','Da mais forte para a mais fraca: A, 7, K, J, Q, 6, 5, 4, 3 e 2.','Qualquer trunfo ganha de todas as cartas dos outros naipes.'],
+['Quem ganha a vaza','Cada jogador põe uma carta na mesa. É obrigatório acompanhar o naipe da primeira. Quem não tem pode jogar qualquer carta, inclusive trunfo.','Ganha o trunfo mais alto. Sem trunfo na mesa, ganha a carta mais alta do primeiro naipe. Quem ganha começa a vaza seguinte.'],
+['Pontos das cartas','O A vale 11, o 7 vale 10, o K vale 4, o J vale 3 e a Q vale 2. As outras não valem pontos.','O baralho soma 120. Depois das dez vazas, cada dupla conta as cartas que ganhou.'],
+['Quanto vale a mão',`De 61 a 90, a dupla marca ${p(1)}. Com 91 ou mais, marca 2.`,'Ganhar todas as vazas é dar uma bandeira, que vale 4.','Com 60 a 60, ninguém marca, e a mão seguinte vale 1 a mais.'],
+['Fim da partida',`Ganha a dupla que chegar primeiro a ${p(4)}. Algumas mesas jogam até 5 ou até 10.`],
+['Renúncia','Ter carta do naipe e não acompanhar é renúncia. O comum é a dupla que errou perder a partida.','Os parceiros não podem conversar sobre as cartas nem combinar sinais.'],
+'As regras da sueca mudam de uma mesa para outra. Combinem tudo antes de começar.'],
+en:({p})=>[
+['Getting started','There are two teams, and partners sit facing each other. Take out the 8s, 9s, 10s and jokers. That leaves 40 cards, ten for each player.','The dealer shows one of their own cards. Its suit is trumps for the hand.'],
+['Strength of the cards','From strongest to weakest: A, 7, K, J, Q, 6, 5, 4, 3 and 2.','Any trump beats every card of the other suits.'],
+['Who wins the trick','Each player puts one card on the table. You must follow the suit of the first card. If you cannot, you may play any card, trumps included.','The highest trump wins. With no trumps, the highest card of the first suit wins. The winner leads the next trick.'],
+['Card points','The A is worth 11, the 7 is worth 10, the K 4, the J 3 and the Q 2. The others are worth nothing.','The deck adds up to 120. After the ten tricks, each team counts the cards it won.'],
+['What the hand is worth',`From 61 to 90, the team scores ${p(1)}. With 91 or more, it scores 2.`,'Winning every trick is called a bandeira and is worth 4.','At 60 to 60 nobody scores, and the next hand is worth 1 more.'],
+['End of the game',`The first team to reach ${p(4)} wins. Some tables play to 5 or to 10.`],
+['Reneging','Having a card of the suit and not following it is a renege. The team at fault usually loses the game.','Partners may not talk about their cards or agree on signals.'],
+'Sueca rules change from table to table. Agree on everything before you start.'],
+es:({p})=>[
+['Para empezar','Son dos parejas, y los compañeros se sientan frente a frente. Se sacan los 8, los 9, los 10 y los comodines. Quedan 40 cartas, diez para cada jugador.','Quien reparte muestra una de las suyas. El palo de esa carta es el triunfo de la mano.'],
+['Fuerza de las cartas','De la más fuerte a la más débil: A, 7, K, J, Q, 6, 5, 4, 3 y 2.','Cualquier triunfo les gana a todas las cartas de los otros palos.'],
+['Quién gana la baza','Cada jugador pone una carta en la mesa. Es obligatorio seguir el palo de la primera. Quien no tiene puede jugar cualquier carta, incluso un triunfo.','Gana el triunfo más alto. Sin triunfos en la mesa, gana la carta más alta del primer palo. Quien gana empieza la baza siguiente.'],
+['Puntos de las cartas','El A vale 11, el 7 vale 10, el K vale 4, el J vale 3 y la Q vale 2. Las demás no valen nada.','La baraja suma 120. Después de las diez bazas, cada pareja cuenta las cartas que ganó.'],
+['Cuánto vale la mano',`De 61 a 90, la pareja anota ${p(1)}. Con 91 o más, anota 2.`,'Ganar todas las bazas es hacer una bandeira, que vale 4.','Con 60 a 60 nadie anota, y la mano siguiente vale 1 más.'],
+['Fin de la partida',`Gana la pareja que llega primero a ${p(4)}. Algunas mesas juegan a 5 o a 10.`],
+['Renuncio','Tener una carta del palo y no seguirlo es renuncio. Lo común es que la pareja que se equivocó pierda la partida.','Los compañeros no pueden hablar de las cartas ni acordar señas.'],
+'Las reglas de la sueca cambian de una mesa a otra. Conviene acordar todo antes de empezar.']},
 y:{
 pt:({p})=>[
 ['Para começar','Joga-se um contra um, em duplas ou em trios, com o baralho espanhol de 40 cartas, sem os 8 e os 9. Cada jogador recebe três cartas.','Depois de distribuir, vira-se uma carta, a muestra. O naipe dela define as peças da mão.',`A partida costuma ir até ${p(40)}. Os primeiros 20 são as malas, e os últimos 20, as buenas. Algumas mesas jogam até 30.`],
@@ -227,6 +255,31 @@ es:({p,A,b})=>[
 ['¿Cómo anoto el envido en la app?',`Tocá ${b('Envido')}, ${b('Real envido')} o ${b('Falta envido')} y decí quién lo cantó. Después tocá quién ganó o quién no quiso. La app suma, y la mano sigue.`],
 ['¿Y si la pareja tiene dos flores?',`Tocá ${b('Flor')} y decí quién la cantó. Si los dos compañeros tienen flor, usá el botón de 2 flores, que suma 6. De a tres, también está el de 3 flores.`],
 ['¿Hasta cuánto va el partido?',`Suele ir a ${p(40)}, con 20 de malas y 20 de buenas. Ahora está en ${p(A)}. Se puede cambiar en el menú.`]]},
+s:{
+pt:({p,A,b})=>[
+['Quanto vale cada carta?','O A vale 11, o 7 vale 10, o K vale 4, o J vale 3 e a Q vale 2. As outras não valem pontos. O baralho inteiro soma 120.'],
+['Qual é a ordem das cartas?','Da mais forte para a mais fraca: A, 7, K, J, Q, 6, 5, 4, 3 e 2. O trunfo ganha de todos os outros naipes.'],
+['Quanto vale a mão?',`De 61 a 90 pontos nas cartas, ${p(1)}. Com 91 ou mais, 2. Bandeira vale 4.`],
+['O que é bandeira?','É ganhar as dez vazas da mão. Fazer 120 e perder uma vaza sem pontos não é bandeira e vale 2.'],
+['E se der 60 a 60?','Ninguém marca, e a mão seguinte vale 1 a mais. O app faz essa conta sozinho.'],
+['Sou obrigado a acompanhar o naipe?','Sim, se tiver carta dele. Quem não acompanha comete renúncia, e o comum é a dupla perder a partida.'],
+['Até quanto vai a partida?',`Costuma ir até ${p(4)}. Agora está em ${p(A)}. É possível alterar no menu.`]],
+en:({p,A,b})=>[
+['How much is each card worth?','The A is worth 11, the 7 is worth 10, the K 4, the J 3 and the Q 2. The others are worth nothing. The whole deck adds up to 120.'],
+['What is the order of the cards?','From strongest to weakest: A, 7, K, J, Q, 6, 5, 4, 3 and 2. Trumps beat every other suit.'],
+['How much is a hand worth?',`From 61 to 90 card points, ${p(1)}. With 91 or more, 2. A bandeira is worth 4.`],
+['What is a bandeira?','It is winning all ten tricks of the hand. Taking 120 but losing a trick with no points is not a bandeira and is worth 2.'],
+['What if it is 60 to 60?','Nobody scores, and the next hand is worth 1 more. The app works that out by itself.'],
+['Do I have to follow suit?','Yes, if you have a card of that suit. Not doing so is a renege, and the team usually loses the game.'],
+['How far does the game go?',`Usually to ${p(4)}. It is now set to ${p(A)}. You can change it in the menu.`]],
+es:({p,A,b})=>[
+['¿Cuánto vale cada carta?','El A vale 11, el 7 vale 10, el K vale 4, el J vale 3 y la Q vale 2. Las demás no valen nada. La baraja entera suma 120.'],
+['¿Cuál es el orden de las cartas?','De la más fuerte a la más débil: A, 7, K, J, Q, 6, 5, 4, 3 y 2. El triunfo les gana a todos los otros palos.'],
+['¿Cuánto vale la mano?',`De 61 a 90 puntos en las cartas, ${p(1)}. Con 91 o más, 2. La bandeira vale 4.`],
+['¿Qué es la bandeira?','Es ganar las diez bazas de la mano. Hacer 120 y perder una baza sin puntos no es bandeira y vale 2.'],
+['¿Y si salen 60 a 60?','Nadie anota, y la mano siguiente vale 1 más. La app hace esa cuenta sola.'],
+['¿Estoy obligado a seguir el palo?','Sí, si hay una carta de ese palo en la mano. No seguirlo es renuncio, y lo común es que la pareja pierda la partida.'],
+['¿Hasta cuánto va la partida?',`Suele ir a ${p(4)}. Ahora está en ${p(A)}. Se puede cambiar en el menú.`]]},
 e:{
 pt:({p,A,b})=>[
 ['Que truco é este?','É o truc valenciano, jogado com 22 cartas: do 3 ao 7 de cada naipe, o A de espadas e o A de bastos.'],
@@ -288,7 +341,7 @@ g==='p'?['O que é a manilha?','É a carta seguinte à que virou na mesa. Se vir
 ['O que quer dizer melhor de 3?',`Ganha a disputa quem vencer duas partidas primeiro. Cada troféu aceso é uma partida ganha. ${M>1?`Agora está em melhor de ${M}.`:'Agora está em uma única partida.'}`],
 ['Quem é o pato?','A dupla que perde a disputa. Toque no pato para ele grasnar.'],
 ['O que há no histórico?','As mãos da partida atual e as partidas já jogadas nesta disputa.'],
-['Como funciona o ranking?','Cada disputa decidida entra sozinha, com as vitórias e as vezes em que a dupla foi pato. Todos os trucos contam juntos.'],
+['Como funciona o ranking?','Cada disputa decidida entra sozinha, com as vitórias e as vezes em que a dupla foi pato. Todos os jogos contam juntos.'],
 ['Como guardo as vitórias na minha conta?',`Entre em ${b('Conta')} e crie um grupo, ou entre em um com o código. No placar, escolha quem joga em cada lado. No fim da disputa, a vitória vai sozinha para a conta de cada um. Basta um celular marcando. Quem não tem conta entra como convidado.`],
 ['Como coloco o nome da dupla?',`Toque no nome, em cima do placar, e escreva. O X volta ao nome original. Com quatro jogadores, ${b('Sortear duplas')}, no menu, forma as duplas; com seis, ${b('Sortear trios')} forma os trios. As iniciais entram no placar: João e Maria vira J e M. Se houver nome repetido, vai o nome completo.`],
 ['Como envio o resultado para o grupo?',`No fim da partida, toque em ${b('Compartilhar resultado')}. Dentro do ranking, use ${b('Compartilhar ranking')}.`]]],
@@ -300,7 +353,7 @@ g==='p'?['O que é a manilha?','É a carta seguinte à que virou na mesa. Se vir
 ['Preferências, idioma e voz',[
 ['Como mudo o padrão das partidas?',`No menu, toque em ${b('Minhas preferências')}. É a mesma tela que aparece ao abrir o app. Para voltar tudo ao original, segure ${b('Resetar minhas preferências')}.`],
 ['E para mudar somente esta disputa?',`Abra o menu e mude em ${b('Partida')}. A próxima disputa volta ao seu padrão.`],
-['Posso usar um idioma em cada truco?',`Pode. Escolha as bandeiras em ${b('Idioma de cada truco')}, no menu. O botão do globo troca o idioma imediatamente.`],
+['Posso usar um idioma em cada truco?',`Pode. Escolha as bandeiras em ${b('Idioma de cada jogo')}, no menu. O botão do globo troca o idioma imediatamente.`],
 ['Como tiro todo o som?','Toque no alto-falante, ao lado do cronômetro. O app inteiro fica em silêncio, mesmo depois de zerar ou de fechar. O som volta quando você tocar nele novamente, ligar no menu ou resetar as preferências.'],
 ['Como desligo a voz?',`No menu, desligue ${b('Falar os pedidos')} e ${b('Falar o placar a cada mão')}.`],
 ['O aplicativo está sem som.','Aumente o volume do celular. No iPhone, veja também se o modo silencioso está desligado.'],
@@ -345,7 +398,7 @@ g==='p'?['What is the manilha?','It is the card right after the one turned face 
 ['What does best of 3 mean?',`The first team to win two games takes the match. Each lit trophy is a game won. ${M>1?`It is now set to best of ${M}.`:'It is now set to a single game.'}`],
 ['Who is the duck?','The team that loses the match. Tap the duck to hear it quack.'],
 ['What is in the history?','The hands of the current game and the games already played in this match.'],
-['How does the ranking work?','Every finished match is added by itself, with the wins and the times each team was the duck. All trucos count together.'],
+['How does the ranking work?','Every finished match is added by itself, with the wins and the times each team was the duck. All games count together.'],
 ['How do I save wins to my account?',`Open ${b('Conta')} and create a group, or join one with its code. On the scoreboard, choose who plays on each side. At the end of the match, the win goes to each person’s account by itself. One phone keeping score is enough. People without an account join as guests.`],
 ['How do I name a team?',`Tap the name above the score and type. The X brings back the original name. With four or six players, ${b('Sortear duplas')}, in the menu, draws the teams and fills in the initials: John and Mary becomes J & M. If a name repeats, it uses the full names.`],
 ['How do I send the result to the group?',`At the end of a game, tap ${b('Compartilhar resultado')}. Inside the ranking, use ${b('Compartilhar ranking')}.`]]],
@@ -357,7 +410,7 @@ g==='p'?['What is the manilha?','It is the card right after the one turned face 
 ['Preferences, language and voice',[
 ['How do I change the default game?',`In the menu, tap ${b('Minhas preferências')}. It is the same screen shown when the app opens. To go back to the original settings, hold ${b('Resetar minhas preferências')}.`],
 ['And to change only this match?',`Open the menu and change it under ${b('Partida')}. The next match goes back to your defaults.`],
-['Can each truco have its own language?',`Yes. Pick the flags under ${b('Idioma de cada truco')} in the menu. The globe button changes the language right away.`],
+['Can each truco have its own language?',`Yes. Pick the flags under ${b('Idioma de cada jogo')} in the menu. The globe button changes the language right away.`],
 ['How do I turn off all sound?','Tap the speaker next to the timer. The whole app stays silent, even after a reset or after you close it. Sound comes back when you tap it again, turn it on in the menu or reset your preferences.'],
 ['How do I turn off the voice?',`In the menu, turn off ${b('Falar os pedidos')} and ${b('Falar o placar a cada mão')}.`],
 ['There is no sound.','Turn up the volume. On an iPhone, also check that silent mode is off.'],
@@ -402,7 +455,7 @@ g==='p'?['¿Qué es la manilha?','Es la carta que sigue a la que se dio vuelta e
 ['¿Qué quiere decir al mejor de 3?',`Gana la serie quien gane dos partidas primero. Cada trofeo encendido es una partida ganada. ${M>1?`Ahora está al mejor de ${M}.`:'Ahora está en una sola partida.'}`],
 ['¿Quién es el pato?','La pareja que pierde la serie. Tocá el pato para que grazne.'],
 ['¿Qué hay en el historial?','Las manos de la partida actual y las partidas ya jugadas en esta serie.'],
-['¿Cómo funciona el ranking?','Cada serie definida entra sola, con las victorias y las veces que la pareja fue pato. Todos los trucos cuentan juntos.'],
+['¿Cómo funciona el ranking?','Cada serie definida entra sola, con las victorias y las veces que la pareja fue pato. Todos los juegos cuentan juntos.'],
 ['¿Cómo guardo las victorias en mi cuenta?',`Entrá en ${b('Conta')} y creá un grupo, o entrá en uno con el código. En el marcador, elegí quién juega de cada lado. Al final de la serie, la victoria va sola a la cuenta de cada uno. Alcanza con un celular anotando. Quien no tiene cuenta entra como invitado.`],
 ['¿Cómo pongo el nombre de la pareja?',`Tocá el nombre, arriba del puntaje, y escribí. La X vuelve al nombre original. Con cuatro jugadores, ${b('Sortear duplas')}, en el menú, arma las parejas; con seis, ${b('Sortear trios')} arma los tríos. Las iniciales van al tablero: Juan y María queda J y M. Si hay un nombre repetido, van los nombres completos.`],
 ['¿Cómo mando el resultado al grupo?',`Al final de la partida, tocá ${b('Compartilhar resultado')}. Dentro del ranking, usá ${b('Compartilhar ranking')}.`]]],
@@ -414,7 +467,7 @@ g==='p'?['¿Qué es la manilha?','Es la carta que sigue a la que se dio vuelta e
 ['Preferencias, idioma y voz',[
 ['¿Cómo cambio la partida predeterminada?',`En el menú, tocá ${b('Minhas preferências')}. Es la misma pantalla que aparece al abrir la app. Para volver todo a lo original, mantené apretado ${b('Resetar minhas preferências')}.`],
 ['¿Y para cambiar solo esta serie?',`Abrí el menú y cambiá en ${b('Partida')}. La próxima serie vuelve a lo predeterminado.`],
-['¿Puedo usar un idioma en cada truco?',`Sí. Elegí las banderas en ${b('Idioma de cada truco')}, en el menú. El botón del globo cambia el idioma en el momento.`],
+['¿Puedo usar un idioma en cada truco?',`Sí. Elegí las banderas en ${b('Idioma de cada jogo')}, en el menú. El botón del globo cambia el idioma en el momento.`],
 ['¿Cómo saco todo el sonido?','Tocá el parlante, al lado del cronómetro. Toda la aplicación queda en silencio, incluso después de reiniciar o de cerrarla. El sonido vuelve cuando lo tocás de nuevo, lo activás en el menú o restablecés tus preferencias.'],
 ['¿Cómo apago la voz?',`En el menú, apagá ${b('Falar os pedidos')} y ${b('Falar o placar a cada mão')}.`],
 ['No sale sonido.','Subí el volumen del celular. En el iPhone, fijate también que el modo silencio esté apagado.'],
@@ -429,21 +482,21 @@ g==='p'?['¿Qué es la manilha?','Es la carta que sigue a la que se dio vuelta e
 /* ---------- de onde veio ---------- */
 // Fontes: Martínez Sáez, Board Game Studies Journal 19 (2025), para 1658, truquiflor e gauchos; Amadeu Amaral, O dialeto caipira (1920). O que não tem documento é apresentado como tradição.
 const ORIGEM={
-pt:{q:n=>`De onde veio o ${n.toLowerCase()}?`,c:'O truco nasceu na Espanha, na região da Catalunha e de Valência, com o nome de truque ou truc. Um dos primeiros registros confiáveis é um livro de 1658, de Saragoça.',
+pt:{qs:'De onde veio a sueca?',s:['Não se sabe ao certo quando ela surgiu. É da família da bisca e usa a mesma contagem, em que o A vale 11 e o 7 vale 10.','É um dos jogos de cartas mais populares de Portugal. Também se joga muito no Brasil e em Angola.'],q:n=>`De onde veio o ${n.toLowerCase()}?`,c:'O truco nasceu na Espanha, na região da Catalunha e de Valência, com o nome de truque ou truc. Um dos primeiros registros confiáveis é um livro de 1658, de Saragoça.',
 p:['No Brasil, não se sabe ao certo quem trouxe nem em que ano. Conta-se que foram jesuítas, bandeirantes ou imigrantes, mas sem documento da época.','Em 1920, o escritor Amadeu Amaral já dizia que era o jogo de cartas mais popular do interior de São Paulo. A marca do paulista é a carta virada, que muda a manilha a cada mão.'],
 m:['Em Minas Gerais, a tradição conta que ele chegou no século 17, com jesuítas e bandeirantes, na época da procura do ouro. Não há documento que comprove a data.','A marca do mineiro são as manilhas fixas, sem carta virada.'],
 u:['No Rio Grande do Sul, é provável que tenha vindo pela fronteira com a Argentina e o Uruguai. Por isso tem baralho espanhol, envido e flor.','Conta-se que ele se espalhou na Guerra do Paraguai, de 1864 a 1870, quando brasileiros e argentinos jogavam juntos. É tradição, sem comprovação.'],
 r:['Os espanhóis levaram o jogo para o Rio da Prata. Ali o truque se juntou à flor e virou o truquiflor, popular do tempo do Vice-Reinado, no fim do século 18, até o século 19.','Os gauchos ficaram famosos por cantar o envido e a flor em versos. O jogo aparece na obra de José Hernández, autor do Martín Fierro, em 1879.'],
 y:['A tradição conta que soldados e imigrantes espanhóis levaram o jogo na época da colônia, e que ele já animava as trincheiras do cerco a Montevidéu, em 1811. Não há documento que comprove a data.','A marca do uruguaio é a muestra, a carta virada que cria as peças. Não se sabe quem inventou essa variante.'],
 e:['O truc continua muito popular na região de Valência. A Catalunha e as Ilhas Baleares têm versões próprias.','A marca do valenciano é o baralho de 22 cartas, sem figuras, com o envit no lugar do envido.']},
-en:{q:n=>`Where does ${n} come from?`,c:'Truco was born in Spain, around Catalonia and Valencia, under the name truque or truc. One of the earliest reliable records is a book from 1658, printed in Zaragoza.',
+en:{qs:'Where does sueca come from?',s:['Nobody knows for sure when it appeared. It belongs to the bisca family and uses the same count, in which the A is worth 11 and the 7 is worth 10.','It is one of the most popular card games in Portugal. It is also widely played in Brazil and Angola.'],q:n=>`Where does ${n} come from?`,c:'Truco was born in Spain, around Catalonia and Valencia, under the name truque or truc. One of the earliest reliable records is a book from 1658, printed in Zaragoza.',
 p:['Nobody knows for sure who brought it to Brazil or in which year. People say it was Jesuits, bandeirantes or immigrants, but there is no document from the time.','In 1920, the writer Amadeu Amaral already called it the most popular card game in the countryside of São Paulo. Its trademark is the turned-up card, which changes the manilha in every hand.'],
 m:['In Minas Gerais, tradition says it arrived in the 17th century with Jesuits and bandeirantes, during the search for gold. No document proves the date.','Its trademark is the fixed manilhas, with no turned-up card.'],
 u:['In Rio Grande do Sul, it probably came across the border with Argentina and Uruguay. That is why it has a Spanish deck, envido and flor.','People say it spread during the Paraguayan War, from 1864 to 1870, when Brazilians and Argentines played together. That is tradition, not proven fact.'],
 r:['The Spanish took the game to the Río de la Plata. There truque joined with flor and became truquiflor, popular from the time of the Viceroyalty, in the late 18th century, until the 19th century.','The gauchos became famous for calling envido and flor in verse. The game appears in the work of José Hernández, author of Martín Fierro, in 1879.'],
 y:['Tradition says Spanish soldiers and immigrants brought the game in colonial times, and that it was already played in the trenches during the siege of Montevideo, in 1811. No document proves the date.','Its trademark is the muestra, the turned-up card that creates the piezas. Nobody knows who invented this variant.'],
 e:['Truc is still very popular in the Valencia region. Catalonia and the Balearic Islands have their own versions.','The trademark of the Valencian game is its 22-card deck, without face cards, and envit instead of envido.']},
-es:{q:n=>`¿De dónde viene el ${n.toLowerCase()}?`,c:'El truco nació en España, en la zona de Cataluña y Valencia, con el nombre de truque o truc. Uno de los primeros registros confiables es un libro de 1658, de Zaragoza.',
+es:{qs:'¿De dónde viene la sueca?',s:['No se sabe con certeza cuándo apareció. Es de la familia de la bisca y usa el mismo conteo, en el que el A vale 11 y el 7 vale 10.','Es uno de los juegos de cartas más populares de Portugal. También se juega mucho en Brasil y en Angola.'],q:n=>`¿De dónde viene el ${n.toLowerCase()}?`,c:'El truco nació en España, en la zona de Cataluña y Valencia, con el nombre de truque o truc. Uno de los primeros registros confiables es un libro de 1658, de Zaragoza.',
 p:['En Brasil no se sabe con certeza quién lo llevó ni en qué año. Se cuenta que fueron jesuitas, bandeirantes o inmigrantes, pero sin documentos de la época.','En 1920, el escritor Amadeu Amaral ya decía que era el juego de cartas más popular del interior de San Pablo. La marca del paulista es la carta que se da vuelta, que cambia la manilha en cada mano.'],
 m:['En Minas Gerais, la tradición cuenta que llegó en el siglo XVII, con jesuitas y bandeirantes, en la época de la búsqueda del oro. No hay documento que confirme la fecha.','La marca del mineiro son las manilhas fijas, sin carta dada vuelta.'],
 u:['En Río Grande del Sur, es probable que haya llegado por la frontera con la Argentina y el Uruguay. Por eso tiene baraja española, envido y flor.','Se cuenta que se difundió en la Guerra del Paraguay, de 1864 a 1870, cuando brasileños y argentinos jugaban juntos. Es tradición, sin comprobación.'],
@@ -576,3 +629,59 @@ Object.assign(TX,{'Conta':['Account','Cuenta'],'Seu nome':['Your name','Tu nombr
 'Últimas disputas':['Latest matches','Últimas series'],
 'O Trucou! mudou de endereço':['Trucou! has a new address','Trucou! cambió de dirección'],
 'Abrir':['Open','Abrir']});
+// Sueca: como marcar, no lugar das perguntas sobre o truco.
+const MARCAS={
+pt:({p,b,A})=>[
+['Como marco uma mão?',`Há dois jeitos. O rápido é escolher ${b('61 a 90')}, ${b('91 ou mais')} ou ${b('Bandeira')} e tocar na dupla que ganhou. O outro é somar as cartas em ${b('Contar as cartas')}.`],
+['Como uso o contador de cartas?','Escolha de quem são as cartas e toque em cada A, 7, K, J e Q que essa dupla ganhou. O app soma, calcula os pontos da outra dupla e mostra quem venceu. Um toque no botão marca o resultado.'],
+['Para que serve o trunfo na tela?','Para ninguém esquecer o naipe da mão. Ele se apaga quando a mão é marcada.'],
+['Há um jeito mais rápido?',`Há. Deslize o número para cima para marcar 2, ou para baixo para tirar ${p(1)}.`]],
+en:({p,b,A})=>[
+['How do I score a hand?',`There are two ways. The quick one is to choose ${b('61 a 90')}, ${b('91 ou mais')} or ${b('Bandeira')} and tap the team that won. The other is to add up the cards under ${b('Contar as cartas')}.`],
+['How do I use the card counter?','Choose whose cards they are and tap each A, 7, K, J and Q that team won. The app adds them up, works out the other team’s points and shows who won. One tap on the button scores the result.'],
+['What is the trump suit on the screen for?','So nobody forgets the suit of the hand. It clears when the hand is scored.'],
+['Is there a faster way?',`Yes. Swipe the number up to score 2, or down to take away ${p(1)}.`]],
+es:({p,b,A})=>[
+['¿Cómo anoto una mano?',`Hay dos formas. La rápida es elegir ${b('61 a 90')}, ${b('91 ou mais')} o ${b('Bandeira')} y tocar la pareja que ganó. La otra es sumar las cartas en ${b('Contar as cartas')}.`],
+['¿Cómo uso el contador de cartas?','Elegí de quién son las cartas y tocá cada A, 7, K, J y Q que ganó esa pareja. La app suma, calcula los puntos de la otra pareja y muestra quién ganó. Un toque en el botón anota el resultado.'],
+['¿Para qué sirve el triunfo en la pantalla?','Para que nadie olvide el palo de la mano. Se borra cuando se anota la mano.'],
+['¿Hay una forma más rápida?',`Sí. Deslizá el número hacia arriba para anotar 2, o hacia abajo para quitar ${p(1)}.`]]};
+Object.assign(TX,{'Sueca':['Sueca','Sueca'],
+'sueca':['sueca','sueca'],
+'Outros jogos de cartas':['Other card games','Otros juegos de cartas'],
+'Em duplas, com trunfo':['In teams, with trumps','En parejas, con triunfo'],
+'A sueca é sempre em duas duplas.':['Sueca is always played in two teams.','La sueca se juega siempre en dos parejas.'],
+'61 a 90':['61 to 90','61 a 90'],
+'91 ou mais':['91 or more','91 o más'],
+'Bandeira':['Bandeira','Bandeira'],
+'Bandeiras':['Bandeiras','Bandeiras'],
+'Mãos com {0}':['Hands with {0}','Manos con {0}'],
+'Depois do empate, esta mão vale 1 a mais.':['After the tie, this hand is worth 1 more.','Después del empate, esta mano vale 1 más.'],
+'Contar as cartas':['Count the cards','Contar las cartas'],
+'De quem são as cartas':['Whose cards they are','De quién son las cartas'],
+'Toque nas cartas que essa dupla ganhou.':['Tap the cards that team won.','Tocá las cartas que ganó esa pareja.'],
+'Somar um {0}, que vale {1}':['Add one {0}, worth {1}','Sumar un {0}, que vale {1}'],
+'Tirar um {0}':['Take away one {0}','Quitar un {0}'],
+'Ganhou todas as vazas (bandeira)':['Won every trick (bandeira)','Ganó todas las bazas (bandeira)'],
+'Some as cartas para marcar':['Add up the cards to score','Sumá las cartas para anotar'],
+'Empate: ninguém marca':['Tie: nobody scores','Empate: nadie anota'],
+'Qual é o trunfo?':['What is the trump suit?','¿Cuál es el triunfo?'],
+'Paus':['Clubs','Tréboles'],
+'Copas':['Hearts','Corazones'],
+'Espadas':['Spades','Picas'],
+'Ouros':['Diamonds','Diamantes'],
+'Embaixo de cada carta estão os pontos dela.':['Each card’s points are shown below it.','Debajo de cada carta están sus puntos.'],
+'Cartas':['Cards','Cartas'],
+'Valor das cartas':['Card values','Valor de las cartas'],
+'O A é a carta mais forte do naipe':['The A is the strongest card of the suit','El A es la carta más fuerte del palo'],
+'O 7 fica logo abaixo do A':['The 7 comes right below the A','El 7 va justo debajo del A'],
+'O K vem depois do 7':['The K comes after the 7','El K va después del 7'],
+'O J ganha da Q':['The J beats the Q','El J le gana a la Q'],
+'A Q perde para o J':['The Q loses to the J','La Q pierde con el J'],
+'6, 5, 4, 3 e 2 não valem pontos':['6, 5, 4, 3 and 2 are worth no points','6, 5, 4, 3 y 2 no valen puntos'],
+'Cada naipe soma 30, e o baralho inteiro soma 120. Na sueca, os parceiros não combinam sinais.':['Each suit adds up to 30, and the whole deck adds up to 120. In sueca, partners do not agree on signals.','Cada palo suma 30, y la baraja entera suma 120. En la sueca, los compañeros no acuerdan señas.'],
+'Como jogar sueca':['How to play sueca','Cómo jugar a la sueca'],
+'Histórico da sueca':['Sueca history','Historial de la sueca'],
+'Regras da sueca':['Sueca rules','Reglas de la sueca'],
+'Some as cartas da sueca':['Add up the cards in sueca','Sumá las cartas de la sueca'],
+'No fim da mão, toque nas cartas que a dupla ganhou. O app soma os pontos, mostra quem venceu e marca quanto a mão valeu.':['At the end of the hand, tap the cards the team won. The app adds up the points, shows who won and scores what the hand was worth.','Al final de la mano, tocá las cartas que ganó la pareja. La app suma los puntos, muestra quién ganó y anota cuánto valió la mano.']});
