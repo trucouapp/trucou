@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Trucou!",
   "short_name": "Trucou!",
-  "description": "Placar de truco paulista, mineiro, gaúcho e argentino, em português, inglês e espanhol. Funciona sem internet.",
+  "description": "Placar de truco paulista, mineiro, gaúcho, argentino, uruguaio e espanhol, em português, inglês e espanhol. Funciona sem internet.",
   "lang": "pt-BR",
   "dir": "ltr",
   "start_url": "./",

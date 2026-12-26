@@ -3,7 +3,9 @@
 const TX={
 'Iniciar':['Start','Iniciar'],'Iniciar o cronômetro':['Start the timer','Iniciar el cronómetro'],'Pausar o cronômetro':['Pause the timer','Pausar el cronómetro'],'Continuar o cronômetro':['Resume the timer','Continuar el cronómetro'],
 'Trocar o idioma':['Change language','Cambiar el idioma'],
-'Paulista':['Paulista','Paulista'],'Mineiro':['Mineiro','Mineiro'],'Gaúcho':['Gaúcho','Gaúcho'],'Argentino':['Argentine','Argentino'],'paulista':['Paulista','paulista'],'mineiro':['Mineiro','mineiro'],'gaúcho':['Gaúcho','gaúcho'],'argentino':['Argentine','argentino'],
+'Paulista':['Paulista','Paulista'],'Mineiro':['Mineiro','Mineiro'],'Gaúcho':['Gaúcho','Gaúcho'],'Argentino':['Argentine','Argentino'],'Uruguaio':['Uruguayan','Uruguayo'],'Espanhol':['Spanish','Español'],'uruguaio':['Uruguayan','uruguayo'],'espanhol':['Spanish','español'],'disputa':['match','serie'],'partida':['game','partida'],'Outros':['Others','Otros'],'Outros trucos':['Other trucos','Otros trucos'],'a disputa':['the match','la serie'],'a disputa inteira':['the whole match','la serie entera'],'Vale a partida':['Worth the game','Vale la partida'],'{0} flores':['{0} flores','{0} flores'],'Envits ganhos':['Envits won','Envits ganados'],
+'Peças, do naipe da muestra':['Piezas, in the suit of the muestra','Piezas, del palo de la muestra'],'As quatro matas':['The four matas','Las cuatro matas'],'Franzir o nariz':['Wrinkle the nose','Arrugar la nariz'],'Piscar o olho direito':['Wink the right eye','Guiñar el ojo derecho'],'Piscar o olho esquerdo':['Wink the left eye','Guiñar el ojo izquierdo'],'Olhar para cima':['Look up','Mirar hacia arriba'],'Língua para a direita':['Tongue to the right','Lengua a la derecha'],'Língua para a esquerda':['Tongue to the left','Lengua a la izquierda'],'A de espadas':['Ace of swords','As de espadas'],'A de bastos':['Ace of clubs','As de bastos'],
+'O 2 que não é da muestra. Abrir a boca':['A 2 outside the muestra suit. Open the mouth','El 2 que no es de la muestra. Abrir la boca'],'A de copas ou de ouros. Mostrar a língua':['Ace of cups or coins. Show the tongue','As de copas o de oros. Sacar la lengua'],'Passar a língua no lábio de cima':['Lick the upper lip','Pasar la lengua por el labio de arriba'],'Encher as bochechas':['Puff out the cheeks','Inflar las mejillas'],'Flor com peças':['Flor with piezas','Flor con piezas'],'Bom envit':['Good envit','Buen envit'],'Envit de 33':['Envit of 33','Envit de 33'],'paulista':['Paulista','paulista'],'mineiro':['Mineiro','mineiro'],'gaúcho':['Gaúcho','gaúcho'],'argentino':['Argentine','argentino'],
 'Jogo':['Game','Juego'],'Parte do app':['Section','Sección'],'Placar':['Score','Puntaje'],'Sinais':['Signals','Señas'],'Regras':['Rules','Reglas'],
 '{0} tento/mi':['{0} point','{0} tanto'],'{0} tentos/mis':['{0} points','{0} tantos'],
 'Trocar o nome da dupla {0}':['Change the name of side {0}','Cambiar el nombre de la pareja {0}'],'Tirar 1 tento/mi':['Take away 1 point','Quitar 1 tanto'],'Voltar ao nome {0}':['Go back to {0}','Volver al nombre {0}'],'Quanto vale a mão':['What the hand is worth','Cuánto vale la mano'],
@@ -13,7 +15,7 @@ const TX={
 'Quem pediu?':['Who called?','¿Quién cantó?'],'Quem cantou?':['Who called it?','¿Quién la cantó?'],'Cancelar':['Cancel','Cancelar'],'A mão vale {0}':['The hand is worth {0}','La mano vale {0}'],'Vale {0}':['Worth {0}','Vale {0}'],
 '+{0} para {1}':['{1} +{0}','+{0} para {1}'],
 'Desfazer a última':['Undo last','Deshacer'],'Histórico':['History','Historial'],
-'Quantas partidas':['How many games','Cuántas partidas'],'Uma só':['Just one','Una sola'],'Melhor de {0}':['Best of {0}','Al mejor de {0}'],'A partida vai até':['Play to','Se juega a'],'2, 4, 8 e 12':['2, 4, 8 and 12','2, 4, 8 y 12'],'2, 4, 8, 10 e 12':['2, 4, 8, 10 and 12','2, 4, 8, 10 y 12'],'1, 3, 6, 9 e 12':['1, 3, 6, 9 and 12','1, 3, 6, 9 y 12'],
+'Quantas partidas':['How many games','Cuántas partidas'],'Somente uma':['Just one','Una sola'],'Melhor de {0}':['Best of {0}','Al mejor de {0}'],'A partida vai até':['Play to','Se juega a'],'2, 4, 8 e 12':['2, 4, 8 and 12','2, 4, 8 y 12'],'2, 4, 8, 10 e 12':['2, 4, 8, 10 and 12','2, 4, 8, 10 y 12'],'1, 3, 6, 9 e 12':['1, 3, 6, 9 and 12','1, 3, 6, 9 y 12'],
 'Zerar':['Reset','Reiniciar'],'Segure para zerar':['Hold to reset','Mantené apretado para reiniciar'],
 'Mão de {0}':['Hand of {0}','Mano de {0}'],'{0} no escuro':['{0}, blind','{0} a ciegas'],'{0}, valendo {1}':['{0}, worth {1}','{0}, vale {1}'],
 'As duas duplas chegaram a {0}. Todos jogam no escuro, sem ver as cartas, e ninguém pode trucar. Quem ganhar a mão vence a partida.':['Both sides have reached {0}. Everyone plays blind, without looking at their cards, and nobody can call truco. Whoever wins the hand wins the game.','Las dos parejas llegaron a {0}. Todos juegan a ciegas, sin ver las cartas, y nadie puede cantar truco. Quien gane la mano gana la partida.'],
@@ -33,10 +35,10 @@ const TX={
 '{0} a {1}':['{0} to {1}','{0} a {1}'],
 'A disputa terminou empatada':['The match ended in a tie','La serie terminó empatada'],'Próxima partida':['Next game','Próxima partida'],'Começar nova disputa':['Start a new match','Empezar otra serie'],'Toque no pato':['Tap the duck','Tocá el pato'],'Fazer o pato grasnar':['Make the duck quack','Hacer graznar al pato'],
 'Resumo da partida':['Game summary','Resumen de la partida'],'Resumo da disputa':['Match summary','Resumen de la serie'],'Tempo':['Time','Tiempo'],'Tempo total':['Total time','Tiempo total'],'Tentos/mis feitos':['Points scored','Tantos hechos'],'Mãos ganhas':['Hands won','Manos ganadas'],'Pedidos de {0}':['Calls: {0}','Cantos de {0}'],'Flores cantadas':['Calls: flor','Flores cantadas'],'Envidos ganhos':['Envidos won','Envidos ganados'],'Vezes em que correu':['Times folded','Veces que no quiso'],
-'Compartilhar resultado':['Share result','Compartir resultado'],'Imagem salva':['Image saved','Imagen guardada'],'Preparando a imagem':['Preparing the image','Preparando la imagen'],'Não deu para criar a imagem. Toque de novo':['The image could not be created. Tap again','No se pudo crear la imagen. Tocá de nuevo'],'Marque {0}':['Tag {0}','Etiquetá a {0}'],
+'Compartilhar resultado':['Share result','Compartir resultado'],'Imagem salva':['Image saved','Imagen guardada'],'Preparando a imagem':['Preparing the image','Preparando la imagen'],'Não foi possível criar a imagem. Toque novamente':['The image could not be created. Tap again','No se pudo crear la imagen. Tocá de nuevo'],'Marque {0}':['Tag {0}','Etiquetá a {0}'],
 'Voltar ao placar':['Back to score','Volver al puntaje'],'Histórico do {0}':['{0} history','Historial del {0}'],'Partidas jogadas':['Games played','Partidas jugadas'],'{0}ª partida':['Game {0}','{0}ª partida'],'Partida atual, {0} a {1}':['Current game, {0} to {1}','Partida actual, {0} a {1}'],'Nenhuma mão foi jogada ainda.':['No hands played yet.','Todavía no se jugó ninguna mano.'],
 'a mão no escuro':['the blind hand','la mano a ciegas'],'{0} porque a outra dupla correu':['{0} because the other side folded','{0} porque la otra pareja no quiso'],'{0} na correção':['{0} in a correction','{0} en la corrección'],'{0} com {1}':['{0} on {1}','{0} con {1}'],'{0} porque a outra dupla não quis {1}':['{0} because the other side refused {1}','{0} porque la otra pareja no quiso {1}'],
-'Baixar regras':['Download rules','Descargar reglas'],'Regras baixadas':['Rules downloaded','Reglas descargadas'],'Aguarde um instante e toque de novo':['Wait a moment and tap again','Esperá un momento y tocá de nuevo'],'Segure a imagem para salvar':['Hold the image to save it','Mantené apretada la imagen para guardarla'],'Fechar':['Close','Cerrar'],'Regras do truco {0}':['{0} truco rules','Reglas del truco {0}'],
+'Baixar regras':['Download rules','Descargar reglas'],'Regras baixadas':['Rules downloaded','Reglas descargadas'],'Aguarde um instante e toque novamente':['Wait a moment and tap again','Esperá un momento y tocá de nuevo'],'Segure a imagem para salvar':['Hold the image to save it','Mantené apretada la imagen para guardarla'],'Fechar':['Close','Cerrar'],'Regras do truco {0}':['{0} truco rules','Reglas del truco {0}'],
 'Siga no Instagram':['Follow on Instagram','Seguinos en Instagram'],'Siga @trucouapp no Instagram':['Follow @trucouapp on Instagram','Seguí a @trucouapp en Instagram'],'Desenvolvido por {0}':['Developed by {0}','Desarrollado por {0}'],'Denunciar anúncio':['Report ad','Denunciar anuncio'],'Denunciar':['Report','Denunciar'],
 'Propaganda':['Advertisement','Publicidad'],'Tirar a propaganda':['Remove the ad','Quitar la publicidad'],'Propaganda em {0} s':['Ad in {0} s','Publicidad en {0} s'],'Pular':['Skip','Saltar'],'Pular em {0} s':['Skip in {0} s','Saltar en {0} s'],'Seguir':['Follow','Seguir'],
 'Assine o app e use sem anúncios':['Subscribe and use it without ads','Suscribite y usala sin anuncios'],'Quer usar sem anúncios?':['Want to use it without ads?','¿Querés usarla sin anuncios?'],'Assinar':['Subscribe','Suscribirme'],'Não, obrigado!':['No, thanks!','¡No, gracias!'],'As assinaturas ainda não abriram. Acompanhe em {0}.':['Subscriptions are not open yet. Follow {0} for news.','Las suscripciones todavía no abrieron. Seguí las novedades en {0}.'],
@@ -49,23 +51,23 @@ const TX={
 'Força e sinais':['Strength and signals','Fuerza y señas'],'No paulista, toque na carta que virou, e o app mostra a manilha. Mais abaixo estão os sinais e as regras de cada truco.':['In Paulista, tap the card that was turned up and the app shows the manilha. Further down you will find the signals and rules for each truco.','En el paulista, tocá la carta que se dio vuelta y la app muestra la manilha. Más abajo están las señas y las reglas de cada truco.'],
 'Quem perder é pato':['The loser is a duck','El que pierde es pato'],'No fim da disputa, o app mostra o pato, o resumo e uma imagem para compartilhar.':['At the end of the match, the app shows the duck, the summary and an image to share.','Al final de la serie, la app muestra el pato, el resumen y una imagen para compartir.'],
 'O que achou do Trucou!?':['What do you think of Trucou!?','¿Qué te pareció Trucou!?'],'Aguarde {0} s':['Wait {0} s','Esperá {0} s'],'{0} estrela':['{0} star','{0} estrella'],'{0} estrelas':['{0} stars','{0} estrellas'],'Escolha de 1 a 5 estrelas':['Choose from 1 to 5 stars','Elegí de 1 a 5 estrellas'],'Avaliar':['Rate','Calificar'],'Zerar partida':['Reset game','Reiniciar partida'],'Modo normal':['Normal mode','Modo normal'],'Modo mesa':['Table mode','Modo mesa'],'Virar':['Flip','Girar'],'Desfazer':['Undo','Deshacer'],'Partidas ganhas':['Games won','Partidas ganadas'],'Voltar o valor da mão para {0}':['Set the hand back to {0}','Volver la mano a {0}'],
-'Ranking do grupo':['Group ranking','Ranking del grupo'],'Dupla':['Team','Pareja'],'Vitórias':['Wins','Victorias'],'Pato':['Duck','Pato'],'Compartilhar ranking':['Share ranking','Compartir ranking'],'Nenhuma disputa terminou ainda.':['No match has finished yet.','Todavía no terminó ninguna serie.'],'Cada disputa decidida entra aqui e continua guardada depois de zerar. Troque os nomes no placar para cada dupla ter a sua linha.':['Every finished match is added here and stays saved after a reset. Change the names on the scoreboard so each team has its own row.','Cada serie definida entra acá y queda guardada después de reiniciar. Cambiá los nombres en el tablero para que cada pareja tenga su fila.'],'Zerar o ranking':['Reset the ranking','Reiniciar el ranking'],'Minhas preferências':['My preferences','Mis preferencias'],'Idioma':['Language','Idioma'],'Idioma de cada truco':['Language for each truco','Idioma de cada truco'],'Lembrar minhas preferências':['Remember my preferences','Recordar mis preferencias'],'Não mostrar mais':['Do not show again','No mostrar más'],'Idioma padrão':['Default language','Idioma predeterminado'],'Configuração da partida':['Game setup','Configuración de la partida'],'Começar':['Start','Empezar'],'Resetar minhas preferências':['Reset my preferences','Restablecer mis preferencias'],'Vale para todas as disputas':['Applies to every match','Vale para todas las series'],'Só nesta disputa':['This match only','Solo para esta serie'],'Jogadores':['Players','Jugadores'],'Corrigir e zerar':['Fix and reset','Corregir y reiniciar'],'Segure o botão para funcionar':['Hold the button to use it','Mantené apretado el botón'],'Segure':['Hold','Mantené'],'Segure para resetar':['Hold to reset','Mantené apretado para restablecer'],'Pular configurações':['Skip setup','Saltar configuración'],'Perguntas frequentes':['Frequently asked questions','Preguntas frecuentes'],
-'Toque em uma pergunta para ver a resposta. Troque o truco lá em cima para ver as respostas dele.':['Tap a question to see the answer. Change the truco at the top to see its own answers.','Tocá una pregunta para ver la respuesta. Cambiá el truco arriba para ver sus respuestas.'],
-'Ficou com dúvida? Fale com a gente':['Still have a question? Talk to us','¿Te quedó alguna duda? Hablanos'],
+'Ranking do grupo':['Group ranking','Ranking del grupo'],'Dupla':['Team','Pareja'],'Vitórias':['Wins','Victorias'],'Pato':['Duck','Pato'],'Compartilhar ranking':['Share ranking','Compartir ranking'],'Nenhuma disputa terminou ainda.':['No match has finished yet.','Todavía no terminó ninguna serie.'],'Cada disputa decidida entra aqui e continua guardada depois de zerar. Troque os nomes no placar para cada dupla ter a sua linha.':['Every finished match is added here and stays saved after a reset. Change the names on the scoreboard so each team has its own row.','Cada serie definida entra acá y queda guardada después de reiniciar. Cambiá los nombres en el tablero para que cada pareja tenga su fila.'],'Zerar o ranking':['Reset the ranking','Reiniciar el ranking'],'Minhas preferências':['My preferences','Mis preferencias'],'Idioma':['Language','Idioma'],'Idioma de cada truco':['Language for each truco','Idioma de cada truco'],'Lembrar minhas preferências':['Remember my preferences','Recordar mis preferencias'],'Não mostrar mais':['Do not show again','No mostrar más'],'Idioma padrão':['Default language','Idioma predeterminado'],'Configuração da partida':['Game setup','Configuración de la partida'],'Começar':['Start','Empezar'],'Resetar minhas preferências':['Reset my preferences','Restablecer mis preferencias'],'Vale para todas as disputas':['Applies to every match','Vale para todas las series'],'Somente nesta disputa':['This match only','Solo para esta serie'],'Jogadores':['Players','Jugadores'],'Corrigir e zerar':['Fix and reset','Corregir y reiniciar'],'Mantenha o botão pressionado':['Hold the button to use it','Mantené apretado el botón'],'Segure':['Hold','Mantené'],'Segure para resetar':['Hold to reset','Mantené apretado para restablecer'],'Pular configurações':['Skip setup','Saltar configuración'],'Perguntas frequentes':['Frequently asked questions','Preguntas frecuentes'],
+'Toque em uma pergunta para ver a resposta. Troque de truco no alto da tela para ver as respostas dele.':['Tap a question to see the answer. Change the truco at the top to see its own answers.','Tocá una pregunta para ver la respuesta. Cambiá el truco arriba para ver sus respuestas.'],
+'Ficou com dúvida? Fale conosco':['Still have a question? Talk to us','¿Te quedó alguna duda? Hablanos'],
 'Envido e flor':['Envido and flor','Envido y flor'],
-'No gaúcho e no argentino, toque no pedido e diga quem pediu. Depois toque em quem ganhou ou em quem não quis. A mão continua.':['In gaúcho and Argentine truco, tap the call and say who called it. Then tap who won or who refused. The hand goes on.','En el gaúcho y el argentino, tocá el canto y decí quién lo cantó. Después tocá quién ganó o quién no quiso. La mano sigue.'],
+'Nos trucos de baralho espanhol, toque no pedido e diga quem pediu. Depois toque em quem ganhou ou em quem não quis. A mão continua.':['In the trucos with a Spanish deck, tap the call and say who called it. Then tap who won or who refused. The hand goes on.','En los trucos de baraja española, tocá el canto y decí quién lo cantó. Después tocá quién ganó o quién no quiso. La mano sigue.'],
 'Celular virando de lado':['Phone turning on its side','Celular que se pone de costado'],
-'Deixe o celular deitado no meio da mesa, com o placar bem grande. Virar mostra para o outro lado, e Modo normal volta.':['Leave the phone lying in the middle of the table with a very large score. Flip shows it to the other side, and Normal mode goes back.','Dejá el celular acostado en el medio de la mesa, con el puntaje bien grande. Girar lo muestra al otro lado, y Modo normal vuelve.'],
+'Deixe o celular deitado no meio da mesa, com o placar bem grande. O botão Virar mostra o placar para o outro lado, e Modo normal volta à tela comum.':['Leave the phone lying in the middle of the table with a very large score. Flip shows it to the other side, and Normal mode goes back.','Dejá el celular acostado en el medio de la mesa, con el puntaje bien grande. Girar lo muestra al otro lado, y Modo normal vuelve.'],
 'Errou? Segure para corrigir':['Mistake? Hold to fix it','¿Error? Mantené para corregir'],
-'Segure o botão até encher. Assim funcionam o desfazer e os botões de zerar, e ninguém apaga o placar sem querer. Para tirar só 1, toque em −1.':['Hold the button until it fills up. Undo and the reset buttons work this way, so nobody wipes the score by accident. To take away just 1, tap −1.','Mantené apretado hasta que se llene. Así funcionan deshacer y los botones de reiniciar, y nadie borra el puntaje sin querer. Para quitar solo 1, tocá −1.'],
+'Segure o botão até encher. Assim funcionam o desfazer e os botões de zerar, e ninguém apaga o placar acidentalmente. Para tirar somente 1, toque em −1.':['Hold the button until it fills up. Undo and the reset buttons work this way, so nobody wipes the score by accident. To take away just 1, tap −1.','Mantené apretado hasta que se llene. Así funcionan deshacer y los botones de reiniciar, y nadie borra el puntaje sin querer. Para quitar solo 1, tocá −1.'],
 'No fim da disputa, o app mostra o pato, o resumo e uma imagem para compartilhar. A vitória entra no ranking do grupo.':['At the end of the match, the app shows the duck, the summary and an image to share. The win goes into the group ranking.','Al final de la serie, la app muestra el pato, el resumen y una imagen para compartir. La victoria entra en el ranking del grupo.'],
 'Do seu jeito':['Your way','A tu manera'],
 'No menu: partida, duplas, voz e cores':['In the menu: game, teams, voice and colors','En el menú: partida, parejas, voz y colores'],
 'No globo: o idioma, que pode ser um em cada truco':['On the globe: the language, which can differ for each truco','En el globo: el idioma, que puede ser uno en cada truco'],
 'Na aba Ajuda: as respostas para as dúvidas':['In the Help tab: answers to your questions','En la pestaña Ayuda: respuestas a tus dudas'],
 'Ganhamos':['We won','Ganamos'],
-'Ou toque no botão embaixo dele, dá no mesmo':['Or tap the button below it, it does the same','O tocá el botón de abajo, es lo mismo'],
-'Somou errado? Aqui tira 1 tento/mi':['Added by mistake? This takes away 1 point','¿Sumaste mal? Acá se quita 1 tanto'],
+'Ou toque no botão abaixo dele, o efeito é o mesmo':['Or tap the button below it, it does the same','O tocá el botón de abajo, es lo mismo'],
+'Somou errado? Este botão tira 1 tento/mi':['Added by mistake? This takes away 1 point','¿Sumaste mal? Acá se quita 1 tanto'],
 'Ou deslize o número':['Or swipe the number','O deslizá el número'],
 'Toque em Truco e diga quem pediu. O app grita, e o botão da dupla passa de +{0} para +{1}. Se aumentarem, toque no pedido seguinte. Se correrem, toque em quem correu.':['Tap Truco and say who called it. The app shouts, and the team’s button goes from +{0} to +{1}. If someone raises, tap the next call. If a team folds, tap who folded.','Tocá Truco y decí quién lo cantó. La app grita, y el botón de la pareja pasa de +{0} a +{1}. Si suben, tocá el canto siguiente. Si no quieren, tocá quién no quiso.'],
 'Deslize para o lado':['Swipe sideways','Deslizá hacia el costado'],
@@ -74,6 +76,11 @@ const TX={
 'Menu':['Menu','Menú'],'Partida':['Game','Partida'],'Ajuda':['Help','Ayuda'],
 'Como jogar truco {0}':['How to play {0} truco','Cómo jugar al truco {0}']
 };
+// Do espanhol rioplatense (voseo) para o da Espanha. Usado somente no truco espanhol.
+const ESPANHA={Abrí:'Abre',Acuerden:'Acordad',Acá:'Aquí',acá:'aquí',Anotá:'Anota',Cambiá:'Cambia',Dejá:'Deja',Dejámelo:'Déjamelo',Deslizá:'Desliza',Elegí:'Elige',Esperá:'Espera',Etiquetá:'Etiqueta',
+Instalá:'Instala',Mantené:'Mantén',Podés:'Puedes',Querés:'Quieres',Sacá:'Quita',Seguinos:'Síguenos',Seguí:'Sigue',Subí:'Sube',Tocalo:'Tócalo',Tocá:'Toca',activás:'activas',apagá:'apaga',
+cambiá:'cambia',decí:'di',deslizá:'desliza',escribinos:'escríbenos',escribí:'escribe',escribís:'escribes',inventen:'inventad',mantené:'mantén',nadás:'nadas',restablecés:'restableces',tocá:'toca',tocás:'tocas',
+usala:'úsala',usá:'usa',apretado:'pulsado',celular:'móvil',Celular:'Móvil',puntaje:'marcador',Puntaje:'Marcador',parlante:'altavoz',cachete:'mejilla',cachetes:'mejillas',Cachetes:'Mejillas'};
 const NOMES={pt:['Nós','Eles'],en:['We','They'],es:['Nosotros','Ellos']};
 // Verbos: [nós, eles, nome no singular]
 const VERBOS={
@@ -85,7 +92,7 @@ const NOS={pt:/^n[óo]s$/,en:/^we$/,es:/^nosotros$/},PLURAL={pt:/^(eles|elas)$|^
 // Regras do paulista e do mineiro. V = valores, L = limite, p(n) = "n tentos/mis"
 const REGRAS={
 pt:({P,V,L,p,mao})=>[
-['Para começar','São duas duplas, e os parceiros sentam frente a frente. Retire os 8, os 9, os 10 e os coringas. Cada jogador recebe três cartas.',...(P?['Depois de distribuir, vire uma carta na mesa. A manilha é a carta seguinte a ela.']:[])],
+['Para começar','São duas duplas, e os parceiros sentam-se frente a frente. Retire os 8, os 9, os 10 e os coringas. Cada jogador recebe três cartas.',...(P?['Depois de distribuir, vire uma carta na mesa. A manilha é a carta seguinte a ela.']:[])],
 ['Força das manilhas','Da mais forte para a mais fraca, são paus (zap), copas (copilha), espadas (espadilha) e ouros (pica-fumo).'],
 ['Quem ganha a mão','A mão tem três rodadas, e a dupla que vencer duas ganha. Em cada rodada, todos jogam uma carta, e a mais forte vence.','Quem venceu a rodada começa a próxima.'],
 ['Quando mela','Fora da manilha, o naipe não conta. Cartas iguais, mela.','Se melar a primeira, ganha quem fizer a segunda. Se melar a segunda ou a terceira, ganha quem fez a primeira.','Se melarem as três, o mais comum é ninguém ganhar tentos/mis.'],
@@ -114,7 +121,7 @@ pt:({U,T,p})=>[
 ['Para começar',`Joga-se um contra um, em duplas ou em trios, com o baralho espanhol de 40 cartas, sem os 8 e os 9. Cada jogador recebe três cartas.${U?' O jogo também é conhecido como truco cego ou gaudério.':''}`,`A partida costuma ir até ${p(U?24:30)}. Os primeiros ${U?'12 são os malos, e os últimos 12, os buenos':'15 são as malas, e os últimos 15, as buenas'}.`],
 ['Força das cartas',`As quatro mais fortes são o A de espadas, o A de ${U?'paus':'bastos'}, o 7 de espadas e o 7 de ouros, nesta ordem.`,`Depois vêm os 3, os 2, os A de copas e de ouros, os 12, os 11, os 10, os 7 de copas e de ${U?'paus':'bastos'}, os 6, os 5 e os 4.`],
 ['Quem ganha a mão','A mão tem três rodadas, e quem vencer duas ganha.',`Cartas iguais, ${U?'emparda':'é parda'}. Se for na primeira, ganha quem fizer a segunda. Se for na segunda ou na terceira, ganha quem fez a primeira.`,'Se as três empatarem, ganha o mão, que é quem joga primeiro.'],
-['Truco',`A mão começa valendo ${p(1)}. O truco vale ${p(2)}, o retruco vale 3, e o vale quatro vale 4.`,'Quem não quer dá à outra dupla o valor anterior. Só pode aumentar quem aceitou o pedido.'],
+['Truco',`A mão começa valendo ${p(1)}. O truco vale ${p(2)}, o retruco vale 3, e o vale quatro vale 4.`,'Quem não quer dá à outra dupla o valor anterior. Somente quem aceitou o pedido pode aumentar.'],
 ['Envido','É a disputa das cartas do mesmo naipe, feita na primeira rodada, antes do truco.','Com duas cartas do mesmo naipe, some os números delas mais 20. O 10, o 11 e o 12 valem zero. Sem par de naipe, conta a carta mais alta. O máximo é 33, e o empate é do mão.',`O envido vale ${p(2)}, e o real envido vale 3. Os pedidos se somam. O falta envido vale o que falta para quem está na frente fechar a partida.`,`Quem não quer dá a soma dos pedidos anteriores, ou ${p(1)} se foi o primeiro.`],
 ['Flor',`São três cartas do mesmo naipe. Vale ${p(3)}, e com flor na mesa não há envido.`,'Se as duas duplas têm flor, a melhor ganha 6. A contraflor aceita também vale 6, e quem se achica dá 4.','A contraflor e o resto vale 6 mais o que falta para quem está na frente.'],
 'Os valores mudam de uma mesa para outra. Combinem tudo antes de começar.'],
@@ -134,18 +141,126 @@ es:({U,T,p})=>[
 ['Envido','Es la disputa de las cartas del mismo palo, en la primera vuelta y antes del truco.','Con dos cartas del mismo palo, se suman sus números más 20. El 10, el 11 y el 12 valen cero. Sin par, cuenta la carta más alta. El máximo es 33, y el empate es del mano.',`El envido vale ${p(2)} y el real envido 3. Los cantos se suman. La falta envido vale lo que le falta a quien va ganando para cerrar la partida.`,`Quien no quiere da la suma de los cantos anteriores, o ${p(1)} si fue el primero.`],
 ['Flor',`Son tres cartas del mismo palo. Vale ${p(3)}, y si hay flor no hay envido.`,'Si las dos parejas tienen flor, la mejor gana 6. La contraflor querida también vale 6, y quien se achica da 4.','La contraflor al resto vale 6 más lo que le falta a quien va ganando.'],
 'Los valores cambian de una mesa a otra. Acuerden todo antes de empezar.']};
+/* ---------- uruguaio e espanhol ---------- */
+// y = truco uruguaio (muestra e peças); e = truc valenciano (22 cartas, envit e joc fora).
+// Fontes: Wikipédia em espanhol, trucouruguayo.uy, servicioti.com.uy e Ludoteka (uruguaio); regulamento publicado em fallas.com e truconline.com (valenciano).
+const REGRASX={
+y:{
+pt:({p})=>[
+['Para começar','Joga-se um contra um, em duplas ou em trios, com o baralho espanhol de 40 cartas, sem os 8 e os 9. Cada jogador recebe três cartas.','Depois de distribuir, vira-se uma carta, a muestra. O naipe dela define as peças da mão.',`A partida costuma ir até ${p(40)}. Os primeiros 20 são as malas, e os últimos 20, as buenas. Algumas mesas jogam até 30.`],
+['As peças','São o 2, o 4, o 5, o 11 e o 10 do naipe da muestra, nesta ordem. Elas ganham de todas as outras cartas.','Se a própria muestra for uma peça, o 12 desse naipe assume o lugar dela. Ele é conhecido como alcahuete.'],
+['Força das outras cartas','Depois das peças vêm as quatro matas: o A de espadas, o A de bastos, o 7 de espadas e o 7 de ouros.','Em seguida vêm os 3, os 2, os A de copas e de ouros, os 12, os 11, os 10, os 7 de copas e de bastos, os 6, os 5 e os 4.'],
+['Quem ganha a mão','A mão tem três rodadas, e quem vencer duas ganha.','Cartas iguais, é parda. Se for na primeira, ganha quem fizer a segunda. Se for na segunda ou na terceira, ganha quem fez a primeira.'],
+['Truco',`A mão começa valendo ${p(1)}. O truco vale ${p(2)}, o retruco vale 3, e o vale quatro vale 4.`,'Quem não quer dá à outra dupla o valor anterior. Somente quem aceitou o pedido pode aumentar.'],
+['Envido','Uma peça vale 30, 29, 28, 27 ou 27, da mais forte para a mais fraca. Some a ela a maior das outras duas cartas. O máximo é 37.','Sem peça, some duas cartas do mesmo naipe mais 20. O 10, o 11 e o 12 valem zero.',`O envido vale ${p(2)}, e o real envido vale 3. Os pedidos se somam. O falta envido vale o que falta para quem está na frente fechar a partida.`,`Quem não quer dá a soma dos pedidos anteriores, ou ${p(1)} se foi o primeiro.`],
+['Flor',`São três cartas do mesmo naipe, duas peças ou mais, ou uma peça com duas cartas do mesmo naipe. Cada flor vale ${p(3)}, e com flor na mesa não há envido.`,'Se as duas duplas têm flor, a melhor ganha. O con flor envido vale 5, e a contraflor al resto vale o que falta para quem está na frente.','Quem se achica dá o valor anterior.'],
+'Os valores mudam de uma mesa para outra. Combinem tudo antes de começar.'],
+en:({p})=>[
+['Setting up','Play one on one, in pairs or in threes, with a 40-card Spanish deck, without the 8s and 9s. Each player gets three cards.','After dealing, one card is turned face up: the muestra. Its suit sets the piezas for that hand.',`A game usually goes to ${p(40)}. The first 20 are the malas and the last 20 the buenas. Some tables play to 30.`],
+['The piezas','They are the 2, 4, 5, 11 and 10 of the muestra suit, in that order. They beat every other card.','If the muestra itself is a pieza, the 12 of that suit takes its place. It is known as the alcahuete.'],
+['Strength of the other cards','After the piezas come the four matas: the ace of swords, the ace of clubs, the 7 of swords and the 7 of coins.','Then come the 3s, the 2s, the aces of cups and coins, the 12s, 11s and 10s, the 7s of cups and clubs, the 6s, 5s and 4s.'],
+['Winning the hand','A hand has three tricks, and whoever takes two wins it.','Equal cards tie. If the first trick ties, the second decides. If the second or the third ties, whoever won the first wins.'],
+['Truco',`The hand starts at ${p(1)}. Truco is worth ${p(2)}, retruco 3 and vale cuatro 4.`,'Whoever refuses gives the other side the previous value. Only the side that accepted a call can raise it.'],
+['Envido','A pieza is worth 30, 29, 28, 27 or 27, from strongest to weakest. Add the higher of your other two cards. The maximum is 37.','Without a pieza, add two cards of one suit plus 20. The 10, 11 and 12 count zero.',`Envido is worth ${p(2)} and real envido 3. Calls add up. Falta envido is worth what the leading side still needs to win the game.`,`Whoever refuses gives up the sum of the earlier calls, or ${p(1)} if it was the first.`],
+['Flor',`Three cards of one suit, two or more piezas, or one pieza with two cards of the same suit. Each flor is worth ${p(3)}, and there is no envido when someone has flor.`,'If both sides have flor, the best one wins. Con flor envido is worth 5, and contraflor al resto is worth what the leading side still needs.','Backing down gives away the previous value.'],
+'Values change from table to table. Agree on everything before you start.'],
+es:({p})=>[
+['Para empezar','Se juega mano a mano, en parejas o de a tres, con la baraja española de 40 cartas, sin los 8 ni los 9. Cada jugador recibe tres cartas.','Después de repartir, se da vuelta una carta, la muestra. Su palo define las piezas de la mano.',`El partido suele ir a ${p(40)}. Los primeros 20 son las malas y los últimos 20, las buenas. Algunas mesas juegan a 30.`],
+['Las piezas','Son el 2, el 4, el 5, el 11 y el 10 del palo de la muestra, en ese orden. Les ganan a todas las demás cartas.','Si la muestra es una pieza, el 12 de ese palo ocupa su lugar. Se lo llama alcahuete.'],
+['Fuerza de las otras cartas','Después de las piezas vienen las cuatro matas: el as de espadas, el as de bastos, el 7 de espadas y el 7 de oros.','Luego vienen los 3, los 2, los ases de copas y de oros, los 12, los 11, los 10, los 7 de copas y de bastos, los 6, los 5 y los 4.'],
+['Quién gana la mano','La mano tiene tres vueltas, y gana quien se lleva dos.','Cartas iguales, es parda. Si es en la primera, gana quien haga la segunda. Si es en la segunda o en la tercera, gana quien hizo la primera.'],
+['Truco',`La mano empieza valiendo ${p(1)}. El truco vale ${p(2)}, el retruco 3 y el vale cuatro 4.`,'Quien no quiere le da a la otra pareja el valor anterior. Solo puede subir quien aceptó el canto.'],
+['Envido','Una pieza vale 30, 29, 28, 27 o 27, de la más fuerte a la más débil. Se le suma la mayor de las otras dos cartas. El máximo es 37.','Sin pieza, se suman dos cartas del mismo palo más 20. El 10, el 11 y el 12 valen cero.',`El envido vale ${p(2)} y el real envido 3. Los cantos se suman. La falta envido vale lo que le falta a quien va ganando para cerrar el partido.`,`Quien no quiere da la suma de los cantos anteriores, o ${p(1)} si fue el primero.`],
+['Flor',`Son tres cartas del mismo palo, dos piezas o más, o una pieza con dos cartas del mismo palo. Cada flor vale ${p(3)}, y si hay flor no hay envido.`,'Si las dos parejas tienen flor, gana la mejor. El con flor envido vale 5, y la contraflor al resto vale lo que le falta a quien va ganando.','Quien se achica da el valor anterior.'],
+'Los valores cambian de una mesa a otra. Acuerden todo antes de empezar.']},
+e:{
+pt:({p})=>[
+['Para começar','Este é o truc valenciano, muito jogado na região de Valência. Outras partes da Espanha têm regras próprias.','Joga-se um contra um ou em duplas, com 22 cartas do baralho espanhol: do 3 ao 7 de cada naipe, o A de espadas e o A de bastos. Cada jogador recebe três cartas.',`Cada partida se chama cama e vai até ${p(24)}. Os primeiros 12 são as malas, e os últimos 12, as buenas. Quem fecha duas camas primeiro ganha a disputa.`],
+['Força das cartas','As quatro mais fortes são o A de espadas, o A de bastos, o 7 de espadas e o 7 de ouros, nesta ordem.','Depois vêm os 3, os 7 de copas e de bastos, os 6, os 5 e os 4.'],
+['Quem ganha a mão','A mão tem três rodadas, e quem vencer duas ganha.','Cartas iguais, é parda. Se for na primeira, a rodada seguinte decide. Se for na segunda ou na terceira, ganha quem fez a primeira.','Se as três empatarem, ganha o mão, que é quem joga primeiro.'],
+['Truc',`A mão começa valendo ${p(1)}. O truc vale ${p(2)}, o retruc vale 3, e o quatre val vale 4.`,'O joc fora vale a disputa inteira. Quem não quer dá o valor anterior.'],
+['Envit','É a disputa das cartas do mesmo naipe, na primeira rodada.','Com duas cartas do mesmo naipe, some os números delas mais 20. Sem par de naipe, conta a carta mais alta. O máximo é 33, e o empate é do mão.',`O envit vale ${p(2)}, e o torne sobe para 4. Quem não quer o envit dá ${p(1)}, e quem não quer o torne dá 2.`],
+['A falta','Nas malas, quem ganha a falta fecha a cama. Nas buenas, a falta vale o que falta para quem está na frente.','Quem não quer dá 1, 2 ou 4, conforme o último pedido aceito.'],
+'Os valores mudam de uma mesa para outra. Combinem tudo antes de começar.'],
+en:({p})=>[
+['Setting up','This is Valencian truc, widely played around Valencia. Other parts of Spain have their own rules.','Play one on one or in pairs, with 22 cards of the Spanish deck: 3 to 7 of each suit, the ace of swords and the ace of clubs. Each player gets three cards.',`Each game is called a cama and goes to ${p(24)}. The first 12 are the malas and the last 12 the buenas. The first side to win two camas takes the match.`],
+['Strength of the cards','The four strongest are the ace of swords, the ace of clubs, the 7 of swords and the 7 of coins, in that order.','Then come the 3s, the 7s of cups and clubs, the 6s, the 5s and the 4s.'],
+['Winning the hand','A hand has three tricks, and whoever takes two wins it.','Equal cards tie. If the first trick ties, the next one decides. If the second or the third ties, whoever won the first wins.','If all three tie, the player who led the hand wins.'],
+['Truc',`The hand starts at ${p(1)}. Truc is worth ${p(2)}, retruc 3 and quatre val 4.`,'Joc fora is worth the whole match. Whoever refuses gives away the previous value.'],
+['Envit','A contest of cards in the same suit, held in the first trick.','With two cards of one suit, add their numbers plus 20. Without a pair, your highest card counts. The maximum is 33, and the leader wins ties.',`Envit is worth ${p(2)}, and torne raises it to 4. Refusing envit gives away ${p(1)}, and refusing torne gives away 2.`],
+['La falta','In the malas, whoever wins la falta closes the cama. In the buenas, it is worth what the leading side still needs.','Refusing gives away 1, 2 or 4, depending on the last accepted call.'],
+'Values change from table to table. Agree on everything before you start.'],
+es:({p})=>[
+['Para empezar','Este es el truc valenciano, muy jugado en la zona de Valencia. Otras partes de España tienen reglas propias.','Se juega mano a mano o por parejas, con 22 cartas de la baraja española: del 3 al 7 de cada palo, el as de espadas y el as de bastos. Cada jugador recibe tres cartas.',`Cada partida se llama cama y va a ${p(24)}. Los primeros 12 son las malas y los últimos 12, las buenas. Quien cierra dos camas primero gana la serie.`],
+['Fuerza de las cartas','Las cuatro más fuertes son el as de espadas, el as de bastos, el 7 de espadas y el 7 de oros, en ese orden.','Después vienen los 3, los 7 de copas y de bastos, los 6, los 5 y los 4.'],
+['Quién gana la mano','La mano tiene tres bazas, y gana quien se lleva dos.','Cartas iguales, es parda. Si es en la primera, decide la siguiente. Si es en la segunda o en la tercera, gana quien hizo la primera.','Si las tres son pardas, gana el mano, que es quien juega primero.'],
+['Truc',`La mano empieza valiendo ${p(1)}. El truc vale ${p(2)}, el retruc 3 y el quatre val 4.`,'El joc fora vale la serie entera. Quien no quiere da el valor anterior.'],
+['Envit','Es la disputa de las cartas del mismo palo, en la primera baza.','Con dos cartas del mismo palo, se suman sus números más 20. Sin par, cuenta la carta más alta. El máximo es 33, y el empate es del mano.',`El envit vale ${p(2)}, y el torne lo sube a 4. Quien no quiere el envit da ${p(1)}, y quien no quiere el torne da 2.`],
+['La falta','En las malas, quien gana la falta cierra la cama. En las buenas, vale lo que le falta a quien va ganando.','Quien no quiere da 1, 2 o 4, según el último canto aceptado.'],
+'Los valores cambian de una mesa a otra. Acordad todo antes de empezar.']}};
+const AJUDAX={
+y:{
+pt:({p,A,b})=>[
+['O que é a muestra?','É a carta virada depois de distribuir. O naipe dela define as cinco peças da mão, que ganham de todas as outras cartas.'],
+['Quais são as peças?','O 2, o 4, o 5, o 11 e o 10 do naipe da muestra, nessa ordem. Se a muestra for uma delas, o 12 desse naipe assume o lugar.'],
+['Quanto vale cada pedido?',`A mão vale ${p(1)}. O truco vale 2, o retruco 3 e o vale quatro 4. Quem não quer dá o valor anterior.`],
+['Como se conta o envido?','Com uma peça, some o valor dela, de 27 a 30, à maior das outras duas cartas. Sem peça, some duas cartas do mesmo naipe mais 20.'],
+['Como marco o envido no app?',`Toque em ${b('Envido')}, ${b('Real envido')} ou ${b('Falta envido')} e diga quem pediu. Depois toque em quem ganhou ou em quem não quis. O app soma, e a mão continua.`],
+['E se a dupla tiver duas flores?',`Toque em ${b('Flor')} e diga quem cantou. Se os dois parceiros têm flor, use o botão de 2 flores, que soma 6. Em trios, há também o de 3 flores.`],
+['Até quanto vai a partida?',`Costuma ir até ${p(40)}, com 20 de malas e 20 de buenas. Agora está em ${p(A)}. É possível alterar no menu.`]],
+en:({p,A,b})=>[
+['What is the muestra?','It is the card turned face up after dealing. Its suit sets the five piezas for the hand, which beat every other card.'],
+['Which cards are the piezas?','The 2, 4, 5, 11 and 10 of the muestra suit, in that order. If the muestra is one of them, the 12 of that suit takes its place.'],
+['How much is each call worth?',`A hand is worth ${p(1)}. Truco is worth 2, retruco 3 and vale cuatro 4. Whoever refuses gives up the previous value.`],
+['How do you count envido?','With a pieza, add its value, 27 to 30, to the higher of your other two cards. Without one, add two cards of the same suit plus 20.'],
+['How do I score envido in the app?',`Tap ${b('Envido')}, ${b('Real envido')} or ${b('Falta envido')} and say who called it. Then tap who won or who refused. The app adds it up, and the hand goes on.`],
+['What if a team has two flores?',`Tap ${b('Flor')} and say who called it. If both partners have flor, use the 2 flores button, which adds 6. In threes, there is also one for 3 flores.`],
+['How far does the game go?',`Usually to ${p(40)}, with 20 of malas and 20 of buenas. It is now set to ${p(A)}. You can change it in the menu.`]],
+es:({p,A,b})=>[
+['¿Qué es la muestra?','Es la carta que se da vuelta después de repartir. Su palo define las cinco piezas de la mano, que les ganan a todas las demás.'],
+['¿Cuáles son las piezas?','El 2, el 4, el 5, el 11 y el 10 del palo de la muestra, en ese orden. Si la muestra es una de ellas, el 12 de ese palo ocupa su lugar.'],
+['¿Cuánto vale cada canto?',`La mano vale ${p(1)}. El truco vale 2, el retruco 3 y el vale cuatro 4. Quien no quiere da el valor anterior.`],
+['¿Cómo se cuenta el envido?','Con una pieza, se suma su valor, de 27 a 30, a la mayor de las otras dos cartas. Sin pieza, se suman dos cartas del mismo palo más 20.'],
+['¿Cómo anoto el envido en la app?',`Tocá ${b('Envido')}, ${b('Real envido')} o ${b('Falta envido')} y decí quién lo cantó. Después tocá quién ganó o quién no quiso. La app suma, y la mano sigue.`],
+['¿Y si la pareja tiene dos flores?',`Tocá ${b('Flor')} y decí quién la cantó. Si los dos compañeros tienen flor, usá el botón de 2 flores, que suma 6. De a tres, también está el de 3 flores.`],
+['¿Hasta cuánto va el partido?',`Suele ir a ${p(40)}, con 20 de malas y 20 de buenas. Ahora está en ${p(A)}. Se puede cambiar en el menú.`]]},
+e:{
+pt:({p,A,b})=>[
+['Que truco é este?','É o truc valenciano, jogado com 22 cartas: do 3 ao 7 de cada naipe, o A de espadas e o A de bastos.'],
+['Quais são as cartas mais fortes?','O A de espadas, o A de bastos, o 7 de espadas e o 7 de ouros, nessa ordem. Depois vêm os 3, os outros 7, os 6, os 5 e os 4.'],
+['Quanto vale cada pedido?',`A mão vale ${p(1)}. O truc vale 2, o retruc 3 e o quatre val 4. O joc fora vale a disputa inteira. Quem não quer dá o valor anterior.`],
+['Como se conta o envit?','Com duas cartas do mesmo naipe, some os números delas mais 20. Sem duas do mesmo naipe, vale a carta mais alta. O máximo é 33.'],
+['Como marco o envit no app?',`Toque em ${b('Envit')} ou ${b('La falta')} e diga quem pediu. Se aumentarem, toque em ${b('Torne')}. Depois toque em quem ganhou ou em quem não quis. O app soma, e a mão continua.`],
+['Quanto vale a falta?','Se ninguém chegou à metade da partida, quem ganha a falta fecha a cama. Depois disso, ela vale o que falta para quem está na frente.'],
+['O que é a cama?',`É cada partida, que costuma ir até ${p(24)}. Quem fecha duas primeiro ganha a disputa. Agora está em ${p(A)}.`]],
+en:({p,A,b})=>[
+['Which truco is this?','It is Valencian truc, played with 22 cards: 3 to 7 of each suit, the ace of swords and the ace of clubs.'],
+['Which cards are the strongest?','The ace of swords, the ace of clubs, the 7 of swords and the 7 of coins, in that order. Then come the 3s, the other 7s, the 6s, 5s and 4s.'],
+['How much is each call worth?',`A hand is worth ${p(1)}. Truc is worth 2, retruc 3 and quatre val 4. Joc fora is worth the whole match. Whoever refuses gives up the previous value.`],
+['How do you count envit?','With two cards of one suit, add their numbers plus 20. Without two of a suit, your highest card counts. The maximum is 33.'],
+['How do I score envit in the app?',`Tap ${b('Envit')} or ${b('La falta')} and say who called it. If someone raises, tap ${b('Torne')}. Then tap who won or who refused. The app adds it up, and the hand goes on.`],
+['How much is la falta worth?','If nobody has reached half of the game, whoever wins it closes the cama. After that, it is worth what the leading side still needs.'],
+['What is a cama?',`It is each game, which usually goes to ${p(24)}. The first side to win two takes the match. It is now set to ${p(A)}.`]],
+es:({p,A,b})=>[
+['¿Qué truco es este?','Es el truc valenciano, que se juega con 22 cartas: del 3 al 7 de cada palo, el as de espadas y el as de bastos.'],
+['¿Cuáles son las cartas más fuertes?','El as de espadas, el as de bastos, el 7 de espadas y el 7 de oros, en ese orden. Después vienen los 3, los otros 7, los 6, los 5 y los 4.'],
+['¿Cuánto vale cada canto?',`La mano vale ${p(1)}. El truc vale 2, el retruc 3 y el quatre val 4. El joc fora vale la serie entera. Quien no quiere da el valor anterior.`],
+['¿Cómo se cuenta el envit?','Con dos cartas del mismo palo, se suman sus números más 20. Sin dos del mismo palo, vale la carta más alta. El máximo es 33.'],
+['¿Cómo anoto el envit en la app?',`Toca ${b('Envit')} o ${b('La falta')} y di quién lo cantó. Si suben, toca ${b('Torne')}. Después toca quién ganó o quién no quiso. La app suma, y la mano sigue.`],
+['¿Cuánto vale la falta?','Si nadie llegó a la mitad de la partida, quien gana la falta cierra la cama. Después, vale lo que le falta a quien va ganando.'],
+['¿Qué es la cama?',`Es cada partida, que suele ir a ${p(24)}. Quien cierra dos primero gana la serie. Ahora está en ${p(A)}.`]]}};
 /* ---------- ajuda ---------- */
 // g = truco aberto, ES = gaúcho ou argentino, p(n) = pontuação por extenso, um = nome no singular, V = valores da mão, mao = "Mão de 14", A = até quanto vai, M = melhor de quantas, b = nome de botão em negrito.
 const AJUDA={
 pt:({g,ES,p,um,V,L,mao,A,M,b,nome})=>[
 ['Marcar o placar',[
 ['Como marco uma mão?',`Toque no número da dupla que ganhou, ou no botão logo abaixo dele. O app soma o que a mão está valendo e já passa para a próxima.`],
-['Como marco um truco?',`Toque em ${b('Truco')} e diga quem pediu. O valor da mão muda na hora. Se aumentarem, toque no pedido seguinte: ${ES?'retruco e vale quatro':V.length>4?'seis, nove e doze':'seis e doze'}. No fim, toque na dupla que ganhou.`],
+['Como marco um truco?',`Toque em ${b('Truco')} e diga quem pediu. O valor da mão muda imediatamente. Se aumentarem, toque no pedido seguinte: ${g==='e'?'retruc, quatre val e joc fora':ES?'retruco e vale quatro':V.length>4?'seis, nove e doze':'seis e doze'}. No fim, toque na dupla que ganhou.`],
 [ES?'E se a outra dupla não quiser?':'E se a outra dupla correr?',`Depois do pedido, aparece um botão com o nome da dupla e a palavra ${ES?'"não quiseram"':'"correram"'}. Toque nele, e quem pediu ganha o valor anterior.`],
-['Tem um jeito mais rápido?',`Tem. Deslize o número para cima para somar o truco direto, ou para baixo para tirar ${p(1)}.`],
+['Há um jeito mais rápido?',`Há. Deslize o número para cima para somar o truco direto, ou para baixo para tirar ${p(1)}.`],
 ['Quem dá as cartas?',`O app passa a vez sozinho a cada mão. Se estiver errado, toque no número do jogador certo. O botão ${b('Horário')} troca o sentido.`],
 ['Como funciona o cronômetro?',`Ele começa sozinho no primeiro ${um}, ou quando você toca em ${b('Iniciar')}. Toque de novo para pausar. Ele para no fim de cada partida.`]]],
-[nome,ES?[
+[nome,AJUDAX[g]?AJUDAX[g].pt({p,A,b}):ES?[
 ['Quais são as cartas mais fortes?',g==='u'?'O A de espadas (espadão), o A de paus (bastião), o 7 de espadas e o 7 de ouros, nessa ordem. Depois vêm os 3, os 2 e as outras.':'O A de espadas (ancho de espadas), o A de paus (ancho de bastos), o 7 de espadas e o 7 de ouros, nessa ordem. Depois vêm os 3, os 2 e as outras.'],
 ['Quanto vale cada pedido?',`A mão vale ${p(1)}. O truco vale 2, o retruco 3 e o vale quatro 4. Quem não quer dá o valor anterior.`],
 ['Como se conta o envido?','Com duas cartas do mesmo naipe, some os números delas mais 20. O 10, o 11 e o 12 valem zero. Sem duas do mesmo naipe, vale a carta mais alta. O máximo é 33.'],
@@ -156,50 +271,50 @@ pt:({g,ES,p,um,V,L,mao,A,M,b,nome})=>[
 ...(g==='u'?[['Pode fazer sinal?','No truco cego do regulamento do MTG, não. Os sinais do app servem para mesas que combinam usar.']]:[])]:[
 g==='p'?['O que é a manilha?','É a carta seguinte à que virou na mesa. Se virou o 7, a manilha é o Q. Toque na carta que virou, e o app mostra a manilha.']:['Quais são as manilhas?','São sempre as mesmas: 4 de paus (zap), 7 de copas (copilha), A de espadas (espadilha) e 7 de ouros (pica-fumo), da mais forte para a mais fraca.'],
 ...(g==='p'?[['Qual manilha é a mais forte?','Paus (zap), depois copas (copilha), espadas (espadilha) e ouros (pica-fumo).']]:[]),
-['Quanto vale cada pedido?',`A mão vale ${p(V[0])}. O truco vale ${V[1]}, e os aumentos valem ${V.slice(2).join(', ').replace(/, (\d+)$/,' e $1')}. Quem corre dá o valor anterior.${g==='m'?' Dá para trocar esses valores no menu.':''}`],
+['Quanto vale cada pedido?',`A mão vale ${p(V[0])}. O truco vale ${V[1]}, e os aumentos valem ${V.slice(2).join(', ').replace(/, (\d+)$/,' e $1')}. Quem corre dá o valor anterior.${g==='m'?' É possível alterar esses valores no menu.':''}`],
 ['O que acontece quando mela?','Se melar a primeira, ganha quem fizer a segunda. Se melar a segunda ou a terceira, ganha quem fez a primeira. Se melarem as três, o mais comum é ninguém ganhar.'],
 [`O que é a ${mao.toLowerCase()}?`,`Com ${p(L)}, a dupla olha as cartas do parceiro e decide se joga. Se jogar, a mão vale ${p(V[1])}. Se correr, a outra dupla ganha ${p(V[0])}. Ninguém pode trucar. Com as duas duplas em ${L}, todos jogam no escuro.`],
-['Até quanto vai a partida?',`Agora está em ${p(A)}. Dá para trocar no menu ou em ${b('Minhas preferências')}.`],
+['Até quanto vai a partida?',`Agora está em ${p(A)}. É possível alterar no menu ou em ${b('Minhas preferências')}.`],
 ['Onde vejo os sinais?',`Na aba ${b('Sinais')}. Cada manilha também tem o sinal desenhado ao lado, na tela do placar.`]]],
 ['Modo mesa',[
 ['Para que serve?','Para deixar o celular deitado no meio da mesa, com o placar bem grande. Funciona mesmo com a rotação da tela travada.'],
 ['Como entro e como saio?',`Toque em ${b('Modo mesa')}, abaixo do placar. Para sair, toque em ${b('Modo normal')}.`],
-['Como marco por ali?',`Igual ao placar: toque no número para somar a mão, deslize para cima para o truco e para baixo para tirar ${p(1)}.${ES?' O envido e a flor são marcados só no modo normal.':''}`],
+['Como marco nesse modo?',`Igual ao placar: toque no número para somar a mão, deslize para cima para o truco e para baixo para tirar ${p(1)}.${g==='e'?' O envit é marcado somente no modo normal.':ES?' O envido e a flor são marcados somente no modo normal.':''}`],
 ['O placar está de cabeça para baixo.',`Toque em ${b('Virar')} para mostrar o placar para o outro lado da mesa.`]]],
 ['Disputa, histórico e ranking',[
-['O que quer dizer melhor de 3?',`Ganha a disputa quem vencer duas partidas primeiro. Cada troféu aceso é uma partida ganha. ${M>1?`Agora está em melhor de ${M}.`:'Agora está em uma partida só.'}`],
+['O que quer dizer melhor de 3?',`Ganha a disputa quem vencer duas partidas primeiro. Cada troféu aceso é uma partida ganha. ${M>1?`Agora está em melhor de ${M}.`:'Agora está em uma única partida.'}`],
 ['Quem é o pato?','A dupla que perde a disputa. Toque no pato para ele grasnar.'],
-['O que tem no histórico?','As mãos da partida atual e as partidas já jogadas nesta disputa.'],
-['Como funciona o ranking?','Cada disputa decidida entra sozinha, com as vitórias e as vezes em que a dupla foi pato. Os quatro trucos contam juntos.'],
-['Como ponho o nome da dupla?',`Toque no nome, em cima do placar, e escreva. O X volta ao nome original. Com ${b('Sortear duplas')}, no menu, o app forma as duplas e já põe as iniciais: João e Maria vira J e M. Se houver nome repetido, vai o nome completo.`],
-['Como mando o resultado para o grupo?',`No fim da partida, toque em ${b('Compartilhar resultado')}. Dentro do ranking, use ${b('Compartilhar ranking')}.`]]],
+['O que há no histórico?','As mãos da partida atual e as partidas já jogadas nesta disputa.'],
+['Como funciona o ranking?','Cada disputa decidida entra sozinha, com as vitórias e as vezes em que a dupla foi pato. Todos os trucos contam juntos.'],
+['Como coloco o nome da dupla?',`Toque no nome, em cima do placar, e escreva. O X volta ao nome original. Com ${b('Sortear duplas')}, no menu, o app forma as duplas e já põe as iniciais: João e Maria vira J e M. Se houver nome repetido, vai o nome completo.`],
+['Como envio o resultado para o grupo?',`No fim da partida, toque em ${b('Compartilhar resultado')}. Dentro do ranking, use ${b('Compartilhar ranking')}.`]]],
 ['Corrigir e zerar',[
-['Marquei errado. E agora?',`Para tirar ${p(1)}, toque em −1. Para voltar a jogada inteira, segure ${b('Desfazer a última')}. Dá para desfazer várias vezes.`],
-['Por que preciso segurar o botão?','Para ninguém apagar o placar com um toque sem querer. Segure até o botão encher.'],
-['Qual é a diferença entre os botões de zerar?',`${b('Zerar a partida')} limpa só o placar. ${b('Zerar tudo')} também tira os troféus e os nomes e volta ao padrão. O ranking só zera dentro dele.`],
-['O placar zerou sozinho.','Isso acontece depois de 15 minutos fora do app, para a próxima mesa começar limpa. O ranking continua guardado.']]],
+['Marquei errado. O que faço?',`Para tirar ${p(1)}, toque em −1. Para voltar a jogada inteira, segure ${b('Desfazer a última')}. É possível desfazer várias vezes.`],
+['Por que preciso segurar o botão?','Para que ninguém apague o placar com um toque acidental. Segure até o botão encher.'],
+['Qual é a diferença entre os botões de zerar?',`${b('Zerar a partida')} limpa somente o placar. ${b('Zerar tudo')} também tira os troféus e os nomes e volta ao padrão. O ranking é zerado somente na tela dele.`],
+['O placar zerou sozinho.','Isso acontece depois de 15 minutos fora do app, para que a próxima mesa comece limpa. O ranking continua guardado.']]],
 ['Preferências, idioma e voz',[
 ['Como mudo o padrão das partidas?',`No menu, toque em ${b('Minhas preferências')}. É a mesma tela que aparece ao abrir o app. Para voltar tudo ao original, segure ${b('Resetar minhas preferências')}.`],
-['E para mudar só esta disputa?',`Abra o menu e mude em ${b('Partida')}. A próxima disputa volta ao seu padrão.`],
-['Posso usar um idioma em cada truco?',`Pode. Escolha as bandeiras em ${b('Idioma de cada truco')}, no menu. O botão do globo troca o idioma na hora.`],
-['Como tiro todo o som?','Toque no alto-falante, ao lado do cronômetro. O app inteiro fica em silêncio, mesmo depois de zerar ou de fechar. O som volta quando você tocar ali de novo, ligar no menu ou resetar as preferências.'],
+['E para mudar somente esta disputa?',`Abra o menu e mude em ${b('Partida')}. A próxima disputa volta ao seu padrão.`],
+['Posso usar um idioma em cada truco?',`Pode. Escolha as bandeiras em ${b('Idioma de cada truco')}, no menu. O botão do globo troca o idioma imediatamente.`],
+['Como tiro todo o som?','Toque no alto-falante, ao lado do cronômetro. O app inteiro fica em silêncio, mesmo depois de zerar ou de fechar. O som volta quando você tocar nele novamente, ligar no menu ou resetar as preferências.'],
 ['Como desligo a voz?',`No menu, desligue ${b('Falar os pedidos')} e ${b('Falar o placar a cada mão')}.`],
-['Não sai som.','Aumente o volume do celular. No iPhone, veja também se o modo silencioso está desligado.'],
+['O aplicativo está sem som.','Aumente o volume do celular. No iPhone, veja também se o modo silencioso está desligado.'],
 ['Por que o nome da minha dupla sai em outra voz?','Os pedidos e os números são gravados. O nome que você escreve é lido pela voz do seu celular.']]],
 ['Sobre o app',[
-['Funciona sem internet?','O aplicativo instalado, sim. Só os links do Instagram precisam de internet.'],
-['Meus dados vão para algum lugar?','Não. Placar, nomes e ranking ficam só neste celular.'],
+['Funciona sem internet?','O aplicativo instalado, sim. Somente os links do Instagram precisam de internet.'],
+['Meus dados vão para algum lugar?','Não. Placar, nomes e ranking ficam somente neste celular.'],
 ['Como baixo as regras?',`No fim da tela do placar, toque em ${b('Baixar regras')}. A imagem sai no idioma e no truco que você está usando.`],
-['Como uso sem anúncios?',`Toque em ${b('Assinar')}, que abre o nosso Instagram, @trucouapp, e chame a gente no direct.`]]]],
+['Como uso sem anúncios?',`Toque em ${b('Assinar')}, que abre o nosso Instagram, @trucouapp, e envie uma mensagem direta.`]]]],
 en:({g,ES,p,um,V,L,mao,A,M,b,nome})=>[
 ['Keeping score',[
 ['How do I score a hand?','Tap the number of the team that won, or the button right below it. The app adds what the hand is worth and moves on to the next one.'],
-['How do I score a truco?',`Tap ${b('Truco')} and say who called it. The value of the hand changes right away. If someone raises, tap the next call: ${ES?'retruco and vale cuatro':V.length>4?'six, nine and twelve':'six and twelve'}. At the end, tap the team that won.`],
+['How do I score a truco?',`Tap ${b('Truco')} and say who called it. The value of the hand changes right away. If someone raises, tap the next call: ${g==='e'?'retruc, quatre val and joc fora':ES?'retruco and vale cuatro':V.length>4?'six, nine and twelve':'six and twelve'}. At the end, tap the team that won.`],
 [ES?'What if the other team refuses?':'What if the other team folds?',`After the call, a button shows the team’s name and the word ${ES?'“refused” or “folded”':'“folded”'}. Tap it, and the team that called wins the previous value.`],
 ['Is there a faster way?',`Yes. Swipe the number up to add a truco at once, or down to take away ${p(1)}.`],
 ['Who deals?',`The app moves the deal along after every hand. If it is wrong, tap the right player’s number. The ${b('Horário')} button changes the direction.`],
 ['How does the timer work?',`It starts by itself on the first ${um}, or when you tap ${b('Iniciar')}. Tap again to pause. It stops at the end of each game.`]]],
-[nome,ES?[
+[nome,AJUDAX[g]?AJUDAX[g].en({p,A,b}):ES?[
 ['Which cards are the strongest?','The ace of swords, the ace of clubs, the 7 of swords and the 7 of coins, in that order. Then come the 3s, the 2s and the rest.'],
 ['How much is each call worth?',`A hand is worth ${p(1)}. Truco is worth 2, retruco 3 and vale cuatro 4. Whoever refuses gives up the previous value.`],
 ['How do you count envido?','With two cards of one suit, add their numbers plus 20. The 10, 11 and 12 count zero. Without two of a suit, your highest card counts. The maximum is 33.'],
@@ -218,13 +333,13 @@ g==='p'?['What is the manilha?','It is the card right after the one turned face 
 ['Table mode',[
 ['What is it for?','For leaving the phone lying in the middle of the table with a very large score. It works even if screen rotation is locked.'],
 ['How do I get in and out?',`Tap ${b('Modo mesa')}, below the score. To leave, tap ${b('Modo normal')}.`],
-['How do I score there?',`Just like the score screen: tap the number to add the hand, swipe up for truco and down to take away ${p(1)}.${ES?' Envido and flor can only be scored in normal mode.':''}`],
+['How do I score there?',`Just like the score screen: tap the number to add the hand, swipe up for truco and down to take away ${p(1)}.${g==='e'?' Envit can only be scored in normal mode.':ES?' Envido and flor can only be scored in normal mode.':''}`],
 ['The score is upside down.',`Tap ${b('Virar')} to show the score to the other side of the table.`]]],
 ['Match, history and ranking',[
 ['What does best of 3 mean?',`The first team to win two games takes the match. Each lit trophy is a game won. ${M>1?`It is now set to best of ${M}.`:'It is now set to a single game.'}`],
 ['Who is the duck?','The team that loses the match. Tap the duck to hear it quack.'],
 ['What is in the history?','The hands of the current game and the games already played in this match.'],
-['How does the ranking work?','Every finished match is added by itself, with the wins and the times each team was the duck. All four trucos count together.'],
+['How does the ranking work?','Every finished match is added by itself, with the wins and the times each team was the duck. All trucos count together.'],
 ['How do I name a team?',`Tap the name above the score and type. The X brings back the original name. With ${b('Sortear duplas')}, in the menu, the app draws the teams and fills in the initials: John and Mary becomes J & M. If a name repeats, it uses the full names.`],
 ['How do I send the result to the group?',`At the end of a game, tap ${b('Compartilhar resultado')}. Inside the ranking, use ${b('Compartilhar ranking')}.`]]],
 ['Fixing and resetting',[
@@ -248,12 +363,12 @@ g==='p'?['What is the manilha?','It is the card right after the one turned face 
 es:({g,ES,p,um,V,L,mao,A,M,b,nome})=>[
 ['Anotar el puntaje',[
 ['¿Cómo anoto una mano?','Tocá el número de la pareja que ganó, o el botón que está debajo. La app suma lo que vale la mano y pasa a la siguiente.'],
-['¿Cómo anoto un truco?',`Tocá ${b('Truco')} y decí quién lo cantó. El valor de la mano cambia en el momento. Si suben, tocá el canto siguiente: ${ES?'retruco y vale cuatro':V.length>4?'seis, nueve y doce':'seis y doce'}. Al final, tocá la pareja que ganó.`],
+['¿Cómo anoto un truco?',`Tocá ${b('Truco')} y decí quién lo cantó. El valor de la mano cambia en el momento. Si suben, tocá el canto siguiente: ${g==='e'?'retruc, quatre val y joc fora':ES?'retruco y vale cuatro':V.length>4?'seis, nueve y doce':'seis y doce'}. Al final, tocá la pareja que ganó.`],
 ['¿Y si la otra pareja no quiere?','Después del canto aparece un botón con el nombre de la pareja y las palabras «no quisieron». Tocalo, y quien cantó gana el valor anterior.'],
 ['¿Hay una forma más rápida?',`Sí. Deslizá el número hacia arriba para sumar el truco directo, o hacia abajo para quitar ${p(1)}.`],
 ['¿Quién reparte?',`La app pasa el turno sola en cada mano. Si está mal, tocá el número del jugador correcto. El botón ${b('Horário')} cambia el sentido.`],
 ['¿Cómo funciona el cronómetro?',`Empieza solo con el primer ${um}, o cuando tocás ${b('Iniciar')}. Tocá de nuevo para pausar. Se detiene al final de cada partida.`]]],
-[nome,ES?[
+[nome,AJUDAX[g]?AJUDAX[g].es({p,A,b}):ES?[
 ['¿Cuáles son las cartas más fuertes?','El ancho de espadas, el ancho de bastos, el 7 de espadas y el 7 de oros, en ese orden. Después vienen los 3, los 2 y las demás.'],
 ['¿Cuánto vale cada canto?',`La mano vale ${p(1)}. El truco vale 2, el retruco 3 y el vale cuatro 4. Quien no quiere da el valor anterior.`],
 ['¿Cómo se cuenta el envido?','Con dos cartas del mismo palo, se suman sus números más 20. El 10, el 11 y el 12 valen cero. Sin dos del mismo palo, vale la carta más alta. El máximo es 33.'],
@@ -272,13 +387,13 @@ g==='p'?['¿Qué es la manilha?','Es la carta que sigue a la que se dio vuelta e
 ['Modo mesa',[
 ['¿Para qué sirve?','Para dejar el celular acostado en el medio de la mesa, con el puntaje bien grande. Funciona aunque la rotación de la pantalla esté bloqueada.'],
 ['¿Cómo entro y cómo salgo?',`Tocá ${b('Modo mesa')}, debajo del puntaje. Para salir, tocá ${b('Modo normal')}.`],
-['¿Cómo anoto ahí?',`Igual que en el puntaje: tocá el número para sumar la mano, deslizá hacia arriba para el truco y hacia abajo para quitar ${p(1)}.${ES?' El envido y la flor se anotan solo en el modo normal.':''}`],
+['¿Cómo anoto ahí?',`Igual que en el puntaje: tocá el número para sumar la mano, deslizá hacia arriba para el truco y hacia abajo para quitar ${p(1)}.${g==='e'?' El envit se anota solo en el modo normal.':ES?' El envido y la flor se anotan solo en el modo normal.':''}`],
 ['El puntaje está al revés.',`Tocá ${b('Virar')} para mostrarlo al otro lado de la mesa.`]]],
 ['Serie, historial y ranking',[
 ['¿Qué quiere decir al mejor de 3?',`Gana la serie quien gane dos partidas primero. Cada trofeo encendido es una partida ganada. ${M>1?`Ahora está al mejor de ${M}.`:'Ahora está en una sola partida.'}`],
 ['¿Quién es el pato?','La pareja que pierde la serie. Tocá el pato para que grazne.'],
 ['¿Qué hay en el historial?','Las manos de la partida actual y las partidas ya jugadas en esta serie.'],
-['¿Cómo funciona el ranking?','Cada serie definida entra sola, con las victorias y las veces que la pareja fue pato. Los cuatro trucos cuentan juntos.'],
+['¿Cómo funciona el ranking?','Cada serie definida entra sola, con las victorias y las veces que la pareja fue pato. Todos los trucos cuentan juntos.'],
 ['¿Cómo pongo el nombre de la pareja?',`Tocá el nombre, arriba del puntaje, y escribí. La X vuelve al nombre original. Con ${b('Sortear duplas')}, en el menú, la app arma las parejas y pone las iniciales: Juan y María queda J y M. Si hay un nombre repetido, van los nombres completos.`],
 ['¿Cómo mando el resultado al grupo?',`Al final de la partida, tocá ${b('Compartilhar resultado')}. Dentro del ranking, usá ${b('Compartilhar ranking')}.`]]],
 ['Corregir y reiniciar',[
@@ -306,14 +421,20 @@ pt:{q:n=>`De onde veio o ${n.toLowerCase()}?`,c:'O truco nasceu na Espanha, na r
 p:['No Brasil, não se sabe ao certo quem trouxe nem em que ano. Conta-se que foram jesuítas, bandeirantes ou imigrantes, mas sem documento da época.','Em 1920, o escritor Amadeu Amaral já dizia que era o jogo de cartas mais popular do interior de São Paulo. A marca do paulista é a carta virada, que muda a manilha a cada mão.'],
 m:['Em Minas Gerais, a tradição conta que ele chegou no século 17, com jesuítas e bandeirantes, na época da procura do ouro. Não há documento que comprove a data.','A marca do mineiro são as manilhas fixas, sem carta virada.'],
 u:['No Rio Grande do Sul, é provável que tenha vindo pela fronteira com a Argentina e o Uruguai. Por isso tem baralho espanhol, envido e flor.','Conta-se que ele se espalhou na Guerra do Paraguai, de 1864 a 1870, quando brasileiros e argentinos jogavam juntos. É tradição, sem comprovação.'],
-r:['Os espanhóis levaram o jogo para o Rio da Prata. Ali o truque se juntou à flor e virou o truquiflor, popular do tempo do Vice-Reinado, no fim do século 18, até o século 19.','Os gauchos ficaram famosos por cantar o envido e a flor em versos. O jogo aparece na obra de José Hernández, autor do Martín Fierro, em 1879.']},
+r:['Os espanhóis levaram o jogo para o Rio da Prata. Ali o truque se juntou à flor e virou o truquiflor, popular do tempo do Vice-Reinado, no fim do século 18, até o século 19.','Os gauchos ficaram famosos por cantar o envido e a flor em versos. O jogo aparece na obra de José Hernández, autor do Martín Fierro, em 1879.'],
+y:['A tradição conta que soldados e imigrantes espanhóis levaram o jogo na época da colônia, e que ele já animava as trincheiras do cerco a Montevidéu, em 1811. Não há documento que comprove a data.','A marca do uruguaio é a muestra, a carta virada que cria as peças. Não se sabe quem inventou essa variante.'],
+e:['O truc continua muito popular na região de Valência. A Catalunha e as Ilhas Baleares têm versões próprias.','A marca do valenciano é o baralho de 22 cartas, sem figuras, com o envit no lugar do envido.']},
 en:{q:n=>`Where does ${n} come from?`,c:'Truco was born in Spain, around Catalonia and Valencia, under the name truque or truc. One of the earliest reliable records is a book from 1658, printed in Zaragoza.',
 p:['Nobody knows for sure who brought it to Brazil or in which year. People say it was Jesuits, bandeirantes or immigrants, but there is no document from the time.','In 1920, the writer Amadeu Amaral already called it the most popular card game in the countryside of São Paulo. Its trademark is the turned-up card, which changes the manilha in every hand.'],
 m:['In Minas Gerais, tradition says it arrived in the 17th century with Jesuits and bandeirantes, during the search for gold. No document proves the date.','Its trademark is the fixed manilhas, with no turned-up card.'],
 u:['In Rio Grande do Sul, it probably came across the border with Argentina and Uruguay. That is why it has a Spanish deck, envido and flor.','People say it spread during the Paraguayan War, from 1864 to 1870, when Brazilians and Argentines played together. That is tradition, not proven fact.'],
-r:['The Spanish took the game to the Río de la Plata. There truque joined with flor and became truquiflor, popular from the time of the Viceroyalty, in the late 18th century, until the 19th century.','The gauchos became famous for calling envido and flor in verse. The game appears in the work of José Hernández, author of Martín Fierro, in 1879.']},
+r:['The Spanish took the game to the Río de la Plata. There truque joined with flor and became truquiflor, popular from the time of the Viceroyalty, in the late 18th century, until the 19th century.','The gauchos became famous for calling envido and flor in verse. The game appears in the work of José Hernández, author of Martín Fierro, in 1879.'],
+y:['Tradition says Spanish soldiers and immigrants brought the game in colonial times, and that it was already played in the trenches during the siege of Montevideo, in 1811. No document proves the date.','Its trademark is the muestra, the turned-up card that creates the piezas. Nobody knows who invented this variant.'],
+e:['Truc is still very popular in the Valencia region. Catalonia and the Balearic Islands have their own versions.','The trademark of the Valencian game is its 22-card deck, without face cards, and envit instead of envido.']},
 es:{q:n=>`¿De dónde viene el ${n.toLowerCase()}?`,c:'El truco nació en España, en la zona de Cataluña y Valencia, con el nombre de truque o truc. Uno de los primeros registros confiables es un libro de 1658, de Zaragoza.',
 p:['En Brasil no se sabe con certeza quién lo llevó ni en qué año. Se cuenta que fueron jesuitas, bandeirantes o inmigrantes, pero sin documentos de la época.','En 1920, el escritor Amadeu Amaral ya decía que era el juego de cartas más popular del interior de San Pablo. La marca del paulista es la carta que se da vuelta, que cambia la manilha en cada mano.'],
 m:['En Minas Gerais, la tradición cuenta que llegó en el siglo XVII, con jesuitas y bandeirantes, en la época de la búsqueda del oro. No hay documento que confirme la fecha.','La marca del mineiro son las manilhas fijas, sin carta dada vuelta.'],
 u:['En Río Grande del Sur, es probable que haya llegado por la frontera con la Argentina y el Uruguay. Por eso tiene baraja española, envido y flor.','Se cuenta que se difundió en la Guerra del Paraguay, de 1864 a 1870, cuando brasileños y argentinos jugaban juntos. Es tradición, sin comprobación.'],
-r:['Los españoles llevaron el juego al Río de la Plata. Ahí el truque se juntó con la flor y pasó a ser el truquiflor, popular desde el tiempo del Virreinato, a fines del siglo XVIII, hasta el siglo XIX.','Los gauchos se hicieron famosos por cantar el envido y la flor en verso. El juego aparece en la obra de José Hernández, autor del Martín Fierro, en 1879.']}};
+r:['Los españoles llevaron el juego al Río de la Plata. Ahí el truque se juntó con la flor y pasó a ser el truquiflor, popular desde el tiempo del Virreinato, a fines del siglo XVIII, hasta el siglo XIX.','Los gauchos se hicieron famosos por cantar el envido y la flor en verso. El juego aparece en la obra de José Hernández, autor del Martín Fierro, en 1879.'],
+y:['La tradición cuenta que soldados e inmigrantes españoles llevaron el juego en la época colonial, y que ya se jugaba en las trincheras del sitio de Montevideo, en 1811. No hay documento que confirme la fecha.','La marca del uruguayo es la muestra, la carta que se da vuelta y crea las piezas. No se sabe quién inventó esta variante.'],
+e:['El truc sigue siendo muy popular en la zona de Valencia. Cataluña y las Islas Baleares tienen versiones propias.','La marca del valenciano es la baraja de 22 cartas, sin figuras, con el envit en lugar del envido.']}};

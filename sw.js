@@ -1,5 +1,5 @@
 /* Trucou! uso sem internet. A versão muda sozinha a cada montagem. */
-const VERSAO='trucou-982ae404ea';
+const VERSAO='trucou-a97834d76c';
 const ARQUIVOS=[
  "./",
  "./app.js",
@@ -17,6 +17,9 @@ const ARQUIVOS=[
  "./trucou-regras-argentino-en.png",
  "./trucou-regras-argentino-es.png",
  "./trucou-regras-argentino.png",
+ "./trucou-regras-espanhol-en.png",
+ "./trucou-regras-espanhol-es.png",
+ "./trucou-regras-espanhol.png",
  "./trucou-regras-gaucho-en.png",
  "./trucou-regras-gaucho-es.png",
  "./trucou-regras-gaucho.png",
@@ -26,6 +29,9 @@ const ARQUIVOS=[
  "./trucou-regras-paulista-en.png",
  "./trucou-regras-paulista-es.png",
  "./trucou-regras-paulista.png",
+ "./trucou-regras-uruguaio-en.png",
+ "./trucou-regras-uruguaio-es.png",
+ "./trucou-regras-uruguaio.png",
  "./vozes.js"
 ];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSAO).then(c=>c.addAll(ARQUIVOS.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
