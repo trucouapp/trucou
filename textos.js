@@ -42,7 +42,7 @@ const TX={
 'Voltar ao placar':['Back to score','Volver al puntaje'],'Histórico do {0}':['{0} history','Historial del {0}'],'Partidas jogadas':['Games played','Partidas jugadas'],'{0}ª partida':['Game {0}','{0}ª partida'],'Partida atual, {0} a {1}':['Current game, {0} to {1}','Partida actual, {0} a {1}'],'Nenhuma mão foi jogada ainda.':['No hands played yet.','Todavía no se jugó ninguna mano.'],
 'a mão no escuro':['the blind hand','la mano a ciegas'],'{0} porque a outra dupla correu':['{0} because the other side folded','{0} porque la otra pareja no quiso'],'{0} na correção':['{0} in a correction','{0} en la corrección'],'{0} com {1}':['{0} on {1}','{0} con {1}'],'{0} porque a outra dupla não quis {1}':['{0} because the other side refused {1}','{0} porque la otra pareja no quiso {1}'],
 'Baixar regras':['Download rules','Descargar reglas'],'Regras baixadas':['Rules downloaded','Reglas descargadas'],'Aguarde um instante e toque novamente':['Wait a moment and tap again','Esperá un momento y tocá de nuevo'],'Segure a imagem para salvar':['Hold the image to save it','Mantené apretada la imagen para guardarla'],'Fechar':['Close','Cerrar'],'Regras do truco {0}':['{0} truco rules','Reglas del truco {0}'],
-'Siga no Instagram':['Follow on Instagram','Seguinos en Instagram'],'Siga @trucouapp no Instagram':['Follow @trucouapp on Instagram','Seguí a @trucouapp en Instagram'],'Desenvolvido por {0}':['Developed by {0}','Desarrollado por {0}'],'Denunciar anúncio':['Report ad','Denunciar anuncio'],'Denunciar':['Report','Denunciar'],
+'Quer ver a sua marca aqui?':['Want to see your brand here?','¿Querés ver tu marca acá?'],'Chame o @trucouapp no direct':['Message @trucouapp on Instagram','Escribinos por directo: @trucouapp'],'Chamar no direct':['Send a message','Escribir por directo'],'Siga no Instagram':['Follow on Instagram','Seguinos en Instagram'],'Siga @trucouapp no Instagram':['Follow @trucouapp on Instagram','Seguí a @trucouapp en Instagram'],'Desenvolvido por {0}':['Developed by {0}','Desarrollado por {0}'],'Denunciar anúncio':['Report ad','Denunciar anuncio'],'Denunciar':['Report','Denunciar'],
 'Propaganda':['Advertisement','Publicidad'],'Tirar a propaganda':['Remove the ad','Quitar la publicidad'],'Propaganda em {0} s':['Ad in {0} s','Publicidad en {0} s'],'Pular':['Skip','Saltar'],'Pular em {0} s':['Skip in {0} s','Saltar en {0} s'],'Seguir':['Follow','Seguir'],
 'Assine o app e use sem anúncios':['Subscribe and use it without ads','Suscribite y usala sin anuncios'],'Quer usar sem anúncios?':['Want to use it without ads?','¿Querés usarla sin anuncios?'],'Assinar':['Subscribe','Suscribirme'],'Não, obrigado!':['No, thanks!','¡No, gracias!'],'As assinaturas ainda não abriram. Acompanhe em {0}.':['Subscriptions are not open yet. Follow {0} for news.','Las suscripciones todavía no abrieron. Seguí las novedades en {0}.'],
 'Dá as cartas':['Dealer','Reparte'],'Horário':['Clockwise','Horario'],'Anti-horário':['Anti-clockwise','Anti-horario'],'Sentido':['Direction','Sentido'],'Trocar':['Change','Cambiar'],'Jogador {0}':['Player {0}','Jugador {0}'],'Quantos jogadores':['How many players','Cuántos jugadores'],'Falar o placar a cada mão':['Speak the score after each hand','Decir el puntaje después de cada mano'],
@@ -81,7 +81,7 @@ const TX={
 };
 // Do espanhol rioplatense (voseo) para o da Espanha. Usado quando a pessoa escolhe o espanhol da Espanha.
 const ESPANHA={Abrí:'Abre',Acuerden:'Acordad',Acá:'Aquí',acá:'aquí',Anotá:'Anota',Cambiá:'Cambia',Dejá:'Deja',Dejámelo:'Déjamelo',Deslizá:'Desliza',Elegí:'Elige',Esperá:'Espera',Etiquetá:'Etiqueta',
-Instalá:'Instala',Mantené:'Mantén',Podés:'Puedes',Querés:'Quieres',Sacá:'Quita',Seguinos:'Síguenos',Seguí:'Sigue',Subí:'Sube',Tocalo:'Tócalo',Pegalo:'Pégalo',abrí:'abre',Bajá:'Baja',tenés:'tienes',abrila:'ábrela',Tocá:'Toca',activás:'activas',apagá:'apaga',
+Instalá:'Instala',Mantené:'Mantén',Podés:'Puedes',Querés:'Quieres',Sacá:'Quita',Seguinos:'Síguenos',Seguí:'Sigue',Subí:'Sube',Tocalo:'Tócalo',Pegalo:'Pégalo',escribile:'escríbele',abrí:'abre',Bajá:'Baja',tenés:'tienes',abrila:'ábrela',Tocá:'Toca',activás:'activas',apagá:'apaga',
 cambiá:'cambia',decí:'di',deslizá:'desliza',escribinos:'escríbenos',escribí:'escribe',escribís:'escribes',inventen:'inventad',mantené:'mantén',nadás:'nadas',restablecés:'restableces',tocá:'toca',tocás:'tocas',
 usala:'úsala',usá:'usa',apretado:'pulsado',celular:'móvil',Celular:'Móvil',puntaje:'marcador',Puntaje:'Marcador',parlante:'altavoz',cachete:'mejilla',cachetes:'mejillas',Cachetes:'Mejillas'};
 const NOMES={pt:['Nós','Eles'],en:['We','They'],es:['Nosotros','Ellos']};
@@ -309,6 +309,7 @@ g==='p'?['O que é a manilha?','É a carta seguinte à que virou na mesa. Se vir
 ['Funciona sem internet?','O aplicativo instalado, sim. Somente os links do Instagram precisam de internet.'],
 ['Meus dados vão para algum lugar?','Não. Placar, nomes e ranking ficam somente neste celular.'],
 ['Como baixo as regras?',`No fim da tela do placar, toque em ${b('Baixar regras')}. A imagem sai no idioma e no truco que você está usando.`],
+['Como anuncio a minha marca?','Toque na faixa de propaganda ou chame o @trucouapp no direct do Instagram. Combinamos o formato e o período com você.'],
 ['Como uso sem anúncios?',`Toque em ${b('Assinar')}, que abre o nosso Instagram, @trucouapp, e envie uma mensagem direta.`]]]],
 en:({g,ES,p,um,V,L,mao,A,M,b,nome})=>[
 ['Keeping score',[
@@ -364,6 +365,7 @@ g==='p'?['What is the manilha?','It is the card right after the one turned face 
 ['Does it work offline?','The installed app does. Only the Instagram links need the internet.'],
 ['Is my data sent anywhere?','No. Scores, names and the ranking stay on this phone only.'],
 ['How do I download the rules?',`At the end of the score screen, tap ${b('Baixar regras')}. The image comes in the language and truco you are using.`],
+['How can my brand advertise here?','Tap the ad strip or message @trucouapp on Instagram. We will arrange the format and the period with you.'],
 ['How do I use it without ads?',`Tap ${b('Assinar')}, which opens our Instagram, @trucouapp, and send us a direct message.`]]]],
 es:({g,ES,p,um,V,L,mao,A,M,b,nome})=>[
 ['Anotar el puntaje',[
@@ -419,6 +421,7 @@ g==='p'?['¿Qué es la manilha?','Es la carta que sigue a la que se dio vuelta e
 ['¿Funciona sin internet?','La app instalada, sí. Solo los enlaces de Instagram necesitan internet.'],
 ['¿Mis datos van a algún lado?','No. El puntaje, los nombres y el ranking quedan solo en este celular.'],
 ['¿Cómo descargo las reglas?',`Al final de la pantalla del puntaje, tocá ${b('Baixar regras')}. La imagen sale en el idioma y el truco que estás usando.`],
+['¿Cómo anuncio mi marca?','Tocá la franja de publicidad o escribile a @trucouapp por mensaje directo en Instagram. Acordamos juntos el formato y el período.'],
 ['¿Cómo la uso sin anuncios?',`Tocá ${b('Assinar')}, que abre nuestro Instagram, @trucouapp, y escribinos por mensaje directo.`]]]]};
 /* ---------- de onde veio ---------- */
 // Fontes: Martínez Sáez, Board Game Studies Journal 19 (2025), para 1658, truquiflor e gauchos; Amadeu Amaral, O dialeto caipira (1920). O que não tem documento é apresentado como tradição.

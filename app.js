@@ -95,7 +95,7 @@ const chamaTela=()=>{const d=D();if(d.pr||!(AUTO?AUTO.pronto():window.Nativo))re
 const depois=longo=>{if(longo)oferta('Quer usar sem anúncios?');else $('.fim button')?.focus({preventScroll:true})};
 function abreTela(){D().pr=1;const longo=pa.t===TELA.disputa;if(AUTO){pa=null;fechaAs();$('#fo').hidden=$('#so').hidden=$('#mn').hidden=true;render();return AUTO.mostra(ok=>depois(ok&&longo))}
  pv={t:pa.t,ms:0,u:Date.now()};pa=null;for(const q of['#as','#fo','#li','#so','#tu','#mn'])$(q).hidden=true;
- $('#pc').innerHTML=$('#abre svg').outerHTML+`<b>${T('Siga @trucouapp no Instagram')}</b><a href="https://www.instagram.com/trucouapp/" target="_blank" rel="noopener">${T('Seguir')}</a>`;$('#pd').hidden=true;$('#pu').disabled=true;$('#pr').hidden=false;render();andaTela()}
+ $('#pc').innerHTML=$('#abre svg').outerHTML+`<b>${T('Quer ver a sua marca aqui?')}</b><a href="${DIRETO}" target="_blank" rel="noopener">${T('Chamar no direct')}</a>`;$('#pd').hidden=true;$('#pu').disabled=true;$('#pr').hidden=false;render();andaTela()}
 function fechaTela(){const longo=pv.t===TELA.disputa;pv=null;$('#pr').hidden=true;depois(longo)}
 function andaTela(){const n=Date.now();if(!document.hidden)pv.ms+=Math.min(1000,n-pv.u);pv.u=n;const s=pv.ms/1000,{dura,pula}=pv.t;if(s>=dura)return fechaTela();
  $('#pf').textContent=`${Math.ceil(dura-s)} s`;$('#pb i').style.width=s/dura*100+'%';const b=$('#pu'),l=s>=pula;b.textContent=l?T('Pular'):T('Pular em {0} s',Math.ceil(pula-s));if(l&&b.disabled){b.disabled=false;b.focus({preventScroll:true})}}
@@ -108,7 +108,7 @@ const fim=max=>{const d=D();if(d.a<max&&d.b<max)return'';const g=d.a>=max?0:1,c=
 // Avaliação: enquanto o app não está nas lojas, a nota fica só no aparelho e o botão leva ao Instagram.
 // Quando for publicado, pôr o endereço da loja em LOJA e tirar as estrelas: as lojas proíbem perguntar a nota antes.
 const abre=u=>{const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove()};
-const INSTA='https://www.instagram.com/trucouapp/',LOJA='';
+const INSTA='https://www.instagram.com/trucouapp/',DIRETO='https://ig.me/m/trucouapp',LOJA='';
 const ESTRELA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500l2.900 6.200 6.700.8-5 4.600 1.400 6.700-6-3.400-6 3.400 1.400-6.700-5-4.600 6.700-.8z" stroke="var(--at)" stroke-width="1.800" stroke-linejoin="round"/></svg>';
 let quantas=+guardado('trucou-nota')||5;
 const estrelas=()=>`<div class="nts" role="group" aria-label="${T('Escolha de 1 a 5 estrelas')}">${[1,2,3,4,5].map(n=>`<button type="button" data-a="nota,${n}" class="${n<=quantas?'on':''}" aria-pressed="${n===quantas}" aria-label="${T(n>1?'{0} estrelas':'{0} estrela',n)}">${ESTRELA}</button>`).join('')}</div><a class="b" href="${LOJA||INSTA}" target="_blank" rel="noopener">${T('Avaliar')}</a>`;
@@ -289,8 +289,8 @@ document.addEventListener('keydown',e=>{if($('#ou').hidden)return;if(e.key==='Es
 
 /* ---------- desenhar a tela ---------- */
 function fixos(){$('#ls').innerHTML=classifica().map(o=>`<option value="${esc(o.n)}">`).join('');for(const e of document.querySelectorAll('.cd'))e.innerHTML=cred();document.documentElement.lang=LOCAL[loc];const t=(q,s)=>{$(q).textContent=T(s)},l=(q,s)=>$(q).setAttribute('aria-label',T(s));
- t('#avb','Entendi');t('#ff','Fechar');t('#aq','Assinar');t('#an','Não, obrigado!');t('#pd','Denunciar');t('#at','Siga @trucouapp no Instagram');
- l('#jogos','Jogo');l('#abas','Parte do app');l('#ad','Siga no Instagram');l('#pr','Siga no Instagram');l('#ax','Tirar a propaganda');l('#glo','Trocar o idioma');l('#men','Menu');t('#mst','Modo mesa');t('#mt','Menu');t('#mf','Fechar');$('#glo span').textContent=lang.toUpperCase()}
+ t('#avb','Entendi');t('#ff','Fechar');t('#aq','Assinar');t('#an','Não, obrigado!');t('#pd','Denunciar');t('#at','Quer ver a sua marca aqui?');t('#at2','Chame o @trucouapp no direct');
+ l('#jogos','Jogo');l('#abas','Parte do app');l('#ad','Propaganda');l('#pr','Siga no Instagram');l('#ax','Tirar a propaganda');l('#glo','Trocar o idioma');l('#men','Menu');t('#mst','Modo mesa');t('#mt','Menu');t('#mf','Fechar');$('#glo span').textContent=lang.toUpperCase()}
 function render(topo){jogo=S.g;anota();if(pa&&(pa.g!==S.g||!acabou()))pa=null;const f=document.activeElement?.id;document.documentElement.dataset.g=S.g;document.documentElement.toggleAttribute('data-e',est()==='e');
  fixos();cro();$('#jogos').innerHTML=JOGOS.slice(0,3).map(([k,t])=>bt('jogo,'+k,T(t)+(OUTRO[k]?`<small>${OUTRO[k]}</small>`:''),{p:S.g===k,id:'j'+k})).join('')+abaOutros();
  $('#abas').innerHTML=ABAS.map(([t],i)=>bt('aba,'+i,T(t),{id:'ab'+i})).join('')+bt('aba,3',T('Ajuda'),{id:'ab3',p:hist===3});
@@ -394,7 +394,8 @@ async function compartilha(k){if(fazendo)return;fazendo=1;const st=t=>{const p=$
 
 /* ---------- faixa de propaganda e assinatura ---------- */
 // No aplicativo, o anúncio do Google entra por cima da faixa. Sem internet ou sem anúncio, aparece o convite do Instagram.
-$('#al').href='https://www.instagram.com/trucouapp/';$('#pd').href=TELA.denuncia;
+// A faixa oferece o espaço às marcas. O link abre a conversa com o @trucouapp no direct.
+$('#al').href=DIRETO;$('#pd').href=TELA.denuncia;
 const fechaAs=()=>{$('#as').hidden=true;$('#ar').textContent=''};
 const oferta=t=>{$('#ah').textContent=T(t);$('#as').hidden=false;$('#aq').focus({preventScroll:true})};
 $('#ax').addEventListener('click',()=>oferta('Assine o app e use sem anúncios'));
