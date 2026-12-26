@@ -199,7 +199,10 @@ function menu(){const d=D(),A=alvo(),mx=Math.max(d.a,d.b),O=(l,s,f,x)=>l.map(v=>
 const fechaMenu=()=>{if($('#mn').hidden)return;$('#mn').hidden=true;$('#men').focus({preventScroll:true})};
 const desenhaMenu=()=>{if($('#mn').hidden)return;const f=document.activeElement?.id,y=$('#mc').scrollTop;$('#mc').innerHTML=menu();$('#mc').scrollTop=y;if(f)document.getElementById(f)?.focus({preventScroll:true})};
 $('#men').addEventListener('click',()=>{$('#mn').hidden=false;$('#mc').innerHTML=menu();$('#mc').scrollTop=0;$('#mf').focus({preventScroll:true})});
-$('#mf').addEventListener('click',fechaMenu);$('#mn').addEventListener('click',e=>{if(e.target.id==='mn')fechaMenu()});
+$('#mf').addEventListener('click',fechaMenu);
+// Logo do menu: grita "Trucou!". O da tela principal abre o Instagram.
+$('#mlg').innerHTML=$('.marca>a svg').outerHTML;
+$('#mlg').addEventListener('click',()=>{if(temClipe('trucou'))diz([['trucou']]);const v=$('#mlg svg');v.classList.remove('gt');v.getBoundingClientRect();v.classList.add('gt')});$('#mn').addEventListener('click',e=>{if(e.target.id==='mn')fechaMenu()});
 document.addEventListener('keydown',e=>{if($('#mn').hidden||['#so','#fo','#li','#tu','#as','#av','#pr'].some(q=>!$(q).hidden))return;if(e.key==='Escape')fechaMenu();if(e.key==='Tab')prende(e,'#mn')},true);
 let hist=0;
 // Cada linha do histórico guarda [tipo, valor, nome] e é escrita no idioma da vez.
@@ -628,7 +631,17 @@ const entra0=entra;entra=()=>querInst()?abreInst(1):entra0();
 {const antes=some;some=()=>{antes();if(instE)cenaI(0)}}
 // Tutorial: o passo de instalar liga a animação; os outros desligam.
 {const antes=passo;passo=()=>{if(instE&&!instE.closest('#ij'))paraI();antes();const e=$('#tc .tin');if(e)ligaI(e)};const f0=fechaTutorial;fechaTutorial=()=>{if(instE&&!instE.closest('#ij'))paraI();f0()}}
-$('#tc').addEventListener('click',e=>{const b=e.target.closest('[data-im]');if(b)modeloI(b.dataset.im)});
+$('#tc').addEventListener('click',e=>{const b=e.target.closest('[data-im]');if(b)modeloI(b.dataset.im);else if(e.target.closest('.iv'))cenaI(instP+1)});
+// Deslizar sobre o celular ou a frase troca de passo: esquerda avança, direita volta. No tutorial, voltar no primeiro passo volta o tutorial.
+{let q=null,fim=0;const Z='.iv,.iq',puxa=x=>{for(const e of instE?.querySelectorAll(Z)||[])e.style.transform=x?`translateX(${x}px)`:''},espera=()=>{clearTimeout(instT);if(!parado())instT=setTimeout(()=>cenaI(instP+1),3000)};
+ for(const c of['#ij','#tc'])$(c).addEventListener('pointerdown',e=>{if(e.button||!instE||!e.target.closest(Z))return;e.stopPropagation();q={x:e.clientX,y:e.clientY,id:e.pointerId};clearTimeout(instT)});
+ const ponta=x=>x>0&&!instP||x<0&&instP===passosI().length-1;
+ addEventListener('pointermove',e=>{if(!q||e.pointerId!==q.id||!instE)return;const x=e.clientX-q.x;if(Math.abs(x)>8&&Math.abs(x)>Math.abs(e.clientY-q.y))puxa(x*(ponta(x)?.2:.8))});
+ addEventListener('pointerup',e=>{const o=q;if(!o||e.pointerId!==o.id)return;q=null;puxa(0);if(!instE)return;const x=e.clientX-o.x;if(Math.abs(x)>8)fim=Date.now();if(Math.abs(x)<40||Math.abs(x)<Math.abs(e.clientY-o.y)*1.2)return espera();
+  if(ponta(x)){if(x>0&&!instE.closest('#ij'))tuVai(-1);else espera();return}
+  cenaI(instP+(x<0?1:-1));if(!parado())for(const l of instE.querySelectorAll(Z))l.animate([{transform:`translateX(${x<0?70:-70}px)`,opacity:.2},{transform:'none',opacity:1}],{duration:220,easing:'ease-out'})});
+ addEventListener('pointercancel',()=>{if(q){q=null;puxa(0);espera()}});
+ document.addEventListener('click',e=>{if(Date.now()-fim<350&&e.target.closest(Z)){e.preventDefault();e.stopPropagation()}},true)}
 $('#ij').addEventListener('click',async e=>{const q=e.target.closest('button');if(e.target.id==='ij'||q?.id==='if')return fechaInst();if(q?.dataset.im)return modeloI(q.dataset.im);if(q?.dataset.ip)return cenaI(+q.dataset.ip);if(q?.id==='ina')return instN?.();if(e.target.closest('.iv'))return cenaI(instP+1);
  if(q?.id==='il2'){let ok=0;try{await navigator.clipboard.writeText(LINK);ok=1}catch(x){}q.textContent=ok?T('Link copiado. Cole no navegador'):'trucouapp.github.io/trucou'}});
 document.addEventListener('keydown',e=>{if($('#ij').hidden)return;if(e.key==='Escape')fechaInst();if(e.key==='ArrowRight')cenaI(instP+1);if(e.key==='ArrowLeft')cenaI(instP-1);if(e.key==='Tab')prende(e,'#ij');e.stopImmediatePropagation()},true);
