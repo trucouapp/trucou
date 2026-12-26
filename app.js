@@ -85,17 +85,18 @@ const PATO=`<svg xmlns="http://www.w3.org/2000/svg" class="pato" viewBox="0 0 22
 
 /* ---------- propaganda de tela cheia ---------- */
 // No Android e no iPhone: se o AdMob estiver ligado (window.trucouAds, em nativo.js), é ele quem mostra e fecha.
-// Sem o AdMob, entra o nosso convite para o Instagram, com os tempos abaixo, em segundos. Na página não entra tela cheia.
+// Sem o AdMob (página, PWA e aplicativo), entra o nosso convite às marcas, com os tempos abaixo, em segundos:
+// fim da partida = 7, pula com 3; fim da disputa = 14, pula com 7. Tocar na tela abre a conversa no Instagram, e o tempo espera a pessoa voltar.
 const TELA={partida:{dura:7,pula:3},disputa:{dura:14,pula:7},espera:4,denuncia:'https://www.instagram.com/trucouapp/'};
 let pa=null,pv=null;
 const AUTO=window.trucouAds;
 const espera=()=>T(AUTO?'Propaganda em {0} s':'Aguarde {0} s',Math.max(1,Math.ceil((pa.em-Date.now())/1000)));
-const chamaTela=()=>{const d=D();if(d.pr||!(AUTO?AUTO.pronto():window.Nativo))return;pa={g:S.g,em:Date.now()+TELA.espera*1000,t:fechou()&&melhor()>1?TELA.disputa:TELA.partida}};
+const chamaTela=()=>{const d=D();if(d.pr||AUTO&&!AUTO.pronto())return;pa={g:S.g,em:Date.now()+TELA.espera*1000,t:fechou()&&melhor()>1?TELA.disputa:TELA.partida}};
 // Depois do anúncio longo, no fim da disputa, vem o convite para assinar.
 const depois=longo=>{if(longo)oferta('Quer usar sem anúncios?');else $('.fim button')?.focus({preventScroll:true})};
 function abreTela(){D().pr=1;const longo=pa.t===TELA.disputa;if(AUTO){pa=null;fechaAs();$('#fo').hidden=$('#so').hidden=$('#mn').hidden=true;render();return AUTO.mostra(ok=>depois(ok&&longo))}
  pv={t:pa.t,ms:0,u:Date.now()};pa=null;for(const q of['#as','#fo','#li','#so','#tu','#mn'])$(q).hidden=true;
- $('#pc').innerHTML=$('#abre svg').outerHTML+`<b>${T('Quer ver a sua marca aqui?')}</b><a href="${DIRETO}" target="_blank" rel="noopener">${T('Chamar no direct')}</a>`;$('#pd').hidden=true;$('#pu').disabled=true;$('#pr').hidden=false;render();andaTela()}
+ $('#pc').innerHTML=`<a class="pcl" href="${DIRETO}" target="_blank" rel="noopener">${$('#abre svg').outerHTML}<b>${T('A sua marca pode estar aqui')}</b><span>${T('Toque na tela, chame o @trucouapp no direct e patrocine o Trucou!')}</span><i>${T('Quero patrocinar')}</i></a>`;$('#pd').hidden=true;$('#pu').disabled=true;$('#pr').hidden=false;render();andaTela()}
 function fechaTela(){const longo=pv.t===TELA.disputa;pv=null;$('#pr').hidden=true;depois(longo)}
 function andaTela(){const n=Date.now();if(!document.hidden)pv.ms+=Math.min(1000,n-pv.u);pv.u=n;const s=pv.ms/1000,{dura,pula}=pv.t;if(s>=dura)return fechaTela();
  $('#pf').textContent=`${Math.ceil(dura-s)} s`;$('#pb i').style.width=s/dura*100+'%';const b=$('#pu'),l=s>=pula;b.textContent=l?T('Pular'):T('Pular em {0} s',Math.ceil(pula-s));if(l&&b.disabled){b.disabled=false;b.focus({preventScroll:true})}}
@@ -200,9 +201,11 @@ const fechaMenu=()=>{if($('#mn').hidden)return;$('#mn').hidden=true;$('#men').fo
 const desenhaMenu=()=>{if($('#mn').hidden)return;const f=document.activeElement?.id,y=$('#mc').scrollTop;$('#mc').innerHTML=menu();$('#mc').scrollTop=y;if(f)document.getElementById(f)?.focus({preventScroll:true})};
 $('#men').addEventListener('click',()=>{$('#mn').hidden=false;$('#mc').innerHTML=menu();$('#mc').scrollTop=0;$('#mf').focus({preventScroll:true})});
 $('#mf').addEventListener('click',fechaMenu);
+const balanca=v=>{v.classList.remove('gt');v.getBoundingClientRect();v.classList.add('gt')};
+$('.marca>a').addEventListener('pointerdown',()=>{balanca($('.marca>a svg'));treme(30)});
 // Logo do menu: grita "Trucou!". O da tela principal abre o Instagram.
 $('#mlg').innerHTML=$('.marca>a svg').outerHTML;
-$('#mlg').addEventListener('click',()=>{if(temClipe('trucou'))diz([['trucou']]);const v=$('#mlg svg');v.classList.remove('gt');v.getBoundingClientRect();v.classList.add('gt')});$('#mn').addEventListener('click',e=>{if(e.target.id==='mn')fechaMenu()});
+$('#mlg').addEventListener('click',()=>{if(temClipe('trucou'))diz([['trucou']]);balanca($('#mlg svg'))});$('#mn').addEventListener('click',e=>{if(e.target.id==='mn')fechaMenu()});
 document.addEventListener('keydown',e=>{if($('#mn').hidden||['#so','#fo','#li','#tu','#as','#av','#pr'].some(q=>!$(q).hidden))return;if(e.key==='Escape')fechaMenu();if(e.key==='Tab')prende(e,'#mn')},true);
 let hist=0;
 // Cada linha do histórico guarda [tipo, valor, nome] e é escrita no idioma da vez.
@@ -636,13 +639,19 @@ $('#tc').addEventListener('click',e=>{const b=e.target.closest('[data-im]');if(b
 // Deslizar sobre o celular ou a frase troca de passo: esquerda avança, direita volta. No tutorial, voltar no primeiro passo volta o tutorial.
 {let q=null,fim=0;const Z='.iv,.iq',puxa=x=>{for(const e of instE?.querySelectorAll(Z)||[])e.style.transform=x?`translateX(${x}px)`:''},espera=()=>{clearTimeout(instT);if(!parado())instT=setTimeout(()=>cenaI(instP+1),3000)};
  for(const c of['#ij','#tc'])$(c).addEventListener('pointerdown',e=>{if(e.button||!instE||!e.target.closest(Z))return;e.stopPropagation();q={x:e.clientX,y:e.clientY,id:e.pointerId};clearTimeout(instT)});
+ const desliza=d=>{if(!parado())for(const l of instE.querySelectorAll(Z))l.animate([{transform:`translateX(${d*70}px)`,opacity:.2},{transform:'none',opacity:1}],{duration:220,easing:'ease-out'})};
  const ponta=x=>x>0&&!instP||x<0&&instP===passosI().length-1;
  addEventListener('pointermove',e=>{if(!q||e.pointerId!==q.id||!instE)return;const x=e.clientX-q.x;if(Math.abs(x)>8&&Math.abs(x)>Math.abs(e.clientY-q.y))puxa(x*(ponta(x)?.2:.8))});
  addEventListener('pointerup',e=>{const o=q;if(!o||e.pointerId!==o.id)return;q=null;puxa(0);if(!instE)return;const x=e.clientX-o.x;if(Math.abs(x)>8)fim=Date.now();if(Math.abs(x)<40||Math.abs(x)<Math.abs(e.clientY-o.y)*1.2)return espera();
   if(ponta(x)){if(x>0&&!instE.closest('#ij'))tuVai(-1);else espera();return}
-  cenaI(instP+(x<0?1:-1));if(!parado())for(const l of instE.querySelectorAll(Z))l.animate([{transform:`translateX(${x<0?70:-70}px)`,opacity:.2},{transform:'none',opacity:1}],{duration:220,easing:'ease-out'})});
+  cenaI(instP+(x<0?1:-1));desliza(x<0?1:-1)});
+ // Bolinhas: tocar vai direto ao passo; segurar e arrastar passa de um para o outro.
+ let bo=null;const naBola=x=>{const l=[...bo.e.children].map(e=>{const r=e.getBoundingClientRect();return Math.abs((r.left+r.right)/2-x)}),k=l.indexOf(Math.min(...l));if(k!==instP){const d=k>instP?1:-1;cenaI(k);desliza(d);treme(8)}clearTimeout(instT)};
+ $('#ij').addEventListener('pointerdown',e=>{const b=e.target.closest('.ibo');if(!b||e.button||!instE)return;e.preventDefault();bo={e:b,id:e.pointerId};try{b.setPointerCapture(e.pointerId)}catch(x){}b.classList.add('pg');naBola(e.clientX)});
+ $('#ij').addEventListener('pointermove',e=>{if(bo&&e.pointerId===bo.id)naBola(e.clientX)});
+ for(const k of['pointerup','pointercancel'])$('#ij').addEventListener(k,e=>{if(bo&&e.pointerId===bo.id){bo.e.classList.remove('pg');bo=null;fim=Date.now();espera()}});
  addEventListener('pointercancel',()=>{if(q){q=null;puxa(0);espera()}});
- document.addEventListener('click',e=>{if(Date.now()-fim<350&&e.target.closest(Z)){e.preventDefault();e.stopPropagation()}},true)}
+ document.addEventListener('click',e=>{if(Date.now()-fim<350&&e.target.closest(Z+',.ibo')){e.preventDefault();e.stopPropagation()}},true)}
 $('#ij').addEventListener('click',async e=>{const q=e.target.closest('button');if(e.target.id==='ij'||q?.id==='if')return fechaInst();if(q?.dataset.im)return modeloI(q.dataset.im);if(q?.dataset.ip)return cenaI(+q.dataset.ip);if(q?.id==='ina')return instN?.();if(e.target.closest('.iv'))return cenaI(instP+1);
  if(q?.id==='il2'){let ok=0;try{await navigator.clipboard.writeText(LINK);ok=1}catch(x){}q.textContent=ok?T('Link copiado. Cole no navegador'):'trucouapp.github.io/trucou'}});
 document.addEventListener('keydown',e=>{if($('#ij').hidden)return;if(e.key==='Escape')fechaInst();if(e.key==='ArrowRight')cenaI(instP+1);if(e.key==='ArrowLeft')cenaI(instP-1);if(e.key==='Tab')prende(e,'#ij');e.stopImmediatePropagation()},true);
