@@ -38,7 +38,7 @@ const ini={g:'p',jog:4,cfg:{},nomes:[...NOMES[lang]],modo:'a',vira:null,v:3,p:no
 const KEY='truco-sueca-1';let S=ini;
 const save=()=>guardar(KEY,JSON.stringify(S));
 // Ajustes liga e desliga. Ficam guardados mesmo quando se zera tudo.
-const AJ=[['mesa','Mostrar quem dá as cartas',1],['voz','Falar os pedidos',1],['placar','Falar o placar a cada mão',1],['vibra','Vibrar ao tocar nos botões',1],['tela','Manter a tela acesa',1]];
+const AJ=[['mesa','Mostrar quem dá as cartas',1],['voz','Falar os pedidos',1],['placar','Falar o placar a cada mão',1],['vibra','Vibrar ao tocar nos botões',1],['tela','Manter a tela acesa',1],['abre','Som ao abrir',1]];
 let avisoBrilho=false;
 let brilha=()=>{};
 const liga=k=>S.cfg?.[k]??AJ.find(x=>x[0]===k)[2];
@@ -145,7 +145,7 @@ const vozes=()=>{try{return speechSynthesis.getVoices().filter(v=>v.lang.toLower
 const SOTAQUE={pt:[/BR/i],en:[/US/i],es:[/AR/i,/419|MX|US|UY|CL|CO/i]};
 let vez=0;
 // O iPhone só libera o som a partir de um toque: o primeiro já deixa tudo pronto.
-for(const t of['touchend','click'])document.addEventListener(t,()=>{if(AJ.some(([k])=>/^(voz|placar|alerta)$/.test(k)&&liga(k)))try{ctx()}catch(e){}},{capture:true,passive:true});
+for(const t of['touchend','click'])document.addEventListener(t,()=>{if(AJ.some(([k])=>/^(voz|placar|alerta|abre)$/.test(k)&&liga(k)))try{ctx()}catch(e){}},{capture:true,passive:true});
 // Voz gravada (a mesma nos três idiomas). O que não existe no idioma usa a gravação em português; nome escrito pela pessoa sai na voz do celular.
 const temClipe=k=>VOZ[lang][k]?lang:VOZ.pt[k]?'pt':'';
 const clipe=async k=>{const l=temClipe(k);return som[l+k]=som[l+k]||await ctx().decodeAudioData(Uint8Array.from(atob(VOZ[l][k]),x=>x.charCodeAt(0)).buffer)};
@@ -158,6 +158,14 @@ const fala1=(texto,n)=>new Promise(ok=>{const v=vozes();if(!v.length||n!==vez)re
 let tn=0;
 async function diz(partes){clearTimeout(tn);const n=++vez;cala();for(const p of partes){if(n!==vez)return;try{await(typeof p==='string'?fala1(p,n):clipes(p,n))}catch(e){}}}
 function fala(texto,l){if(!liga('voz'))return;return diz(l.length&&l.every(temClipe)?[l]:[texto])}
+// Vinheta da abertura, criada aqui mesmo: embaralhar, tapa na mesa e dois acordes de viola. Sem arquivo e sem direito autoral de terceiros.
+function vinheta(){try{const c=ctx(),R=c.sampleRate,t=c.currentTime+.05,sai=c.createGain(),lim=c.createDynamicsCompressor();sai.gain.value=.42;sai.connect(lim).connect(c.destination);
+ const buf=(s,f)=>{const b=c.createBuffer(1,Math.ceil(R*s),R);f(b.getChannelData(0));return b},toca=(b,q,v,n)=>{const o=c.createBufferSource(),g=c.createGain();o.buffer=b;g.gain.value=v;(n?o.connect(n):o).connect(g).connect(sai);o.start(q)};
+ const est=buf(.02,d=>{for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**3}),agudo=c.createBiquadFilter();agudo.type='bandpass';agudo.frequency.value=3200;agudo.Q.value=.8;
+ for(let i=0;i<16;i++)toca(est,t+.5*(1-(1-i/16)**1.6),.35+i*.03,agudo);
+ toca(buf(.3,d=>{let f=0;for(let i=0;i<d.length;i++){const x=i/R;f+=2*Math.PI*(55+110*Math.exp(-x*40))/R;d[i]=Math.sin(f)*Math.exp(-x*14)+(Math.random()*2-1)*.5*Math.exp(-x*90)}}),t+.54,.9);
+ const corda=(f,s)=>buf(s,d=>{const N=Math.round(R/f),p=Float32Array.from({length:N},()=>Math.random()*2-1);for(let k=0;k<2;k++)for(let i=N-1;i;i--)p[i]=(p[i]+p[i-1])/2;for(let i=0,j=0;i<d.length;i++){d[i]=p[j]*Math.min(1,(d.length-i)/(R*.15));const m=(j+1)%N;p[j]=(p[j]+p[m])*.498;j=m}});
+ const acorde=(q,n,s,v)=>n.forEach((f,i)=>toca(corda(f,s),q+i*.016,v));acorde(t+.56,[196,246.94,293.66,392],.3,.42);acorde(t+.8,[196,293.66,392,493.88,587.33,783.99],1.5,.46)}catch(e){}}
 function quac(){for(const p of document.querySelectorAll('.pato')){p.classList.remove('fala');p.getBoundingClientRect();p.classList.add('fala')}
  try{ctx();const toca=()=>[0,.3,.6,1.05].forEach((x,i)=>nota(ax,ax.currentTime+.03+x,[300,285,270,320][i]));ax.state!=='running'?ax.resume().then(toca,()=>{}):toca()}catch(e){}}
 
@@ -262,8 +270,10 @@ const ir=h=>{if(hist===h)return;hist=h;try{location.hash=['placar','historico','
 addEventListener('hashchange',()=>{const h=pagina();if(h!==hist){hist=h;render(1)}});
 let ta=0;
 const some=()=>{clearTimeout(ta);const a=$('#abre');a.classList.add('sai');ta=setTimeout(()=>{a.hidden=true},350)};
-function abertura(){const a=$('#abre');$('#abc').innerHTML=cred();clearTimeout(ta);a.hidden=false;a.classList.remove('sai');ta=setTimeout(some,2600)}
-$('#abre').addEventListener('click',some);
+// O navegador só libera som depois de um toque. Por isso, com "Som ao abrir" ligado, a abertura espera o toque para tocar a vinheta e falar "Trucou!".
+let espAb=0;
+function abertura(quer=liga('abre')){const a=$('#abre');$('#abc').innerHTML=(quer?`<p id="abt">${T('Toque para começar')}</p>`:'')+cred();clearTimeout(ta);a.hidden=false;a.classList.remove('sai');espAb=quer?1:0;if(!quer)ta=setTimeout(some,2600)}
+$('#abre').addEventListener('click',e=>{if(e.target.closest('a'))return;if(espAb){espAb=0;vinheta();clearTimeout(tn);if(temClipe('trucou'))tn=setTimeout(()=>diz([['trucou']]),900);clearTimeout(ta);ta=setTimeout(some,450)}else some()});
 const parada=d=>!(d.a||d.b||d.wa||d.wb||d.log.length||d.cr||d.n||d.ev);
 const limpo=()=>({wa:0,wb:0,ps:[],a:0,b:0,n:0,log:[],q:null,st:null,cr:null,pr:0,ev:null,ej:0,dc:0,T:0,M:0,rk:0});
 function limpa(js){const nm=S.nomes;for(const j of js){const{un,...d}=S[j];empilha(S[j],{...d,nm,aj:{jog:S.jog,cfg:{...S.cfg},...(j==='m'?{modo:S.modo}:j==='p'?{vira:S.vira}:{})}});Object.assign(S[j],limpo());if(j==='m')S.modo=PMODO();if(j==='p')S.vira=null}S.nomes=[...NOMES[lang]];S.jog=PJOG();S.cfg={...S.cfg,anti:PANTI()}}
@@ -413,7 +423,7 @@ document.addEventListener('keydown',e=>{const g=$('#gr');if(g.hidden||!g.classLi
 let sg=0,sq=null;const ZQ='.sg';
 const solta=()=>{clearTimeout(sg);sg=0;document.querySelectorAll(ZQ).forEach(b=>b.classList.remove('segura'))};
 // Tudo o que não tem volta pede para segurar. O desfazer é mais rápido, porque às vezes se usa várias vezes seguidas.
-const segura=b=>{if(sg||b.disabled)return;sq=b.id;const k=b.dataset.h||b.id;b.classList.add('segura');sg=setTimeout(()=>{solta();const x=k==='reseta'?F[k]():(fechaMenu(),F[k]());if(x!==2)render(x);treme(80)},k==='desf'?700:1200)};
+const segura=b=>{if(sg||b.disabled)return;sq=b.id;const k=b.dataset.h||b.id;b.classList.add('segura');sg=setTimeout(()=>{solta();const x=k==='reseta'?F[k]():(fechaMenu(),F[k]());if(x!==2)render(x);treme(80);if(k==='desf'&&!acabou())narra()},k==='desf'?700:1200)};
 document.addEventListener('pointerdown',e=>{const b=e.target.closest(ZQ);if(b&&!e.button)segura(b)});
 for(const x of['pointerup','pointercancel','blur'])addEventListener(x,solta);
 document.addEventListener('pointermove',e=>{if(sg&&document.elementFromPoint(e.clientX,e.clientY)?.closest(ZQ)?.id!==sq)solta()});
@@ -434,7 +444,8 @@ document.addEventListener('pointerup',e=>{const g=gs;gs=null;if(!g||g.id!==e.poi
 document.addEventListener('click',e=>{if(e.target.closest('button,select')&&!e.target.closest(ZQ))treme(15)},true);
 
 /* ---------- falar o placar ---------- */
-function narra(){if(!liga('placar'))return;const d=D(),q=['nos','eles'],num=[d.a,d.b];clearTimeout(tn);tn=setTimeout(()=>{if(d.a===d.b)return diz([['empate','n'+d.a]]);const l=[];for(const i of[0,1]){const pd=S.nomes[i]===NOMES[lang][i];if(pd)l.push([q[i],'n'+num[i]]);else l.push(porInteiro(i),['n'+num[i]])}diz(l)},50)}
+// v = quanto mudou: fala "mais um", "menos um" antes do placar, se houver a gravação.
+function narra(v){if(!liga('placar'))return;const mais=v?(v>0?'mais':'menos')+Math.abs(v):'',ant=mais&&temClipe(mais)?[[mais]]:[];const d=D(),q=['nos','eles'],num=[d.a,d.b];clearTimeout(tn);tn=setTimeout(()=>{if(d.a===d.b)return diz([...ant,['empate','n'+d.a]]);const l=[...ant];for(const i of[0,1]){const pd=S.nomes[i]===NOMES[lang][i];if(pd)l.push([q[i],'n'+num[i]]);else l.push(porInteiro(i),['n'+num[i]])}diz(l)},50)}
 
 /* ---------- modo mesa ---------- */
 // O celular fica deitado no meio da mesa. Com a tela em pé (no aplicativo ela não gira), o conteúdo é que gira 90 graus; "Virar" mostra para o outro lado.
@@ -511,7 +522,7 @@ $('#avb').addEventListener('click',fecha);
 document.addEventListener('keydown',e=>{if($('#av').hidden)return;if(e.key==='Escape')fecha();if(e.key==='Tab')e.preventDefault()});
 
 /* ---------- toques ---------- */
-document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const[k,...a]=b.dataset.a.split(',');$('#gr').hidden=true;const an=est(),ja=acabou(),x=F[k](...a);if(x!==2)render(x);if(/^(gan|cor|env)$/.test(k)){avisa(an);if($('#av').hidden&&!acabou())narra()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const[k,...a]=b.dataset.a.split(',');$('#gr').hidden=true;const an=est(),ja=acabou(),so0=D().a+D().b,x=F[k](...a);if(x!==2)render(x);if(/^(gan|cor|env|aj)$/.test(k)){const v=D().a+D().b-so0;avisa(an);if(v&&$('#av').hidden&&!acabou())narra(v)}
  if(k==='quac')return quac();if(/^(gan|cor|env)$/.test(k)&&!ja&&acabou()){chamaTela();render();$('#tela').scrollTop+=$('.fim').getBoundingClientRect().top-$('#tela').getBoundingClientRect().top-4;alerta()}});
 document.addEventListener('input',e=>{const m=/^nome([01])$/.exec(e.target.id);if(m){S.nomes[m[1]]=e.target.value.trim()||NOMES[lang][m[1]];document.querySelectorAll(`[data-n="${m[1]}"]`).forEach(x=>x.textContent=S.nomes[m[1]]);document.querySelectorAll(`[data-v^="${m[1]},"]`).forEach(x=>x.textContent=conj(...x.dataset.v.split(',')));$('#rn'+m[1]).hidden=S.nomes[m[1]]===NOMES[lang][m[1]];anota();save()}});
 document.addEventListener('focusin',e=>{if(/^nome/.test(e.target.id))e.target.select()});
@@ -624,8 +635,8 @@ if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWor
 /* ---------- começo ---------- */
 let tl=null;const acesa=async()=>{const quer=!!liga('tela');window.Nativo?.acesa?.(quer);if(!quer){tl?.release?.();tl=null;return}if(document.hidden||tl&&!tl.released)return;try{tl=await navigator.wakeLock?.request('screen')||null}catch(e){tl=null}};
 document.addEventListener('visibilitychange',acesa);document.addEventListener('click',acesa);
-abertura();
 let L=null;try{L=JSON.parse(guardado(KEY))}catch(e){}
+abertura(!!(L?.cfg?.abre??1));
 const start=d=>{if(d?.lang&&novoAqui){base=lang=d.lang;novoAqui=false}const x=d?.S||L;if(x?.p&&x?.m){S={...ini,...x};if(!CHAVES.includes(S.g))S.g='p';if(!x.v)S.vira=null;if((x.v||0)<3){for(const j of CHAVES){const d=S[j];if(parada(d)){if(d.M===5)d.M=0}else d.M=d.M||5}S.v=3}}if(venceu())try{location.hash='placar'}catch(e){}if(!d?.S&&S.g!=='p'&&parada(D()))S.g='p';alinha();marca();hist=pagina();render();acesa();brilha();if(novoAqui)abreIdioma();else if(!d?.S)entra()};
 start();
 }
