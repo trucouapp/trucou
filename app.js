@@ -170,7 +170,7 @@ let vez=0;
 for(const t of['touchend','click'])document.addEventListener(t,()=>{if(!mudo&&AJ.some(([k])=>/^(voz|placar|alerta|abre)$/.test(k)&&liga(k)))try{ctx()}catch(e){}},{capture:true,passive:true});
 // Voz gravada (a mesma nos três idiomas). O que não existe no idioma usa a gravação em português; nome escrito pela pessoa sai na voz do celular.
 VOZ.pt['Contraflor al resto']=VOZ.es['Contraflor al resto']=VOZ.es['Contraflor e o resto'];
-const temClipe=k=>VOZ[lang][k]?lang:VOZ.pt[k]?'pt':'';
+const temClipe=k=>(lang==='en'?['en','es','pt']:[lang,'pt','es']).find(l=>VOZ[l][k])||'';
 const clipe=async k=>{const l=temClipe(k);return som[l+k]=som[l+k]||await ctx().decodeAudioData(Uint8Array.from(atob(VOZ[l][k]),x=>x.charCodeAt(0)).buffer)};
 let tocando=[];const cala=()=>{for(const o of tocando)try{o.stop()}catch(e){}tocando=[];try{speechSynthesis.cancel()}catch(e){}};
 const dorme=ms=>new Promise(r=>setTimeout(r,ms));
@@ -317,7 +317,7 @@ function limpa(js){const nm=S.nomes;for(const j of js){const{un,...d}=S[j];empil
 const VISTO='trunaza-visto',LIMITE=15*60*1000;
 const marca=()=>guardar(VISTO,Date.now());
 function venceu(){const t=+guardado(VISTO);if(!t||Date.now()-t<LIMITE)return false;
- const js=CHAVES.filter(j=>{const d=S[j];return !parada(d)||(d.T||PADRAO(j))!==PADRAO(j)||(d.M||MELHOR(j))!==MELHOR(j)||(j==='m'?S.modo!==PMODO():j==='p'&&S.vira!=null)}),nomes=S.nomes.some((n,i)=>n!==NOMES[lang][i]);if(!js.length&&!nomes&&!!S.cfg?.anti===!!PANTI()&&S.jog===PJOG())return false;limpa(js);S.g='p';return true}
+ const js=CHAVES.filter(j=>{const d=S[j];return !parada(d)||(d.T||PADRAO(j))!==PADRAO(j)||(d.M||MELHOR(j))!==MELHOR(j)||(j==='m'?S.modo!==PMODO():j==='p'&&S.vira!=null)}),nomes=S.nomes.some((n,i)=>n!==NOMES[lang][i]);if(!js.length&&!nomes&&!!S.cfg?.anti===!!PANTI()&&S.jog===PJOG()&&S.g==='p')return false;limpa(js);S.g='p';return true}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return marca();if(venceu()){alinha();abertura();pa=pv=null;$('#ms').hidden||fechaMesa();$('#av').hidden=$('#gr').hidden=$('#pr').hidden=true;ir(0);render(1);if(!novoAqui&&$('#op').hidden)entra()}marca()});
 addEventListener('pagehide',marca);setInterval(()=>{if(!document.hidden)marca()},15000);
 const F={
@@ -333,7 +333,7 @@ const F={
  desf:()=>{const d=D(),x=d.un.pop();if(x){const rk=d.rk;const{nm:q,aj,...o}=JSON.parse(x),A=o.T||PADRAO(S.g),fimAntes=acabou();Object.assign(S,aj);S[S.g]={...o,un:d.un};if(q)S.nomes=q;else if(o.a<A&&o.b<A){D().cr=!o.cr&&d.cr?.s?null:d.cr;D().pr=d.pr;if(fimAntes)retoma(D())}if(rk>0&&D().rk!==rk&&campeao()<0)tira(rk)}},
  nova:()=>{guarda();const d=D(),f=fechou(),{T:A,M}=d;Object.assign(d,f?{...limpo(),dc:d.dc}:{...limpo(),dc:d.dc,wa:d.wa,wb:d.wb,ps:d.ps,cr:d.cr?{t:0,i:Date.now()}:null},f?{T:0,M:0}:{T:A,M});if(f&&S.g==='m'){const u=JSON.parse(d.un.at(-1));d.un[d.un.length-1]=JSON.stringify({...u,aj:{modo:S.modo}});S.modo=PMODO()}novaMao();return 1},
  zerar:()=>{limpa([S.g]);ir(0);return 1},
- nome:i=>{S.nomes[i]=NOMES[lang][i]},sentido:()=>{S.cfg={...S.cfg,anti:S.cfg?.anti?0:1}},brilho:v=>{S.cfg={...S.cfg,brilho:+v};brilha()},cores:v=>{S.cfg={...S.cfg,branco:+v};brilha()},da:i=>{D().dc=+i},sorteio:()=>{abreSorteio();return 2},pulaOp:()=>{pulaOp();return 2},reseta:()=>{fechaMenu();mudo=false;guardar('trucou-mudo',0);desenhaSom();for(const k of['trucou-oculta','trucou-recorda'])guardar(k,0);guardar('trucou-lembrar',1);MAPA={};AGORA='';const m=$('#op').hidden||peloMenu;volta0();abreOp(m);return 2},prefs:()=>{fechaMenu();abreOp(1);return 2},ajuda:()=>{fechaMenu();ir(3);return 1},tutorial:()=>{fechaMenu();abreTutorial();return 2},
+ nome:i=>{S.nomes[i]=NOMES[lang][i]},sentido:()=>{S.cfg={...S.cfg,anti:S.cfg?.anti?0:1}},brilho:v=>{S.cfg={...S.cfg,brilho:+v};brilha()},cores:v=>{S.cfg={...S.cfg,branco:+v};brilha()},da:i=>{D().dc=+i},sorteio:()=>{abreSorteio();return 2},pulaOp:()=>{pulaOp();return 2},reseta:()=>{fechaMenu();mudo=false;guardar('trucou-mudo',0);desenhaSom();for(const k of['trucou-oculta','trucou-recorda'])guardar(k,0);guardar('trucou-lembrar',1);MAPA={};AGORA='';const m=$('#op').hidden||peloMenu;S.g='p';ir(0);volta0();abreOp(m);return 2},prefs:()=>{fechaMenu();abreOp(1);return 2},ajuda:()=>{fechaMenu();ir(3);return 1},tutorial:()=>{fechaMenu();abreTutorial();return 2},
  zerap:()=>{guarda();const d=D(),{T:A,M,wa,wb,ps}=d;if(acabou())return F.nova();Object.assign(d,limpo(),{T:A,M,wa,wb,ps});novaMao();return 1},
  vira:v=>{S.vira=S.vira===v?null:v},quac:()=>2,nota:n=>{quantas=+n;guardar('trucou-nota',n);document.querySelectorAll('.nts').forEach(e=>[...e.children].forEach((x,i)=>{x.classList.toggle('on',i<quantas);x.setAttribute('aria-pressed',i+1===quantas)}));return 2},baixar:()=>{baixa();return 2},compartilha:k=>{compartilha(k);return 2},apaga:()=>{RK=[];guarda2();for(const j of CHAVES)if(S[j].rk)S[j].rk=-1}};
 
