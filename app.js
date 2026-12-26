@@ -285,7 +285,7 @@ function cartasS(){return `<h1>${T('Valor das cartas')}</h1><div class="so">${VA
 const MAN=[['c','zap','Zap','Piscar um olho'],['h','copas','Copilha','Levantar a sobrancelha'],['s','esp','Espadilha','Língua na bochecha'],['d','ouros','Pica-fumo','Mostrar a língua']];
 // Nomes de cada manilha. O primeiro aparece no placar; os outros, na janela que abre ao tocar nela.
 const NAIPEM=['Paus','Copas','Espadas','Ouros'];
-const NOMESM={p:[['Zap','gato','zorro'],['Copas','copeta','copilha','copão'],['Espadilha','espada'],['Mole','pica-fumo','ourinho','bebinho']],m:[['Zap','gato','zorro'],['Copilha','copeta','copas'],['Espadilha','espada'],['Pica-fumo','mole','bebinho']]};
+const NOMESM={p:[['Zap','gato','zorro'],['Copas','copeta','copilha','copão'],['Espadilha','espada'],['Ourinho','pica-fumo','mole','bebinho']],m:[['Zap','gato','zorro'],['Copilha','copeta','copas'],['Espadilha','espada'],['Pica-fumo','mole','bebinho']]};
 const juntaOu=l=>l.slice(0,-1).join(', ')+' '+T('ou {0}',l.at(-1));
 let voltaN=null;
 function abreNomes(i){let e=$('#nm');if(!e){e=document.createElement('div');e.id='nm';e.setAttribute('role','dialog');e.setAttribute('aria-modal','true');e.setAttribute('aria-labelledby','nmt');document.body.append(e);
