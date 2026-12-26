@@ -32,7 +32,7 @@ function alinha(){if(!PEDE.includes(S.g))AGORA='';if(!novoAqui)gravaIdioma();mud
 
 /* ---------- jogos ---------- */
 const NP={c:['♣'],h:['♥'],s:['♠'],d:['♦']},RED={h:1,d:1};
-const JOGOS=[['p','Paulista'],['m','Mineiro'],['u','Gaúcho'],['r','Argentino'],['y','Uruguaio'],['e','Espanhol']],CHAVES=JOGOS.map(x=>x[0]),NOME={p:'paulista',m:'mineiro',u:'gaúcho',r:'argentino',y:'uruguaio',e:'espanhol'},OUTRO={u:'Gaudério/cego',e:'Truc valenciano'};
+const JOGOS=[['p','Paulista'],['m','Mineiro'],['u','Gaúcho'],['r','Argentino'],['y','Uruguaio'],['e','Espanhol']],CHAVES=JOGOS.map(x=>x[0]),NOME={p:'paulista',m:'mineiro',u:'gaúcho',r:'argentino',y:'uruguaio',e:'espanhol'},OUTRO={u:'Gaudério/Cego',e:'Truc valenciano'};
 const OT=[...'32AKJQ7654'],OE=['3','2','A','12','11','10','7','6','5','4'],OV=['3','7','6','5','4'],CIC=[...'4567QJKA23'];
 const MODOS={p:[1,3,6,9,12],a:[2,4,8,12],b:[2,4,8,10,12],c:[1,3,6,9,12],e:[1,2,3,4],v:[1,2,3,4,99]};
 // Joc fora, do truco espanhol: vale a disputa inteira. 99 é a marca dele na lista de valores.
