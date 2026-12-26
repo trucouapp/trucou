@@ -32,7 +32,7 @@ function alinha(){if(!PEDE.includes(S.g))AGORA='';if(!novoAqui)gravaIdioma();mud
 
 /* ---------- jogos ---------- */
 const NP={c:['♣'],h:['♥'],s:['♠'],d:['♦']},RED={h:1,d:1};
-const JOGOS=[['p','Paulista'],['m','Mineiro'],['u','Gaúcho'],['r','Argentino'],['y','Uruguaio'],['e','Espanhol']],CHAVES=JOGOS.map(x=>x[0]),NOME={p:'paulista',m:'mineiro',u:'gaúcho',r:'argentino',y:'uruguaio',e:'espanhol'},OUTRO={u:'Gaudério/Cego',e:'Truc valenciano'};
+const JOGOS=[['p','Paulista'],['m','Mineiro'],['u','Gaúcho'],['r','Argentino'],['y','Uruguaio'],['e','Espanhol']],CHAVES=JOGOS.map(x=>x[0]),NOME={p:'paulista',m:'mineiro',u:'gaúcho',r:'argentino',y:'uruguaio',e:'espanhol'},OUTRO={u:'Gaudério/Cego',r:'Truco criollo',y:'Truco con muestra',e:'Truc valenciano'};
 const OT=[...'32AKJQ7654'],OE=['3','2','A','12','11','10','7','6','5','4'],OV=['3','7','6','5','4'],CIC=[...'4567QJKA23'];
 const MODOS={p:[1,3,6,9,12],a:[2,4,8,12],b:[2,4,8,10,12],c:[1,3,6,9,12],e:[1,2,3,4],v:[1,2,3,4,99]};
 // Joc fora, do truco espanhol: vale a disputa inteira. 99 é a marca dele na lista de valores.
@@ -272,7 +272,7 @@ function sinais(){const m=S.g==='p'?manilha():0,L=SINAISX[S.g]||ES()&&SINAISES||
 // História curta do truco aberto: fecha as Regras e o grupo dele na Ajuda.
 const origem=()=>{const O=ORIGEM[lang],n=nomeT(JOGOS.find(j=>j[0]===S.g)[1]);return{q:O.q(n),p:[O.c,...O[S.g]].map(daEspanha)}};
 function regras(){const o=origem();const L=corrigeES(REGRASX[S.g]?REGRASX[S.g][lang]({p:pts}):ES()?REGRASES[lang]({U:S.g==='u',T:alvo(),p:pts}):REGRAS[lang]({P:S.g==='p',V:vals(),L:limite(),p:pts,mao:nomeMao()})),f=L.at(-1);
- return `<h1>${T('Como jogar truco {0}',T(NOME[S.g]))}</h1><div class="re">${L.slice(0,-1).map(([t,...p])=>`<div class="t"><h3>${t}</h3>${p.map(x=>`<p>${x}</p>`).join('')}</div>`).join('')}</div><p style="margin-top:14px">${f}</p><div class="re"><div class="t"><h3>${o.q}</h3>${o.p.map(x=>`<p>${x}</p>`).join('')}</div></div>`}
+ return `<h1>${T('Como jogar truco {0}',T(NOME[S.g]))}</h1>${OUTRO[S.g]?`<p style="margin:4px 0 12px">${T('Também conhecido como {0}.',`<b>${OUTRO[S.g].replace('/',' / ')}</b>`)}</p>`:''}<div class="re">${L.slice(0,-1).map(([t,...p])=>`<div class="t"><h3>${t}</h3>${p.map(x=>`<p>${x}</p>`).join('')}</div>`).join('')}</div><p style="margin-top:14px">${f}</p><div class="re"><div class="t"><h3>${o.q}</h3>${o.p.map(x=>`<p>${x}</p>`).join('')}</div></div>`}
 const ABAS=[['Placar',truco],['Sinais',sinais],['Regras',regras]];
 
 /* ---------- outros trucos ---------- */
@@ -304,13 +304,13 @@ const pagina=()=>Math.max(0,['','#historico','#ranking','#ajuda'].indexOf(locati
 const ir=h=>{if(hist===h)return;hist=h;try{location.hash=['placar','historico','ranking','ajuda'][h]}catch(e){}};
 addEventListener('hashchange',()=>{const h=pagina();if(h!==hist){hist=h;render(1)}});
 let ta=0;
-const some=()=>{clearTimeout(ta);const a=$('#abre');a.classList.add('sai');ta=setTimeout(()=>{a.hidden=true},350)};
+let some=()=>{clearTimeout(ta);const a=$('#abre');a.classList.add('sai');ta=setTimeout(()=>{a.hidden=true},350)};
 // O navegador só libera som depois de um toque. Por isso, com "Som ao abrir" ligado, a abertura espera o toque para falar "Trucou!".
 // O alto-falante da abertura liga e desliga o som sem entrar no app.
 let espAb=0;
-function abertura(quer=liga('abre')){const a=$('#abre');espAb=quer&&!mudo?1:0;$('#abc').innerHTML=`<p id="abt" ${espAb?'':'hidden'}>${T('Toque para começar')}</p>`+cred();desenhaSom();clearTimeout(ta);a.hidden=false;a.classList.remove('sai');if(!espAb)ta=setTimeout(some,2600)}
+function abertura(quer=liga('abre')){const a=$('#abre');espAb=quer&&!mudo?1:0;$('#abc').innerHTML=`<p id="abt" ${espAb?'':'hidden'}>${T('Toque para começar')}</p>`+cred();desenhaSom();clearTimeout(ta);a.hidden=false;a.classList.remove('sai');if(!espAb)ta=setTimeout(()=>some(),2600)}
 $('#abre').addEventListener('click',e=>{if(e.target.closest('a'))return;if(e.target.closest('#abs')){mudaSom(!mudo,1);clearTimeout(ta);espAb=1;$('#abt').hidden=false;return}
- if(espAb){espAb=0;if(liga('abre')&&temClipe('trucou'))diz([['trucou']]);clearTimeout(ta);ta=setTimeout(some,450)}else some()});
+ if(espAb){espAb=0;if(liga('abre')&&temClipe('trucou'))diz([['trucou']]);clearTimeout(ta);ta=setTimeout(()=>some(),450)}else some()});
 const parada=d=>!(d.a||d.b||d.wa||d.wb||d.log.length||d.cr||d.n||d.ev);
 const limpo=()=>({wa:0,wb:0,ps:[],a:0,b:0,n:0,log:[],q:null,st:null,cr:null,pr:0,jw:null,ev:null,ej:0,dc:0,T:0,M:0,rk:0});
 function limpa(js){const nm=S.nomes;for(const j of js){const{un,...d}=S[j];empilha(S[j],{...d,nm,aj:{jog:S.jog,cfg:{...S.cfg},...(j==='m'?{modo:S.modo}:j==='p'?{vira:S.vira}:{})}});Object.assign(S[j],limpo());if(j==='m')S.modo=PMODO();if(j==='p')S.vira=null}S.nomes=[...NOMES[lang]];S.jog=PJOG();S.cfg={...S.cfg,anti:PANTI()}}
@@ -333,7 +333,7 @@ const F={
  desf:()=>{const d=D(),x=d.un.pop();if(x){const rk=d.rk;const{nm:q,aj,...o}=JSON.parse(x),A=o.T||PADRAO(S.g),fimAntes=acabou();Object.assign(S,aj);S[S.g]={...o,un:d.un};if(q)S.nomes=q;else if(o.a<A&&o.b<A){D().cr=!o.cr&&d.cr?.s?null:d.cr;D().pr=d.pr;if(fimAntes)retoma(D())}if(rk>0&&D().rk!==rk&&campeao()<0)tira(rk)}},
  nova:()=>{guarda();const d=D(),f=fechou(),{T:A,M}=d;Object.assign(d,f?{...limpo(),dc:d.dc}:{...limpo(),dc:d.dc,wa:d.wa,wb:d.wb,ps:d.ps,cr:d.cr?{t:0,i:Date.now()}:null},f?{T:0,M:0}:{T:A,M});if(f&&S.g==='m'){const u=JSON.parse(d.un.at(-1));d.un[d.un.length-1]=JSON.stringify({...u,aj:{modo:S.modo}});S.modo=PMODO()}novaMao();return 1},
  zerar:()=>{limpa([S.g]);ir(0);return 1},
- nome:i=>{S.nomes[i]=NOMES[lang][i]},sentido:()=>{S.cfg={...S.cfg,anti:S.cfg?.anti?0:1}},brilho:v=>{S.cfg={...S.cfg,brilho:+v};brilha()},cores:v=>{S.cfg={...S.cfg,branco:+v};brilha()},da:i=>{D().dc=+i},sorteio:()=>{abreSorteio();return 2},pulaOp:()=>{pulaOp();return 2},reseta:()=>{fechaMenu();mudo=false;guardar('trucou-mudo',0);desenhaSom();for(const k of['trucou-oculta','trucou-recorda'])guardar(k,0);guardar('trucou-lembrar',1);MAPA={};AGORA='';const m=$('#op').hidden||peloMenu;S.g='p';ir(0);volta0();abreOp(m);return 2},prefs:()=>{fechaMenu();abreOp(1);return 2},ajuda:()=>{fechaMenu();ir(3);return 1},tutorial:()=>{fechaMenu();abreTutorial();return 2},
+ nome:i=>{S.nomes[i]=NOMES[lang][i]},sentido:()=>{S.cfg={...S.cfg,anti:S.cfg?.anti?0:1}},brilho:v=>{S.cfg={...S.cfg,brilho:+v};brilha()},cores:v=>{S.cfg={...S.cfg,branco:+v};brilha()},da:i=>{D().dc=+i},sorteio:()=>{abreSorteio();return 2},pulaOp:()=>{pulaOp();return 2},reseta:()=>{fechaMenu();mudo=false;guardar('trucou-mudo',0);desenhaSom();for(const k of['trucou-oculta','trucou-recorda','trucou-inst-oculta'])guardar(k,0);guardar('trucou-lembrar',1);MAPA={};AGORA='';const m=$('#op').hidden||peloMenu;S.g='p';ir(0);volta0();abreOp(m);return 2},prefs:()=>{fechaMenu();abreOp(1);return 2},ajuda:()=>{fechaMenu();ir(3);return 1},tutorial:()=>{fechaMenu();abreTutorial();return 2},
  zerap:()=>{guarda();const d=D(),{T:A,M,wa,wb,ps}=d;if(acabou())return F.nova();Object.assign(d,limpo(),{T:A,M,wa,wb,ps});novaMao();return 1},
  vira:v=>{S.vira=S.vira===v?null:v},quac:()=>2,nota:n=>{quantas=+n;guardar('trucou-nota',n);document.querySelectorAll('.nts').forEach(e=>[...e.children].forEach((x,i)=>{x.classList.toggle('on',i<quantas);x.setAttribute('aria-pressed',i+1===quantas)}));return 2},baixar:()=>{baixa();return 2},compartilha:k=>{compartilha(k);return 2},apaga:()=>{RK=[];guarda2();for(const j of CHAVES)if(S[j].rk)S[j].rk=-1}};
 
@@ -509,7 +509,9 @@ document.addEventListener('keydown',e=>{if(!mesaAberta()||['#as','#av','#pr','#g
 /* ---------- tutorial ---------- */
 const dedo=(t,s)=>`<div class="ge"><svg viewBox="0 0 60 60" aria-hidden="true">${t}</svg><span>${T(s)}</span></div>`;
 const chip=(c,t,k='')=>`<div class="ge"><b class="cz ${k}">${c}</b><span>${T(t)}</span></div>`;
-const PASSOS=[
+const PASSOI=()=>[T('Instale no celular'),`<div class="tin">${pecasI(0)}</div>`];
+// O passo de instalar some de quem já instalou.
+let PASSOS=[];const TODOSP=[
  ()=>[T('Marque com um toque'),`<div class="mini" aria-hidden="true"><i>−1</i><b>3</b><span>${T('Ganhamos')} <big>+${vals()[0]}</big></span></div>`+chip('3','Toque no número para somar a mão')+chip('+'+vals()[0],'Ou toque no botão abaixo dele, o efeito é o mesmo','am')+chip('−1','Somou errado? Este botão tira 1 tento/mi','ap2')],
  ()=>[T('Ou deslize o número'),dedo('<path d="M30 52V12M14 27L30 11L46 27" fill="none" stroke="#17130F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>','Deslize para cima para somar o truco')+dedo('<path d="M30 8V48M14 33L30 49L46 33" fill="none" stroke="#17130F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>','Deslize para baixo para tirar 1 tento/mi')],
  ()=>[T('Pediram truco?'),`<div class="vb">${T('Truco')}!</div><p>${T('Toque em Truco e diga quem pediu. O app grita, e o botão da dupla passa de +{0} para +{1}. Se aumentarem, toque no pedido seguinte. Se correrem, toque em quem correu.',vals()[0],vals()[1])}</p>`],
@@ -518,11 +520,11 @@ const PASSOS=[
  ()=>[T('Modo mesa'),`<div class="cel" role="img" aria-label="${T('Celular virando de lado')}"><div class="ap"><div class="te"><div class="t1"><b>9</b><b>7</b><i></i><i></i><i></i></div><div class="t2"><b>9</b><b>7</b></div></div></div></div><p>${T('Deixe o celular deitado no meio da mesa, com o placar bem grande. O botão Virar mostra o placar para o outro lado, e Modo normal volta à tela comum.')}</p>`],
  ()=>[T('Errou? Segure para corrigir'),`<div class="hd"><i></i><span>${T('Desfazer a última')}</span></div><p>${T('Segure o botão até encher. Assim funcionam o desfazer e os botões de zerar, e ninguém apaga o placar acidentalmente. Para tirar somente 1, toque em −1.')}</p>`],
  ()=>[T('Quem perder é pato'),`${bt('quac',PATO,{l:T('Fazer o pato grasnar'),c:'pb pt2'})}<p><b>${T('Toque no pato para ele grasnar.')}</b></p><p>${T('No fim da disputa, o app mostra o pato, o resumo e uma imagem para compartilhar. A vitória entra no ranking do grupo.')}</p>`],
- ()=>[T('Do seu jeito'),dedo('<path d="M12 18h36M12 30h36M12 42h36" stroke="#17130F" stroke-width="6" stroke-linecap="round"/>','No menu: partida, duplas, voz e cores')+dedo('<circle cx="30" cy="30" r="21" fill="none" stroke="#17130F" stroke-width="5"/><path d="M9 30h42M30 9q11 10 11 21T30 51Q19 41 19 30T30 9z" fill="none" stroke="#17130F" stroke-width="4"/>','No globo: o idioma, que pode ser um em cada truco')+dedo('<path d="M20 22q0-11 10.500-11T41 21.500Q41 28 34 31q-4 2-4 7" fill="none" stroke="#17130F" stroke-width="6" stroke-linecap="round"/><circle cx="30" cy="49" r="4.500" fill="#17130F"/>','Na aba Ajuda: as respostas para as dúvidas')]];
+ ()=>[T('Do seu jeito'),dedo('<path d="M12 18h36M12 30h36M12 42h36" stroke="#17130F" stroke-width="6" stroke-linecap="round"/>','No menu: partida, duplas, voz e cores')+dedo('<circle cx="30" cy="30" r="21" fill="none" stroke="#17130F" stroke-width="5"/><path d="M9 30h42M30 9q11 10 11 21T30 51Q19 41 19 30T30 9z" fill="none" stroke="#17130F" stroke-width="4"/>','No globo: o idioma, que pode ser um em cada truco')+dedo('<path d="M20 22q0-11 10.500-11T41 21.500Q41 28 34 31q-4 2-4 7" fill="none" stroke="#17130F" stroke-width="6" stroke-linecap="round"/><circle cx="30" cy="49" r="4.500" fill="#17130F"/>','Na aba Ajuda: as respostas para as dúvidas')],PASSOI];
 let ps=0;
-function abreTutorial(){ps=0;passo();$('#tu').hidden=false;$('#tn').focus({preventScroll:true})}
+function abreTutorial(){PASSOS=TODOSP.filter(f=>f!==PASSOI||temInst());ps=0;passo();$('#tu').hidden=false;$('#tn').focus({preventScroll:true})}
 function passo(){const[t,h]=PASSOS[ps](),u=ps===PASSOS.length-1;$('#tt').textContent=t;$('#tc').innerHTML=h;$('#tb').innerHTML=PASSOS.map((_,i)=>`<i class="${i===ps?'on':''}"></i>`).join('');$('#tp').textContent=T('Pular tutorial');$('#tp').style.visibility=u?'hidden':'';$('#tn').className=u?'':'li2';$('#tn').innerHTML=u?T('Vamos jogar'):`<svg viewBox="0 0 34 18" aria-hidden="true"><path d="M32 9H4M12 2L4 9l8 7" fill="none" stroke="#17130F" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${T('Deslize para o lado')}</span>`}
-const fechaTutorial=()=>{$('#tu').hidden=true;guardar('trucou-tutorial',1)};
+let fechaTutorial=()=>{$('#tu').hidden=true;guardar('trucou-tutorial',1)};
 // Deslizar para o lado também troca de passo: esquerda avança, direita volta. No último, só o botão fecha.
 let tq=null,td=0;const tuVai=d=>{const n=ps+d;if(n<0||n>=PASSOS.length)return false;ps=n;passo();const c=$('#tc');c.classList.remove('vd','ve');c.getBoundingClientRect();c.classList.add(d>0?'vd':'ve');return true};
 const tuPuxa=x=>{$('#tc').style.transform=x?`translateX(${x}px)`:''};
@@ -536,7 +538,7 @@ $('#tu').addEventListener('click',e=>{if(Date.now()-td<350){e.preventDefault();e
  tb.addEventListener('pointerdown',e=>{if(e.button||id!=null)return;e.stopPropagation();e.preventDefault();id=e.pointerId;try{tb.setPointerCapture(id)}catch(x){}tb.classList.add('pg');vai(e.clientX)});
  tb.addEventListener('pointermove',e=>{if(e.pointerId===id){e.stopPropagation();vai(e.clientX)}});
  for(const t of['pointerup','pointercancel','lostpointercapture'])tb.addEventListener(t,e=>{if(e.pointerId===id){e.stopPropagation();id=null;tb.classList.remove('pg')}})}
-$('#tp').addEventListener('click',fechaTutorial);$('#tn').addEventListener('click',()=>{if(!tuVai(1))fechaTutorial()});
+$('#tp').addEventListener('click',()=>fechaTutorial());$('#tn').addEventListener('click',()=>{if(!tuVai(1))fechaTutorial()});
 document.addEventListener('keydown',e=>{if($('#tu').hidden)return;if(e.key==='Escape')fechaTutorial();if(e.key==='ArrowRight')tuVai(1);if(e.key==='ArrowLeft')tuVai(-1);if(e.key==='Tab')prende(e,'#tu')});
 
 /* ---------- sortear duplas ---------- */
@@ -596,7 +598,7 @@ const sobe=c=>`<rect width="220" height="360" fill="#000" opacity=".4"/><g class
 const insta=()=>placarI(62)+`<rect width="220" height="62" fill="#1b1b1f"/><path d="M16 38l10 10M26 38L16 48" stroke="#fff" stroke-width="2" stroke-linecap="round"/>${tx(110,42,'Trucou!',{a:'middle',f:'#fff'})}${tx(110,55,'trucouapp.github.io',{a:'middle',s:9,f:'#bbb',w:500})}${pt3(202,43,'#fff')}`;
 const menuP=(t,y)=>`<g class="aI" style="transform-origin:206px ${y}px"><rect x="62" y="${y}" width="146" height="128" rx="12" fill="#fff" stroke="#D5D5DA"/>${barra(74,y+16,72)}${barra(74,y+42,94)}<rect x="66" y="${y+58}" width="138" height="32" rx="8" fill="#FFC72E"/>${tx(74,y+78,t,{s:11,w:800})}${barra(74,y+104,60)}</g>`;
 const passosI=()=>{const i=instM==='i',nav=i?'Safari':'Chrome';
- return[...(deDentro?[[T('Você está no navegador do Instagram. Toque nos três pontos, no alto da tela.'),()=>insta()+dedoI(202,46)],[T('Escolha a opção de abrir no navegador.'),()=>insta()+menuP(T('Abrir no navegador'),58)+dedoI(188,136)]]:noSite?[]:[[T('Abra {0} no {1}.','<b>trucouapp.github.io/trucou</b>',nav),()=>(i?iphone()+dedoI(190,304):android()+dedoI(158,48))]]),
+ return[...(deDentro?[[T('Você está no navegador do Instagram. Toque nos três pontos, no alto da tela.'),()=>insta()+dedoI(202,46)],[T('Escolha a opção de abrir no navegador.'),()=>insta()+menuP(T('Abrir no navegador'),58)+dedoI(188,136)]]:noSite?[]:[[T('No celular, abra {0} no {1}.','<b>trucouapp.github.io/trucou</b>',nav),()=>(i?iphone()+dedoI(190,304):android()+dedoI(158,48))]]),
  ...(i?[[T('Toque em Compartilhar. Se ele não aparecer, toque antes nos três pontos.'),()=>iphone()+dedoI(110,335)],
   [T('Role a lista e escolha Adicionar à Tela de Início.'),()=>iphone()+sobe(`<path d="M0 128a18 18 0 0 1 18-18H202a18 18 0 0 1 18 18V360H0z" fill="#F2F2F6"/>${IC(16,124,34)}${tx(60,139,'Trucou!',{w:800})}${tx(60,153,'trucouapp.github.io',{s:9.500,f:'#66666b',w:500})}${linhaM(172)}${linhaM(210)}${linhaM(248,T('Adicionar à Tela de Início'),maisQ(190,265),1)}${linhaM(286)}`)+dedoI(190,266)],
   [T('Toque em Adicionar, no alto da tela.'),()=>iphone()+sobe(`<path d="M0 78a18 18 0 0 1 18-18H202a18 18 0 0 1 18 18V360H0z" fill="#F2F2F6"/>${barra(16,78,38)}<rect x="138" y="68" width="72" height="28" rx="14" fill="#0A6CFF"/>${tx(174,86.500,T('Adicionar'),{a:'middle',s:11.500,w:800,f:'#fff'})}<rect x="14" y="112" width="192" height="62" rx="12" fill="#fff"/>${IC(24,122,42)}${tx(78,140,'Trucou!',{w:800,s:13})}${tx(78,156,'trucouapp.github.io',{s:9.500,f:'#66666b',w:500})}`)+dedoI(196,92)]]
@@ -605,13 +607,29 @@ const passosI=()=>{const i=instM==='i',nav=i?'Safari':'Chrome';
   [T('Toque em Instalar.'),()=>android()+sobe(`<path d="M0 226a22 22 0 0 1 22-22H198a22 22 0 0 1 22 22V360H0z" fill="#fff"/>${IC(20,224,44)}${tx(76,243,'Trucou!',{w:800,s:14})}${tx(76,259,'trucouapp.github.io',{s:9.500,f:'#66666b',w:500})}<rect x="112" y="292" width="90" height="34" rx="17" fill="#0B57D0"/>${tx(157,313.500,T('Instalar'),{a:'middle',w:800,f:'#fff'})}${barra(44,305,44)}`)+dedoI(186,320)]]),
  [T('Pronto! O Trucou! fica na tela inicial, com os outros aplicativos.'),()=>i?inicio('#2B4C9B','#4B7BE0',9):inicio('#1F6B4A','#3FA774',18)]]};
 const parado=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
-function cenaI(n){const P=passosI();instP=(n+P.length)%P.length;const[t,f]=P[instP];$('#iv').innerHTML=`<svg viewBox="-9 -9 238 378" role="img" aria-label="${t.replace(/<[^>]+>/g,'')}"><defs><clipPath id="icl"><rect width="220" height="360" rx="26"/></clipPath></defs><rect x="-5" y="-5" width="230" height="370" rx="31" fill="${TI}"/><g clip-path="url(#icl)">${f()}</g></svg>`;
- $('#iq').innerHTML=`<b>${instP+1}</b><span>${t}</span>`;$('#ibo').innerHTML=P.map((_,k)=>`<button type="button" data-ip="${k}" aria-label="${T('Passo {0}',k+1)}" aria-current="${k===instP}"></button>`).join('');
- clearTimeout(instT);if(!parado())instT=setTimeout(()=>$('#ij').hidden||cenaI(instP+1),instP===P.length-1?3200:4200)}
-function modeloI(m){instM=m;for(const b of document.querySelectorAll('#im button'))b.setAttribute('aria-pressed',b.dataset.im===m);cenaI(0)}
-function abreInst(){$('#ic').innerHTML=`<h2 id="i2">${T('Como instalar')}</h2><div id="im" role="group" aria-label="${T('Qual é o seu celular?')}"><button type="button" data-im="i">iPhone</button><button type="button" data-im="a">Android</button></div><div id="iv"></div><div id="ibo"></div><p id="iq" aria-live="polite"></p>${noSite&&!deDentro?'':`<button type="button" class="ibt" id="il2">${T('Copiar o link')}</button>`}<button type="button" class="ibt" id="if">${T('Fechar')}</button>`;$('#ij').hidden=false;modeloI(instM);$('#if').focus({preventScroll:true})}
-const fechaInst=()=>{clearTimeout(instT);$('#ij').hidden=true;$('#iv')&&($('#iv').innerHTML='')};
-$('#ij').addEventListener('click',async e=>{const q=e.target.closest('button');if(e.target.id==='ij'||q?.id==='if')return fechaInst();if(q?.dataset.im)return modeloI(q.dataset.im);if(q?.dataset.ip)return cenaI(+q.dataset.ip);if(e.target.closest('#iv'))return cenaI(instP+1);
+// instE = onde a animação está (janela ou tutorial).
+let instE=null;const qI=c=>instE?.querySelector(c),paraI=()=>{clearTimeout(instT);instE=null};
+function cenaI(n){if(!instE?.isConnected)return paraI();const P=passosI();instP=(n+P.length)%P.length;const[t,f]=P[instP];qI('.iv').innerHTML=`<svg viewBox="-9 -9 238 378" role="img" aria-label="${t.replace(/<[^>]+>/g,'')}"><defs><clipPath id="icl"><rect width="220" height="360" rx="26"/></clipPath></defs><rect x="-5" y="-5" width="230" height="370" rx="31" fill="${TI}"/><g clip-path="url(#icl)">${f()}</g></svg>`;
+ qI('.iq').innerHTML=`<b>${instP+1}</b><span>${t}</span>`;const b=qI('.ibo');if(b)b.innerHTML=P.map((_,k)=>`<button type="button" data-ip="${k}" aria-label="${T('Passo {0}',k+1)}" aria-current="${k===instP}"></button>`).join('');
+ clearTimeout(instT);if(!parado())instT=setTimeout(()=>cenaI(instP+1),instP===P.length-1?3200:4200)}
+function modeloI(m){instM=m;for(const b of instE.querySelectorAll('.im button'))b.setAttribute('aria-pressed',b.dataset.im===m);cenaI(0)}
+const pecasI=bol=>`<div class="im" role="group" aria-label="${T('Qual é o seu celular?')}"><button type="button" data-im="i">iPhone</button><button type="button" data-im="a">Android</button></div><div class="iv"></div>${bol?'<div class="ibo"></div>':''}<p class="iq"></p>`;
+const ligaI=e=>{instE=e;modeloI(instM)};
+// Na primeira abertura (instA) a janela aparece sozinha, até a pessoa instalar ou marcar "Não mostrar mais". No menu ela abre sempre.
+// instN = instalação direta do navegador, quando ele oferece (Android).
+let instA=0,instV=0,instN=null;const OCI='trucou-inst-oculta';
+const querInst=()=>temInst()&&!instV&&guardado(OCI)!=='1'&&parada(D());
+const botaoN=()=>{const b=$('#ina');if(b)b.hidden=!instN};
+function abreInst(auto){instA=auto?1:0;instV=1;$('#ic').className=auto?'auto':'';$('#ic').innerHTML=`<h2 id="i2">${T(auto?'Instale o Trucou! no celular':'Como instalar')}</h2>${pecasI(1)}<button type="button" class="ibt" id="ina" hidden>${T('Instalar agora')}</button>${noSite&&!deDentro?'':`<button type="button" class="ibt" id="il2">${T('Copiar o link')}</button>`}<button type="button" class="ibt" id="if">${T(auto?'Usar pela internet':'Fechar')}</button>${auto?`<label id="io"><input type="checkbox" id="ioc"><span>${T('Não mostrar mais')}<small>${T('A explicação continua no menu e no tutorial.')}</small></span></label>`:''}`;botaoN();$('#ij').hidden=false;ligaI($('#ic'));$('#if').focus({preventScroll:true})}
+function fechaInst(){if($('#ij').hidden)return;const a=instA;instA=0;if(a&&$('#ioc')?.checked){guardar(OCI,1);guardar('trucou-instalar',0)}paraI();$('#ij').hidden=true;$('#ic').innerHTML='';if(a){render();entra0()}else if(!$('#tu').hidden)passo()}
+const jaTem=()=>{guardar(OCI,1);guardar('trucou-instalar',0);if(instA)fechaInst()};
+const entra0=entra;entra=()=>querInst()?abreInst(1):entra0();
+// A animação recomeça quando a abertura sai da frente.
+{const antes=some;some=()=>{antes();if(instE)cenaI(0)}}
+// Tutorial: o passo de instalar liga a animação; os outros desligam.
+{const antes=passo;passo=()=>{if(instE&&!instE.closest('#ij'))paraI();antes();const e=$('#tc .tin');if(e)ligaI(e)};const f0=fechaTutorial;fechaTutorial=()=>{if(instE&&!instE.closest('#ij'))paraI();f0()}}
+$('#tc').addEventListener('click',e=>{const b=e.target.closest('[data-im]');if(b)modeloI(b.dataset.im)});
+$('#ij').addEventListener('click',async e=>{const q=e.target.closest('button');if(e.target.id==='ij'||q?.id==='if')return fechaInst();if(q?.dataset.im)return modeloI(q.dataset.im);if(q?.dataset.ip)return cenaI(+q.dataset.ip);if(q?.id==='ina')return instN?.();if(e.target.closest('.iv'))return cenaI(instP+1);
  if(q?.id==='il2'){let ok=0;try{await navigator.clipboard.writeText(LINK);ok=1}catch(x){}q.textContent=ok?T('Link copiado. Cole no navegador'):'trucouapp.github.io/trucou'}});
 document.addEventListener('keydown',e=>{if($('#ij').hidden)return;if(e.key==='Escape')fechaInst();if(e.key==='ArrowRight')cenaI(instP+1);if(e.key==='ArrowLeft')cenaI(instP-1);if(e.key==='Tab')prende(e,'#ij');e.stopImmediatePropagation()},true);
 F.instala=()=>{fechaMenu();abreInst();return 2};
@@ -684,15 +702,20 @@ const pintaBarra=()=>{const m=$('meta[name=theme-color]'),v=getComputedStyle(doc
 
 /* ---------- instalar na tela inicial ---------- */
 const instalado=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-noSite=true;temInst=()=>!instalado();
+// No computador, a animação começa pelo link, para abrir no celular.
+noSite=iOS||/Android/i.test(UAg);temInst=()=>!instalado();
+// Aberto pelo ícone: no Android, o navegador divide a memória com o aplicativo e também fica sabendo. No iPhone, não.
+if(instalado()){guardar(OCI,1);guardar('trucou-instalar',0)}
+// Android: pergunta ao Chrome se o Trucou! já está instalado neste celular.
+navigator.getInstalledRelatedApps?.().then(l=>{if(l.length)jaTem()}).catch(()=>{});
 let convite=null;
 function faixaInst(){const e=$('#in'),v=!instalado()&&guardado('trucou-instalar')!=='0'&&(iOS||deDentro||!!convite);e.hidden=!v;if(!v)return;
  $('#it').textContent=T('Instale o Trucou! na tela inicial');$('#ib').textContent=T(convite?'Instalar':'Como fazer');$('#ie').setAttribute('aria-label',T('Fechar o aviso'))}
-async function instala(){if(convite){const c=convite;convite=null;try{c.prompt();await c.userChoice}catch(e){}return faixaInst()}
+async function instala(){if(convite){const c=convite;convite=instN=null;botaoN();let r=null;try{c.prompt();r=await c.userChoice}catch(e){}if(r?.outcome==='accepted')jaTem();return faixaInst()}
  abreInst()}
 $('#ib').addEventListener('click',instala);$('#ie').addEventListener('click',()=>{guardar('trucou-instalar',0);faixaInst()});
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();convite=e;faixaInst()});
-addEventListener('appinstalled',()=>{convite=null;guardar('trucou-instalar',0);faixaInst()});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();convite=e;instN=instala;botaoN();faixaInst()});
+addEventListener('appinstalled',()=>{convite=instN=null;jaTem();faixaInst()});
 F.instala=()=>{fechaMenu();instala();return 2};
 {const antes=fixos;fixos=()=>{antes();faixaInst()}}
 

@@ -15,6 +15,12 @@
     "games",
     "utilities"
   ],
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "https://trucouapp.github.io/trucou/manifest.json"
+    }
+  ],
   "icons": [
     {
       "src": "./icon-192.png",
