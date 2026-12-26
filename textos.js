@@ -76,7 +76,7 @@ const TX={
 'Menu':['Menu','Menú'],'Partida':['Game','Partida'],'Ajuda':['Help','Ayuda'],
 'Como jogar truco {0}':['How to play {0} truco','Cómo jugar al truco {0}']
 };
-// Do espanhol rioplatense (voseo) para o da Espanha. Usado somente no truco espanhol.
+// Do espanhol rioplatense (voseo) para o da Espanha. Usado quando a pessoa escolhe o espanhol da Espanha.
 const ESPANHA={Abrí:'Abre',Acuerden:'Acordad',Acá:'Aquí',acá:'aquí',Anotá:'Anota',Cambiá:'Cambia',Dejá:'Deja',Dejámelo:'Déjamelo',Deslizá:'Desliza',Elegí:'Elige',Esperá:'Espera',Etiquetá:'Etiqueta',
 Instalá:'Instala',Mantené:'Mantén',Podés:'Puedes',Querés:'Quieres',Sacá:'Quita',Seguinos:'Síguenos',Seguí:'Sigue',Subí:'Sube',Tocalo:'Tócalo',Tocá:'Toca',activás:'activas',apagá:'apaga',
 cambiá:'cambia',decí:'di',deslizá:'desliza',escribinos:'escríbenos',escribí:'escribe',escribís:'escribes',inventen:'inventad',mantené:'mantén',nadás:'nadas',restablecés:'restableces',tocá:'toca',tocás:'tocas',
@@ -197,7 +197,7 @@ es:({p})=>[
 ['Truc',`La mano empieza valiendo ${p(1)}. El truc vale ${p(2)}, el retruc 3 y el quatre val 4.`,'El joc fora vale la serie entera. Quien no quiere da el valor anterior.'],
 ['Envit','Es la disputa de las cartas del mismo palo, en la primera baza.','Con dos cartas del mismo palo, se suman sus números más 20. Sin par, cuenta la carta más alta. El máximo es 33, y el empate es del mano.',`El envit vale ${p(2)}, y el torne lo sube a 4. Quien no quiere el envit da ${p(1)}, y quien no quiere el torne da 2.`],
 ['La falta','En las malas, quien gana la falta cierra la cama. En las buenas, vale lo que le falta a quien va ganando.','Quien no quiere da 1, 2 o 4, según el último canto aceptado.'],
-'Los valores cambian de una mesa a otra. Acordad todo antes de empezar.']}};
+'Los valores cambian de una mesa a otra. Acuerden todo antes de empezar.']}};
 const AJUDAX={
 y:{
 pt:({p,A,b})=>[
@@ -246,7 +246,7 @@ es:({p,A,b})=>[
 ['¿Cuáles son las cartas más fuertes?','El as de espadas, el as de bastos, el 7 de espadas y el 7 de oros, en ese orden. Después vienen los 3, los otros 7, los 6, los 5 y los 4.'],
 ['¿Cuánto vale cada canto?',`La mano vale ${p(1)}. El truc vale 2, el retruc 3 y el quatre val 4. El joc fora vale la serie entera. Quien no quiere da el valor anterior.`],
 ['¿Cómo se cuenta el envit?','Con dos cartas del mismo palo, se suman sus números más 20. Sin dos del mismo palo, vale la carta más alta. El máximo es 33.'],
-['¿Cómo anoto el envit en la app?',`Toca ${b('Envit')} o ${b('La falta')} y di quién lo cantó. Si suben, toca ${b('Torne')}. Después toca quién ganó o quién no quiso. La app suma, y la mano sigue.`],
+['¿Cómo anoto el envit en la app?',`Tocá ${b('Envit')} o ${b('La falta')} y decí quién lo cantó. Si suben, tocá ${b('Torne')}. Después tocá quién ganó o quién no quiso. La app suma, y la mano sigue.`],
 ['¿Cuánto vale la falta?','Si nadie llegó a la mitad de la partida, quien gana la falta cierra la cama. Después, vale lo que le falta a quien va ganando.'],
 ['¿Qué es la cama?',`Es cada partida, que suele ir a ${p(24)}. Quien cierra dos primero gana la serie. Ahora está en ${p(A)}.`]]}};
 /* ---------- ajuda ---------- */
@@ -286,7 +286,7 @@ g==='p'?['O que é a manilha?','É a carta seguinte à que virou na mesa. Se vir
 ['Quem é o pato?','A dupla que perde a disputa. Toque no pato para ele grasnar.'],
 ['O que há no histórico?','As mãos da partida atual e as partidas já jogadas nesta disputa.'],
 ['Como funciona o ranking?','Cada disputa decidida entra sozinha, com as vitórias e as vezes em que a dupla foi pato. Todos os trucos contam juntos.'],
-['Como coloco o nome da dupla?',`Toque no nome, em cima do placar, e escreva. O X volta ao nome original. Com ${b('Sortear duplas')}, no menu, o app forma as duplas e já põe as iniciais: João e Maria vira J e M. Se houver nome repetido, vai o nome completo.`],
+['Como coloco o nome da dupla?',`Toque no nome, em cima do placar, e escreva. O X volta ao nome original. Com quatro ou seis jogadores, ${b('Sortear duplas')}, no menu, forma as duplas e já põe as iniciais: João e Maria vira J e M. Se houver nome repetido, vai o nome completo.`],
 ['Como envio o resultado para o grupo?',`No fim da partida, toque em ${b('Compartilhar resultado')}. Dentro do ranking, use ${b('Compartilhar ranking')}.`]]],
 ['Corrigir e zerar',[
 ['Marquei errado. O que faço?',`Para tirar ${p(1)}, toque em −1. Para voltar a jogada inteira, segure ${b('Desfazer a última')}. É possível desfazer várias vezes.`],
@@ -340,7 +340,7 @@ g==='p'?['What is the manilha?','It is the card right after the one turned face 
 ['Who is the duck?','The team that loses the match. Tap the duck to hear it quack.'],
 ['What is in the history?','The hands of the current game and the games already played in this match.'],
 ['How does the ranking work?','Every finished match is added by itself, with the wins and the times each team was the duck. All trucos count together.'],
-['How do I name a team?',`Tap the name above the score and type. The X brings back the original name. With ${b('Sortear duplas')}, in the menu, the app draws the teams and fills in the initials: John and Mary becomes J & M. If a name repeats, it uses the full names.`],
+['How do I name a team?',`Tap the name above the score and type. The X brings back the original name. With four or six players, ${b('Sortear duplas')}, in the menu, draws the teams and fills in the initials: John and Mary becomes J & M. If a name repeats, it uses the full names.`],
 ['How do I send the result to the group?',`At the end of a game, tap ${b('Compartilhar resultado')}. Inside the ranking, use ${b('Compartilhar ranking')}.`]]],
 ['Fixing and resetting',[
 ['I scored it wrong. Now what?',`To take away ${p(1)}, tap −1. To take back the whole play, hold ${b('Desfazer a última')}. You can undo several times.`],
@@ -394,7 +394,7 @@ g==='p'?['¿Qué es la manilha?','Es la carta que sigue a la que se dio vuelta e
 ['¿Quién es el pato?','La pareja que pierde la serie. Tocá el pato para que grazne.'],
 ['¿Qué hay en el historial?','Las manos de la partida actual y las partidas ya jugadas en esta serie.'],
 ['¿Cómo funciona el ranking?','Cada serie definida entra sola, con las victorias y las veces que la pareja fue pato. Todos los trucos cuentan juntos.'],
-['¿Cómo pongo el nombre de la pareja?',`Tocá el nombre, arriba del puntaje, y escribí. La X vuelve al nombre original. Con ${b('Sortear duplas')}, en el menú, la app arma las parejas y pone las iniciales: Juan y María queda J y M. Si hay un nombre repetido, van los nombres completos.`],
+['¿Cómo pongo el nombre de la pareja?',`Tocá el nombre, arriba del puntaje, y escribí. La X vuelve al nombre original. Con cuatro o seis jugadores, ${b('Sortear duplas')}, en el menú, arma las parejas y pone las iniciales: Juan y María queda J y M. Si hay un nombre repetido, van los nombres completos.`],
 ['¿Cómo mando el resultado al grupo?',`Al final de la partida, tocá ${b('Compartilhar resultado')}. Dentro del ranking, usá ${b('Compartilhar ranking')}.`]]],
 ['Corregir y reiniciar',[
 ['Anoté mal. ¿Y ahora?',`Para quitar ${p(1)}, tocá −1. Para volver atrás la jugada entera, mantené apretado ${b('Desfazer a última')}. Podés deshacer varias veces.`],

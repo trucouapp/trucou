@@ -5,30 +5,28 @@ const $=q=>document.querySelector(q),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'
 const guardado=k=>{try{return localStorage.getItem(k)}catch(e){return null}},guardar=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 
 /* ---------- idioma ---------- */
-const IDIOMAS=[['pt','Português','Brasil'],['en','English','United States'],['es','Español','Argentina']];
+// Ordem fixa: português, inglês e os três espanhóis. Os três usam os mesmos textos (lang = es); loc diz qual deles está em uso.
+const IDIOMAS=[['pt','Português','Brasil'],['en','English','United States'],['es','Español','Argentina'],['uy','Español','Uruguay'],['esp','Español','España']],LOCAL={pt:'pt-BR',en:'en',es:'es-AR',uy:'es-UY',esp:'es-ES'},familia=k=>k==='uy'||k==='esp'?'es':k;
 const bandeira=b=>`<svg class="bd" viewBox="0 0 42 30" aria-hidden="true">${b}</svg>`;
 const BANDEIRA={pt:bandeira('<path fill="#009B3A" d="M0 0h42v30H0z"/><path fill="#FEDF00" d="M21 3.200L38.600 15 21 26.800 3.400 15z"/><circle cx="21" cy="15" r="6.600" fill="#002776"/><path d="M14.900 13.200q6.600-1.200 12 3.900" fill="none" stroke="#fff" stroke-width="1.500"/>'),
 en:bandeira(Array.from({length:13},(_,i)=>`<path fill="${i%2?'#fff':'#B22234'}" d="M0 ${(i*30/13).toFixed(2)}h42v2.400H0z"/>`).join('')+'<path fill="#3C3B6E" d="M0 0h18v16.150H0z"/>'+Array.from({length:18},(_,i)=>`<circle cx="${(i%6*2.900+1.800).toFixed(1)}" cy="${3.200+(i/6|0)*4.900}" r=".9" fill="#fff"/>`).join('')+Array.from({length:10},(_,i)=>`<circle cx="${(i%5*2.900+3.250).toFixed(2)}" cy="${5.650+(i/5|0)*4.900}" r=".9" fill="#fff"/>`).join('')),
 es:bandeira('<path fill="#74ACDF" d="M0 0h42v30H0z"/><path fill="#fff" d="M0 10h42v10H0z"/>'+Array.from({length:16},(_,i)=>`<path d="M21 15V11" transform="rotate(${i*22.5} 21 15)" stroke="#F6B40E" stroke-width=".9"/>`).join('')+'<circle cx="21" cy="15" r="2.500" fill="#F6B40E" stroke="#85340A" stroke-width=".4"/>'),
 uy:bandeira('<path fill="#fff" d="M0 0h42v30H0z"/>'+[1,3,5,7].map(i=>`<path fill="#0038A8" d="M0 ${(i*30/9).toFixed(2)}h42v3.330H0z"/>`).join('')+'<path fill="#fff" d="M0 0h16.700v16.660H0z"/>'+Array.from({length:16},(_,i)=>`<path d="M8.300 8.300V2" transform="rotate(${i*22.5} 8.300 8.300)" stroke="#F6B40E" stroke-width="1.100"/>`).join('')+'<circle cx="8.300" cy="8.300" r="3" fill="#F6B40E" stroke="#85340A" stroke-width=".4"/>'),
 esp:bandeira('<path fill="#C60B1E" d="M0 0h42v30H0z"/><path fill="#FFC400" d="M0 7.500h42v15H0z"/><path d="M10 11h6v6q-1 2.500-3 2.500T10 17z" fill="#C60B1E" stroke="#7A1420" stroke-width=".7"/><path d="M10 10.500q3-3 6 0z" fill="#7A1420"/>')};
-// O espanhol muda com o truco: uruguaio no uruguaio, da Espanha no espanhol e argentino nos outros.
-const VARIA={y:['uy','Uruguay','es-UY'],e:['esp','España','es-ES']};
-const idiomasDe=g=>IDIOMAS.map(([k,n,o])=>k==='es'&&VARIA[g]?[k,n,VARIA[g][1],VARIA[g][0]]:[k,n,o,k]);
-const eIdioma=x=>IDIOMAS.some(i=>i[0]===x);let lang=guardado('trucou-idioma'),novoAqui=!eIdioma(lang);if(novoAqui)lang='pt';
+const eIdioma=x=>IDIOMAS.some(i=>i[0]===x);let loc=guardado('trucou-idioma'),novoAqui=!eIdioma(loc);if(novoAqui)loc='pt';let lang=familia(loc);
 // Nome da pontuação em português: tento/mi no paulista e no mineiro, tento no gaúcho (regulamento do MTG) e ponto nos demais.
 let jogo='p';const unidade=s=>jogo==='u'?s.replace(/\/mis?\b/g,''):'rye'.includes(jogo)?s.replace(/(t)ento(s?)\/mis?\b/gi,(_,t,n)=>(t==='T'?'P':'p')+'onto'+n):s;
-// No truco espanhol, o texto argentino troca o voseo e o vocabulário pelos da Espanha.
-const daEspanha=s=>lang==='es'&&jogo==='e'?s.replace(/Mantené apretado/g,'Mantén pulsado').replace(/\p{L}+/gu,x=>ESPANHA[x]??x):s;
+// Com o espanhol da Espanha, o texto argentino troca o voseo e o vocabulário pelos da Espanha.
+const daEspanha=s=>loc==='esp'?s.replace(/Mantené apretado/g,'Mantén pulsado').replace(/\p{L}+/gu,x=>ESPANHA[x]??x):s;
 const T=(s,...a)=>{const t=lang==='pt'?unidade(s):daEspanha(TX[s]?.[lang==='en'?0:1]??s);return t.replace(/\{(\d)\}/g,(_,i)=>a[i])};
 const minus=s=>lang==='en'?s:s.toLowerCase();
 
 // base = idioma do app; MAPA = idioma escolhido para um truco; AGORA = resposta à pergunta do idioma (argentino, uruguaio e espanhol) sem "Recordar", vale até sair dele.
-let base=lang,MAPA={},AGORA=guardado('trucou-agora')||'';
+let base=loc,MAPA={},AGORA=guardado('trucou-agora')||'';
 try{const m=guardado('trucou-idiomas');if(m)MAPA=JSON.parse(m)||{};else{const v=guardado('trucou-volta'),a=guardado('trucou-argentino');if(lang==='es'&&eIdioma(v)){base=v;AGORA='es'}if(a==='es'){MAPA.r='es';guardar('trucou-recorda',1)}if(a==='nao')MAPA.r=base}}catch(e){}
 const PEDE='rye',idiomaDe=g=>PEDE.includes(g)&&g===S.g&&eIdioma(AGORA)?AGORA:eIdioma(MAPA[g])?MAPA[g]:base;
 const gravaIdioma=()=>{guardar('trucou-idioma',base);guardar('trucou-idiomas',JSON.stringify(MAPA));guardar('trucou-agora',AGORA)};
-const muda=n=>{if(n===lang)return;const era=lang;lang=n;S.nomes=S.nomes.map((x,i)=>x===NOMES[era][i]?NOMES[lang][i]:x);vozes();if(dl)pede(nomeArq())};
+const muda=x=>{loc=x;const n=familia(x);if(n===lang)return;const era=lang;lang=n;S.nomes=S.nomes.map((x,i)=>x===NOMES[era][i]?NOMES[lang][i]:x);vozes();if(dl)pede(nomeArq())};
 function alinha(){if(!PEDE.includes(S.g))AGORA='';if(!novoAqui)gravaIdioma();muda(idiomaDe(S.g))}
 
 /* ---------- jogos ---------- */
@@ -165,7 +163,7 @@ const ctx=()=>{if(ax&&(/closed|interrupted/.test(ax.state)||travado()))larga();
  if(ax.state!=='running')ax.resume().catch(()=>{});return ax};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)larga()});
 const vozes=()=>{try{return speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith(lang))}catch(e){return[]}};vozes();
-const SOTAQUE={pt:[/BR/i],en:[/US/i],es:[/AR/i,/419|MX|US|UY|CL|CO/i]},sotaque=()=>lang==='es'&&VARIA[S.g]?[new RegExp(S.g==='y'?'UY':'ES$','i'),...SOTAQUE.es]:SOTAQUE[lang];
+const SOTAQUE={pt:[/BR/i],en:[/US/i],es:[/AR/i,/419|MX|US|UY|CL|CO/i]},sotaque=()=>lang==='es'?[new RegExp(LOCAL[loc]+'$','i'),...SOTAQUE.es]:SOTAQUE[lang];
 let vez=0;
 // O iPhone só libera o som a partir de um toque: o primeiro já deixa tudo pronto.
 for(const t of['touchend','click'])document.addEventListener(t,()=>{if(!mudo&&AJ.some(([k])=>/^(voz|placar|alerta|abre)$/.test(k)&&liga(k)))try{ctx()}catch(e){}},{capture:true,passive:true});
@@ -194,7 +192,7 @@ const rodape=()=>{const d=D(),b=(id,t)=>`<button class="b sg" id="${id}" type="b
 function cred(){return `<p class="cred">${T('Desenvolvido por {0}','<a href="https://www.instagram.com/thiegohpsantos/" target="_blank" rel="noopener">@thiegohpsantos</a>')}</p>`}
 const ajustes=()=>`<h2>${T('Ajustes')}</h2><div class="t ajs">${[['Cores da tela','cores',[['Colorido',0],['Preto',2],['Branco',1]],S.cfg?.branco,'co'],...(window.Nativo?.brilho?[['Brilho da tela','brilho',[['Automático',0],['Máximo',1]],S.cfg?.brilho,'br']]:[])].map(([t,a,o,v0,id])=>`<div class="br"><span>${T(t)}</span><div class="g2 n${o.length}" role="group" aria-label="${T(t)}">${o.map(([n,v])=>`<button data-a="${a},${v}" id="${id}${v}" aria-pressed="${(+v0||0)===v}">${T(n)}</button>`).join('')}</div></div>`).join('')}<label class="sw"><span>${T('Som do aplicativo')}</span><input type="checkbox" id="cfgsom" ${mudo?'':'checked'}></label>${AJ.filter(([k])=>k!=='vibra'||'vibrate' in navigator).map(([k,n])=>`<label class="sw"><span>${T(n)}</span><input type="checkbox" id="cfg-${k}" ${liga(k)?'checked':''}></label>`).join('')}</div>`;
 function menu(){const d=D(),A=alvo(),mx=Math.max(d.a,d.b),O=(l,s,f,x)=>l.map(v=>`<option value="${v}" ${v===s?'selected':''} ${x(v)?'disabled':''}>${f(v)}</option>`).join('');
- return `${mx<A?`<h2>${T('Partida')}<small>${T('Somente nesta disputa')}</small></h2><label class="sl">${T('Quantas partidas')}<select id="mel">${O([1,3,5,7,9],melhor(),x=>x===1?T('Somente uma'):T('Melhor de {0}',x),x=>x<=d.wa+d.wb||Math.floor(x/2)+1<=Math.max(d.wa,d.wb))}</select></label><label class="sl">${T('A partida vai até')}<select id="alvo">${O(alvos(S.g),A,pts,x=>x<=mx)}</select></label>${S.g==='m'?`<label class="sl">${T('Quanto vale a mão')}<select id="modo">${[['a','2, 4, 8 e 12'],['b','2, 4, 8, 10 e 12'],['c','1, 3, 6, 9 e 12']].map(([v,t])=>`<option value="${v}" ${v===S.modo?'selected':''}>${T(t)}</option>`).join('')}</select></label>`:''}`:''}<h2>${T('Jogadores')}</h2><label class="sl">${T('Quantos jogadores')}<select id="jog">${O([2,4,6],S.jog,x=>x,()=>0)}</select></label><div class="lin">${bt('sorteio',T('Sortear duplas'),{id:'bso'})}</div>
+ return `${mx<A?`<h2>${T('Partida')}<small>${T('Somente nesta disputa')}</small></h2><label class="sl">${T('Quantas partidas')}<select id="mel">${O([1,3,5,7,9],melhor(),x=>x===1?T('Somente uma'):T('Melhor de {0}',x),x=>x<=d.wa+d.wb||Math.floor(x/2)+1<=Math.max(d.wa,d.wb))}</select></label><label class="sl">${T('A partida vai até')}<select id="alvo">${O(alvos(S.g),A,pts,x=>x<=mx)}</select></label>${S.g==='m'?`<label class="sl">${T('Quanto vale a mão')}<select id="modo">${[['a','2, 4, 8 e 12'],['b','2, 4, 8, 10 e 12'],['c','1, 3, 6, 9 e 12']].map(([v,t])=>`<option value="${v}" ${v===S.modo?'selected':''}>${T(t)}</option>`).join('')}</select></label>`:''}`:''}<h2>${T('Jogadores')}</h2><label class="sl">${T('Quantos jogadores')}<select id="jog">${O([2,4,6],S.jog,x=>x,()=>0)}</select></label>${S.jog>2?`<div class="lin">${bt('sorteio',T('Sortear duplas'),{id:'bso'})}</div>`:''}
  ${ajustes()}<h2>${T('Idioma de cada truco')}</h2>${idiomas()}<div class="t ajs" style="margin-top:10px"><label class="sw"><span>${T('Lembrar minhas preferências')}</span><input type="checkbox" id="olm" ${lembrado()?'checked':''}></label></div><div class="lin" style="margin-top:10px">${bt('prefs',T('Minhas preferências'),{id:'bpf'})}${seg('reseta',T('Resetar minhas preferências'),T('Segure para resetar'),{id:'brs'})}</div>
  <h2>${T('Ajuda')}</h2><div class="lin" style="margin-top:0">${bt('ajuda',T('Perguntas frequentes'),{id:'bfq'})}${bt('tutorial',T('Ver o tutorial'),{id:'btu'})}</div><h2>${T('Avaliar o app')}</h2><div class="t av" style="margin-top:0">${estrelas()}</div>`}
 const fechaMenu=()=>{if($('#mn').hidden)return;$('#mn').hidden=true;$('#men').focus({preventScroll:true})};
@@ -272,7 +270,7 @@ function sinais(){const m=S.g==='p'?manilha():0,L=SINAISX[S.g]||ES()&&SINAISES||
  return `<h1>${T('Sinais das outras cartas')}</h1><div class="so">${L.map(([v,k,t,n])=>`<div class="t"><div class="mr">${v?card(v):''}${G[k]}</div>${n?`<h3>${T(n)}</h3>`:''}<p>${T(t)}</p></div>`).join('')}</div>${ES()?'':`<h2>${T('Recados para o parceiro')}</h2><div class="g2">${RECADOS.map(([a,b])=>`<div class="t"><h3>${T(a)}</h3>${T(b)}</div>`).join('')}</div>`}<p style="margin-top:14px">${T(S.g==='u'?'O regulamento do MTG proíbe sinais no truco cego. Estes são os do truco argentino, para mesas que combinam usar.':'Cada dupla pode combinar os próprios sinais. Se a outra dupla já conhece estes, inventem outros.')}</p>`}
 // História curta do truco aberto: fecha as Regras e o grupo dele na Ajuda.
 const origem=()=>{const O=ORIGEM[lang],n=nomeT(JOGOS.find(j=>j[0]===S.g)[1]);return{q:O.q(n),p:[O.c,...O[S.g]].map(daEspanha)}};
-function regras(){const o=origem();const L=REGRASX[S.g]?REGRASX[S.g][lang]({p:pts}).map(x=>Array.isArray(x)?x.map(daEspanha):daEspanha(x)):ES()?REGRASES[lang]({U:S.g==='u',T:alvo(),p:pts}):REGRAS[lang]({P:S.g==='p',V:vals(),L:limite(),p:pts,mao:nomeMao()}),f=L.at(-1);
+function regras(){const o=origem();const L=corrigeES(REGRASX[S.g]?REGRASX[S.g][lang]({p:pts}):ES()?REGRASES[lang]({U:S.g==='u',T:alvo(),p:pts}):REGRAS[lang]({P:S.g==='p',V:vals(),L:limite(),p:pts,mao:nomeMao()})),f=L.at(-1);
  return `<h1>${T('Como jogar truco {0}',T(NOME[S.g]))}</h1><div class="re">${L.slice(0,-1).map(([t,...p])=>`<div class="t"><h3>${t}</h3>${p.map(x=>`<p>${x}</p>`).join('')}</div>`).join('')}</div><p style="margin-top:14px">${f}</p><div class="re"><div class="t"><h3>${o.q}</h3>${o.p.map(x=>`<p>${x}</p>`).join('')}</div></div>`}
 const ABAS=[['Placar',truco],['Sinais',sinais],['Regras',regras]];
 
@@ -280,13 +278,13 @@ const ABAS=[['Placar',truco],['Sinais',sinais],['Regras',regras]];
 // Em cima ficam os três brasileiros. O quarto botão abre os demais e mostra o nome do que estiver em uso.
 const SETA='<svg viewBox="0 0 20 12" aria-hidden="true"><path d="M2 2l8 8 8-8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const abaOutros=()=>{const j=JOGOS.slice(3).find(x=>x[0]===S.g);return `<button type="button" class="b" id="jx" data-a="outros" aria-haspopup="dialog" aria-pressed="${!!j}">${j?`${T(j[1])}<small>${T('Outros')} ${SETA}</small>`:`<span>${T('Outros')} ${SETA}</span>`}</button>`};
-function abreOutros(){$('#ouh').textContent=T('Outros trucos');$('#ouf').textContent=T('Fechar');$('#oul').innerHTML=JOGOS.slice(3).map(([k,n])=>`<button type="button" data-a="jogo,${k}" id="j${k}" aria-pressed="${S.g===k}">${BANDEIRA[VARIA[k]?.[0]||'es']}<span>${T(n)}${OUTRO[k]?`<small>${OUTRO[k]}</small>`:''}</span></button>`).join('');$('#ou').hidden=false;$('#oul button').focus({preventScroll:true})}
+function abreOutros(){$('#ouh').textContent=T('Outros trucos');$('#ouf').textContent=T('Fechar');$('#oul').innerHTML=JOGOS.slice(3).map(([k,n])=>`<button type="button" data-a="jogo,${k}" id="j${k}" aria-pressed="${S.g===k}">${BANDEIRA[{y:'uy',e:'esp'}[k]||'es']}<span>${T(n)}${OUTRO[k]?`<small>${OUTRO[k]}</small>`:''}</span></button>`).join('');$('#ou').hidden=false;$('#oul button').focus({preventScroll:true})}
 const fechaOutros=()=>{$('#ou').hidden=true;$('#jx').focus({preventScroll:true})};
 $('#ou').addEventListener('click',e=>{if(e.target.id==='ou'||e.target.id==='ouf')fechaOutros()});
 document.addEventListener('keydown',e=>{if($('#ou').hidden)return;if(e.key==='Escape')fechaOutros();if(e.key==='Tab')prende(e,'#ou')});
 
 /* ---------- desenhar a tela ---------- */
-function fixos(){$('#ls').innerHTML=classifica().map(o=>`<option value="${esc(o.n)}">`).join('');for(const e of document.querySelectorAll('.cd'))e.innerHTML=cred();document.documentElement.lang={pt:'pt-BR',en:'en',es:VARIA[S.g]?.[2]||'es-AR'}[lang];const t=(q,s)=>{$(q).textContent=T(s)},l=(q,s)=>$(q).setAttribute('aria-label',T(s));
+function fixos(){$('#ls').innerHTML=classifica().map(o=>`<option value="${esc(o.n)}">`).join('');for(const e of document.querySelectorAll('.cd'))e.innerHTML=cred();document.documentElement.lang=LOCAL[loc];const t=(q,s)=>{$(q).textContent=T(s)},l=(q,s)=>$(q).setAttribute('aria-label',T(s));
  t('#avb','Entendi');t('#ff','Fechar');t('#aq','Assinar');t('#an','Não, obrigado!');t('#pd','Denunciar');t('#at','Siga @trucouapp no Instagram');
  l('#jogos','Jogo');l('#abas','Parte do app');l('#ad','Siga no Instagram');l('#pr','Siga no Instagram');l('#ax','Tirar a propaganda');l('#glo','Trocar o idioma');l('#men','Menu');t('#mst','Modo mesa');t('#mt','Menu');t('#mf','Fechar');$('#glo span').textContent=lang.toUpperCase()}
 function render(topo){jogo=S.g;anota();if(pa&&(pa.g!==S.g||!acabou()))pa=null;const f=document.activeElement?.id;document.documentElement.dataset.g=S.g;document.documentElement.toggleAttribute('data-e',est()==='e');
@@ -408,12 +406,12 @@ document.addEventListener('keydown',e=>{if($('#as').hidden)return;if(e.key==='Es
 let deOnde='#glo';
 const lembrado=()=>guardado('trucou-lembrar')!=='0';
 function abreIdioma(de){deOnde=de==='es'?'#jx':'#glo';$('#li').className=novoAqui?'':'pop';$('#lh').innerHTML=novoAqui?'<span lang="pt">Escolha o idioma</span><br><span lang="en">Choose your language</span><br><span lang="es">Elegí tu idioma</span>':de==='es'?`<span lang="es">${S.g==='e'?'¿Quieres jugar en español?':'¿Querés jugar en español?'}</span>`:T('Trocar o idioma');
- $('#lo').innerHTML=(de==='es'?[2,0,1]:[0,1,2]).map(i=>idiomasDe(novoAqui?'':S.g)[i]).map(([k,n,o,f])=>`<button type="button" data-l="${k}" lang="${k}" ${!novoAqui?`aria-pressed="${k===lang}"`:''}>${BANDEIRA[f]}<span>${n}<small>${o}</small></span></button>`).join('');$('#ll').hidden=de!=='es';$('#lr').checked=false;$('#lt').textContent='Recordar mi elección';$('#lt').lang='es';$('#lf').hidden=novoAqui;$('#lf').textContent=de==='es'?'Cerrar':T('Fechar');$('#li').hidden=false;$('#lo button').focus({preventScroll:true})}
+ $('#lo').innerHTML=IDIOMAS.map(([k,n,o])=>`<button type="button" data-l="${k}" lang="${LOCAL[k]}" ${!novoAqui?`aria-pressed="${k===loc}"`:''}>${BANDEIRA[k]}<span>${n}<small>${o}</small></span></button>`).join('');$('#ll').hidden=de!=='es';$('#lr').checked=false;$('#lt').textContent='Recordar mi elección';$('#lt').lang='es';$('#lf').hidden=novoAqui;$('#lf').textContent=de==='es'?'Cerrar':T('Fechar');$('#li').hidden=false;$('#lo button').focus({preventScroll:true})}
 const fechaIdioma=()=>{$('#li').hidden=true;$(deOnde).focus({preventScroll:true})};
 // Resposta da janela: na primeira vez e pelo globo muda o app (ou só o truco, se ele tem idioma próprio); no argentino, no uruguaio e no espanhol, somente ele.
 function responde(n){if(novoAqui)base=n;else if(PEDE.includes(S.g)&&(deOnde!=='#glo'?!$('#lr').checked:!MAPA[S.g]))AGORA=n;else if(PEDE.includes(S.g)||MAPA[S.g]){if(deOnde!=='#glo')guardar('trucou-recorda',1);MAPA[S.g]=n;AGORA=''}else base=n;novoAqui=false;alinha()}
 $('#li').addEventListener('click',e=>{if(e.target.id==='li'&&!novoAqui)fechaIdioma()});
-$('#glo').addEventListener('click',()=>abreIdioma());$('#lf').addEventListener('click',()=>{if(deOnde!=='#glo')responde(lang);fechaIdioma()});
+$('#glo').addEventListener('click',()=>abreIdioma());$('#lf').addEventListener('click',()=>{if(deOnde!=='#glo')responde(loc);fechaIdioma()});
 $('#lo').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;const primeira=novoAqui;responde(b.dataset.l);render();fechaIdioma();if(primeira)entra()});
 document.addEventListener('keydown',e=>{if($('#li').hidden)return;if(e.key==='Escape'&&!novoAqui)fechaIdioma();if(e.key==='Tab')prende(e,'#li')});
 
@@ -431,9 +429,9 @@ const MODOTXT=[['a','2, 4, 8 e 12'],['b','2, 4, 8, 10 e 12'],['c','1, 3, 6, 9 e 
 const resumoOp=()=>{for(const[g]of JOGOS){const e=$('#rs'+g);if(e)e.textContent=nMelhor(MELHOR(g))+', '+comJogo(g,()=>pts(PADRAO(g)))}};
 const partidaOp=()=>`${JOGOS.map(([g,n])=>`<details class="t cp2" id="cp${g}"><summary><span>${nomeT(n)}<small id="rs${g}"></small></span><svg viewBox="0 0 20 12" aria-hidden="true"><path d="M2 2l8 8 8-8" fill="none" stroke="var(--at)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><label class="sl">${T('Quantas partidas')}<select data-p="${g}.M">${opc([1,3,5,7,9],MELHOR(g),nMelhor)}</select></label><label class="sl">${T('A partida vai até')}<select data-p="${g}.T">${comJogo(g,()=>opc(alvos(g),PADRAO(g),pts))}</select></label>${g==='m'?`<label class="sl">${T('Quanto vale a mão')}<select data-p="modo">${MODOTXT.map(([v,t])=>`<option value="${v}" ${v===PMODO()?'selected':''}>${T(t)}</option>`).join('')}</select></label>`:''}</details>`).join('')}<div class="g2 cg"><label class="sl">${T('Quantos jogadores')}<select data-p="jog">${opc([2,4,6],PJOG(),x=>x)}</select></label><label class="sl">${T('Sentido')}<select data-p="anti">${opc([0,1],PANTI(),x=>T(x?'Anti-horário':'Horário'))}</select></label></div>`;
 const nomeT=n=>lang==='en'&&/^(Arg|Uru|Esp)/.test(n)?T(n)+' Truco':T('Truco')+' '+T(n);
-const idiomas=()=>`<div class="t ils">${JOGOS.map(([g,n])=>`<div class="il"><span>${nomeT(n)}</span><div role="group" aria-label="${T('Idioma')}: ${T(n)}">${idiomasDe(g).map(([k,x,,f])=>`<button type="button" class="ib" data-o="${g},${k}" aria-pressed="${idiomaDe(g)===k}" aria-label="${x}">${BANDEIRA[f]}</button>`).join('')}</div></div>`).join('')}</div>`;
+const idiomas=()=>`<div class="t ils">${JOGOS.map(([g,n])=>`<div class="il"><span>${T(n)}</span><div role="group" aria-label="${T('Idioma')}: ${T(n)}">${IDIOMAS.map(([k,x,o])=>`<button type="button" class="ib" data-o="${g},${k}" aria-pressed="${idiomaDe(g)===k}" aria-label="${x}, ${o}">${BANDEIRA[k]}</button>`).join('')}</div></div>`).join('')}</div>`;
 function desenhaOp(){if($('#op').hidden)return;const f=document.activeElement,q=f?.dataset?.o?`[data-o="${f.dataset.o}"]`:f?.id?'#'+f.id:'',y=$('#oc').scrollTop,ab=[...document.querySelectorAll('#oc details[open]')].map(d=>d.id);
- $('#oc').innerHTML=`${peloMenu?'':`<button type="button" class="pu2" data-a="pulaOp">${T('Pular configurações')}</button>`}<h1 id="oh">${T('Minhas preferências')}</h1><button type="button" class="vt" data-a="tutorial">${T('Ver o tutorial')}</button><h2>${T('Configuração da partida')}<small>${T('Vale para todas as disputas')}</small></h2>${partidaOp()}<h2>${T('Idioma padrão')}</h2><div class="ig3">${IDIOMAS.map(([k,n])=>`<button type="button" class="b" data-o="base,${k}" lang="${k}" aria-pressed="${base===k}">${BANDEIRA[k]}<span>${n}</span></button>`).join('')}</div><h2>${T('Idioma de cada truco')}</h2>${idiomas()}${ajustes()}<div class="lin" style="margin-top:18px">${seg('reseta',T('Resetar minhas preferências'),T('Segure para resetar'),{id:'brp'})}</div>`;resumoOp();for(const k of ab)$('#'+k).open=true;
+ $('#oc').innerHTML=`${peloMenu?'':`<button type="button" class="pu2" data-a="pulaOp">${T('Pular configurações')}</button>`}<h1 id="oh">${T('Minhas preferências')}</h1><button type="button" class="vt" data-a="tutorial">${T('Ver o tutorial')}</button><h2>${T('Configuração da partida')}<small>${T('Vale para todas as disputas')}</small></h2>${partidaOp()}<h2>${T('Idioma padrão')}</h2><div class="ig3">${IDIOMAS.map(([k,n,o])=>`<button type="button" class="b" data-o="base,${k}" lang="${LOCAL[k]}" aria-pressed="${base===k}">${BANDEIRA[k]}<span>${n}${familia(k)==='es'?`<small>${o}</small>`:''}</span></button>`).join('')}</div><h2>${T('Idioma de cada truco')}</h2>${idiomas()}${ajustes()}<div class="lin" style="margin-top:18px">${seg('reseta',T('Resetar minhas preferências'),T('Segure para resetar'),{id:'brp'})}</div>`;resumoOp();for(const k of ab)$('#'+k).open=true;
  $('#ol').textContent=T('Lembrar minhas preferências');$('#on').textContent=T('Não mostrar mais');$('#oi').textContent=T(peloMenu?'Pronto':'Começar');$('#oc').scrollTop=y;if(q)$('#op '+q)?.focus({preventScroll:true})}
 // Pular: tudo fica como estava antes de abrir a tela, menos o idioma, e ela não aparece mais.
 let antesOp=null;
@@ -605,7 +603,7 @@ function registra(){const d=D();if(!acabou()){d.hi=0;return}if(d.hi===-1)return;
  for(const k of['desf','aj']){const f=F[k];F[k]=(...a)=>{const h=D().hi,r=f(...a);if(h>0&&(D().hi!==h||!acabou()))tiraHS(h);return r}}}
 let hq='',hg='',hmax=40;
 const nomeHS=n=>typeof n==='number'?NOMES[lang][n]:n,limpaTxt=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-const localeHS=()=>({pt:'pt-BR',en:'en-US',es:VARIA[S.g]?.[2]||'es-AR'})[lang];
+const localeHS=()=>LOCAL[loc]==='en'?'en-US':LOCAL[loc];
 const quando=i=>new Date(i).toLocaleString(localeHS(),{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'});
 const filtraHS=()=>{const q=limpaTxt(hq.trim());return HS.filter(x=>(!hg||x.g===hg)&&(!q||x.n.some(n=>limpaTxt(nomeHS(n)).includes(q)))).reverse()};
 const trucoHS=g=>nomeT(JOGOS.find(j=>j[0]===g)[1]);
@@ -677,6 +675,6 @@ let tl=null;const acesa=async()=>{const quer=!!liga('tela');window.Nativo?.acesa
 document.addEventListener('visibilitychange',acesa);document.addEventListener('click',acesa);
 let L=null;try{L=JSON.parse(guardado(KEY))}catch(e){}
 abertura(!!(L?.cfg?.abre??1));
-const start=d=>{if(d?.lang&&novoAqui){base=lang=d.lang;novoAqui=false}const x=d?.S||L;if(x?.p&&x?.m){S={...ini,...x};if(!CHAVES.includes(S.g))S.g='p';if(!x.v)S.vira=null;if((x.v||0)<3){for(const j of CHAVES){const d=S[j];if(parada(d)){if(d.M===5)d.M=0}else d.M=d.M||5}S.v=3}}if(venceu())try{location.hash='placar'}catch(e){}if(!d?.S&&S.g!=='p'&&parada(D()))S.g='p';alinha();marca();hist=pagina();render();acesa();brilha();if(novoAqui)abreIdioma();else if(!d?.S)entra()};
+const start=d=>{if(d?.lang&&novoAqui){base=loc=d.lang;lang=familia(loc);novoAqui=false}const x=d?.S||L;if(x?.p&&x?.m){S={...ini,...x};if(!CHAVES.includes(S.g))S.g='p';if(!x.v)S.vira=null;if((x.v||0)<3){for(const j of CHAVES){const d=S[j];if(parada(d)){if(d.M===5)d.M=0}else d.M=d.M||5}S.v=3}}if(venceu())try{location.hash='placar'}catch(e){}if(!d?.S&&S.g!=='p'&&parada(D()))S.g='p';alinha();marca();hist=pagina();render();acesa();brilha();if(novoAqui)abreIdioma();else if(!d?.S)entra()};
 start();
 }
