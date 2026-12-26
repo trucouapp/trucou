@@ -65,7 +65,7 @@ const TX={
 'Segure o botão até encher. Assim funcionam o desfazer e os botões de zerar, e ninguém apaga o placar acidentalmente. Para tirar somente 1, toque em −1.':['Hold the button until it fills up. Undo and the reset buttons work this way, so nobody wipes the score by accident. To take away just 1, tap −1.','Mantené apretado hasta que se llene. Así funcionan deshacer y los botones de reiniciar, y nadie borra el puntaje sin querer. Para quitar solo 1, tocá −1.'],
 'No fim da disputa, o app mostra o pato, o resumo e uma imagem para compartilhar. A vitória entra no ranking do grupo.':['At the end of the match, the app shows the duck, the summary and an image to share. The win goes into the group ranking.','Al final de la serie, la app muestra el pato, el resumen y una imagen para compartir. La victoria entra en el ranking del grupo.'],
 'Do seu jeito':['Your way','A tu manera'],
-'No menu: partida, duplas, voz e cores':['In the menu: game, teams, voice and colors','En el menú: partida, parejas, voz y colores'],
+'No menu: partida, duplas, voz e tema':['In the menu: game, teams, voice and theme','En el menú: partida, parejas, voz y tema'],'Tema':['Theme','Tema'],'Escuro':['Dark','Oscuro'],'Claro':['Light','Claro'],
 'No globo: o idioma, que pode ser um em cada truco':['On the globe: the language, which can differ for each truco','En el globo: el idioma, que puede ser uno en cada truco'],
 'Na aba Ajuda: as respostas para as dúvidas':['In the Help tab: answers to your questions','En la pestaña Ayuda: respuestas a tus dudas'],
 'Ganhamos':['We won','Ganamos'],
