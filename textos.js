@@ -22,7 +22,8 @@ const TX={
 'Zerar':['Reset','Reiniciar'],'Segure para zerar':['Hold to reset','Mantené apretado para reiniciar'],
 'Mão de {0}':['Hand of {0}','Mano de {0}'],'{0} no escuro':['{0}, blind','{0} a ciegas'],'{0}, valendo {1}':['{0}, worth {1}','{0}, vale {1}'],
 'As duas duplas chegaram a {0}. Todos jogam no escuro, sem ver as cartas, e ninguém pode trucar. Quem ganhar a mão vence a partida.':['Both sides have reached {0}. Everyone plays blind, without looking at their cards, and nobody can call truco. Whoever wins the hand wins the game.','Las dos parejas llegaron a {0}. Todos juegan a ciegas, sin ver las cartas, y nadie puede cantar truco. Quien gane la mano gana la partida.'],
-'{0} {1} olhar as cartas do parceiro antes de decidir. Se a dupla jogar, a mão vale {2}. Se correr, a outra dupla ganha {3}. Ninguém pode trucar nesta mão.':['{0} {1} look at their partner’s cards before deciding. If they play, the hand is worth {2}. If they fold, the other side wins {3}. Nobody can call truco in this hand.','{0} {1} ver las cartas del compañero antes de decidir. Si la pareja juega, la mano vale {2}. Si no quiere, la otra pareja gana {3}. Nadie puede cantar truco en esta mano.'],
+'{0} {1} olhar as cartas do parceiro antes de decidir. Ninguém pode trucar nesta mão.':['{0} {1} look at each other’s cards before deciding. Nobody can call truco in this hand.','{0} {1} ver las cartas del compañero antes de decidir. Nadie puede cantar truco en esta mano.'],
+'Se jogar, vale':['If they play, it is worth','Si juega, vale'],'Se correr, a outra dupla ganha':['If they fold, the other side wins','Si no quiere, la otra pareja gana'],'Alterar o valor':['Change the value','Cambiar el valor'],'{0} na mão de {1}':['{0} in the hand of {1}','{0} en la mano de {1}'],
 'Entendi':['Got it','Entendido'],
 'Força':['Strength','Fuerza'],'mais forte':['strongest','más fuerte'],'mais fraca':['weakest','más débil'],'Manilhas':['Manilhas','Manilhas'],'Manilhas fixas':['Fixed manilhas','Manilhas fijas'],'As quatro mais fortes':['The four strongest','Las cuatro bravas'],'Qual carta virou?':['Which card was turned up?','¿Qué carta se dio vuelta?'],'Outras cartas':['Other cards','Otras cartas'],'Virou {0}':['Turned up {0}','Salió {0}'],
 'Zap':['Zap','Zap'],'Copilha':['Copilha','Copilha'],'Espadilha':['Espadilha','Espadilha'],'Pica-fumo':['Pica-fumo','Pica-fumo'],
@@ -100,7 +101,7 @@ pt:({P,V,L,p,mao})=>[
 ['Quem ganha a mão','A mão tem três rodadas, e a dupla que vencer duas ganha. Em cada rodada, todos jogam uma carta, e a mais forte vence.','Quem venceu a rodada começa a próxima.'],
 ['Quando mela','Fora da manilha, o naipe não conta. Cartas iguais, mela.','Se melar a primeira, ganha quem fizer a segunda. Se melar a segunda ou a terceira, ganha quem fez a primeira.','Se melarem as três, o mais comum é ninguém ganhar tentos/mis.'],
 ['Pedir truco',`A mão começa valendo ${p(V[0])}. O truco sobe para ${V[1]}, e os pedidos seguintes sobem para ${V.slice(2).join(', ').replace(/, (\d+)$/,' e $1')}.`,'Quem recebe o pedido pode aceitar, correr ou aumentar. Se correr, a outra dupla ganha o que a mão valia antes do pedido.','Quem pediu não pode aumentar o próprio pedido.'],
-[mao,`Com ${p(L)}, a dupla olha as cartas do parceiro e decide se joga. Se jogar, a mão vale ${p(V[1])}. Se correr, a outra dupla ganha ${p(V[0])}.`,`Se as duas duplas chegarem a ${L}, todos jogam no escuro, sem ver as cartas, e quem ganhar vence a partida. Também se chama mão de ferro.`,'Nos dois casos, ninguém pode trucar.'],
+[mao,`Com ${p(L)}, a dupla olha as cartas do parceiro e decide se joga. Se jogar, a mão vale ${p(V[1])}. Se correr, a outra dupla ganha ${p(1)}. Algumas mesas combinam outros valores.`,`Se as duas duplas chegarem a ${L}, todos jogam no escuro, sem ver as cartas, e quem ganhar vence a partida. Também se chama mão de ferro.`,'Nos dois casos, ninguém pode trucar.'],
 'As regras do truco mudam de uma mesa para outra. Combinem tudo antes de começar.'],
 en:({P,V,L,p,mao})=>[
 ['Setting up','Two sides of two, with partners facing each other. Take out the 8s, 9s, 10s and jokers. Each player gets three cards.',...(P?['After dealing, turn one card face up. The manilha is the card that comes right after it.']:[])],
@@ -108,7 +109,7 @@ en:({P,V,L,p,mao})=>[
 ['Winning the hand','A hand has three tricks, and the side that takes two wins it. In each trick everyone plays one card, and the strongest wins.','Whoever won the trick leads the next one.'],
 ['Ties','Apart from the manilhas, suits do not count. Equal cards tie.','If the first trick ties, the second decides. If the second or the third ties, whoever won the first trick wins.','If all three tie, usually nobody scores.'],
 ['Calling truco',`The hand starts at ${p(V[0])}. Truco raises it to ${V[1]}, and further calls raise it to ${V.slice(2).join(', ').replace(/, (\d+)$/,' and $1')}.`,'The side that gets the call can accept, fold or raise. If it folds, the other side wins what the hand was worth before the call.','You cannot raise your own call.'],
-[mao,`At ${p(L)}, partners look at each other’s cards and decide whether to play. If they play, the hand is worth ${p(V[1])}. If they fold, the other side wins ${p(V[0])}.`,`If both sides reach ${L}, everyone plays blind, without looking at their cards, and the winner takes the game.`,'In both cases, nobody can call truco.'],
+[mao,`At ${p(L)}, partners look at each other’s cards and decide whether to play. If they play, the hand is worth ${p(V[1])}. If they fold, the other side wins ${p(1)}. Some tables agree on other values.`,`If both sides reach ${L}, everyone plays blind, without looking at their cards, and the winner takes the game.`,'In both cases, nobody can call truco.'],
 'Truco rules change from table to table. Agree on everything before you start.'],
 es:({P,V,L,p,mao})=>[
 ['Para empezar','Son dos parejas, y los compañeros se sientan enfrentados. Sacá los 8, los 9, los 10 y los comodines. Cada jugador recibe tres cartas.',...(P?['Después de repartir, se da vuelta una carta. La manilha es la carta que le sigue.']:[])],
@@ -116,7 +117,7 @@ es:({P,V,L,p,mao})=>[
 ['Quién gana la mano','La mano tiene tres vueltas, y la pareja que gana dos se la lleva. En cada vuelta todos juegan una carta, y gana la más fuerte.','Quien ganó la vuelta empieza la siguiente.'],
 ['Cuando hay empate','Fuera de las manilhas, el palo no cuenta. Cartas iguales empatan.','Si empata la primera, gana quien haga la segunda. Si empata la segunda o la tercera, gana quien hizo la primera.','Si empatan las tres, lo más común es que nadie sume.'],
 ['Cantar truco',`La mano empieza valiendo ${p(V[0])}. El truco la sube a ${V[1]}, y los cantos siguientes la suben a ${V.slice(2).join(', ').replace(/, (\d+)$/,' y $1')}.`,'Quien recibe el canto puede aceptar, no querer o subir. Si no quiere, la otra pareja gana lo que valía la mano antes del canto.','Quien cantó no puede subir su propio canto.'],
-[mao,`Con ${p(L)}, la pareja mira las cartas del compañero y decide si juega. Si juega, la mano vale ${p(V[1])}. Si no quiere, la otra pareja gana ${p(V[0])}.`,`Si las dos parejas llegan a ${L}, todos juegan a ciegas, sin ver las cartas, y quien gane se lleva la partida.`,'En los dos casos, nadie puede cantar truco.'],
+[mao,`Con ${p(L)}, la pareja mira las cartas del compañero y decide si juega. Si juega, la mano vale ${p(V[1])}. Si no quiere, la otra pareja gana ${p(1)}. Algunas mesas acuerdan otros valores.`,`Si las dos parejas llegan a ${L}, todos juegan a ciegas, sin ver las cartas, y quien gane se lleva la partida.`,'En los dos casos, nadie puede cantar truco.'],
 'Las reglas del truco cambian de una mesa a otra. Acuerden todo antes de empezar.']};
 // Regras do gaúcho e do argentino. U = gaúcho, m = metade da partida
 const REGRASES={
@@ -329,7 +330,7 @@ g==='p'?['O que é a manilha?','É a carta seguinte à que virou na mesa. Se vir
 ...(g==='p'?[['Qual manilha é a mais forte?','Paus (zap), depois copas (copilha), espadas (espadilha) e ouros (pica-fumo).']]:[]),
 ['Quanto vale cada pedido?',`A mão vale ${p(V[0])}. O truco vale ${V[1]}, e os aumentos valem ${V.slice(2).join(', ').replace(/, (\d+)$/,' e $1')}. Quem corre dá o valor anterior.${g==='m'?' É possível alterar esses valores no menu.':''}`],
 ['O que acontece quando mela?','Se melar a primeira, ganha quem fizer a segunda. Se melar a segunda ou a terceira, ganha quem fez a primeira. Se melarem as três, o mais comum é ninguém ganhar.'],
-[`O que é a ${mao.toLowerCase()}?`,`Com ${p(L)}, a dupla olha as cartas do parceiro e decide se joga. Se jogar, a mão vale ${p(V[1])}. Se correr, a outra dupla ganha ${p(V[0])}. Ninguém pode trucar. Com as duas duplas em ${L}, todos jogam no escuro.`],
+[`O que é a ${mao.toLowerCase()}?`,`Com ${p(L)}, a dupla olha as cartas do parceiro e decide se joga. Se jogar, a mão vale ${p(V[1])}. Se correr, a outra dupla ganha ${p(1)}. É possível escolher outros valores no aviso que aparece na tela. Ninguém pode trucar. Com as duas duplas em ${L}, todos jogam no escuro.`],
 ['Até quanto vai a partida?',`Agora está em ${p(A)}. É possível alterar no menu ou em ${b('Minhas preferências')}.`],
 ['Onde vejo os sinais?',`Na aba ${b('Sinais')}. Cada manilha também tem o sinal desenhado ao lado, na tela do placar.`]]],
 ['Modo mesa',[
@@ -386,7 +387,7 @@ g==='p'?['What is the manilha?','It is the card right after the one turned face 
 ...(g==='p'?[['Which manilha is the strongest?','Clubs (zap), then hearts (copilha), spades (espadilha) and diamonds (pica-fumo).']]:[]),
 ['How much is each call worth?',`A hand is worth ${p(V[0])}. Truco is worth ${V[1]}, and the raises are worth ${V.slice(2).join(', ').replace(/, (\d+)$/,' and $1')}. Whoever folds gives up the previous value.${g==='m'?' You can change these values in the menu.':''}`],
 ['What happens in a tie?','If the first trick ties, whoever takes the second wins. If the second or third ties, whoever took the first wins. If all three tie, usually nobody scores.'],
-[`What is the ${mao.toLowerCase()}?`,`At ${p(L)}, the team looks at each other’s cards and decides whether to play. If it plays, the hand is worth ${p(V[1])}. If it folds, the other team wins ${p(V[0])}. Nobody can call truco. With both teams at ${L}, everyone plays blind.`],
+[`What is the ${mao.toLowerCase()}?`,`At ${p(L)}, the team looks at each other’s cards and decides whether to play. If it plays, the hand is worth ${p(V[1])}. If it folds, the other team wins ${p(1)}. You can choose other values in the notice that appears on the screen. Nobody can call truco. With both teams at ${L}, everyone plays blind.`],
 ['How far does the game go?',`It is now set to ${p(A)}. You can change it in the menu or in ${b('Minhas preferências')}.`],
 ['Where are the signals?',`In the ${b('Sinais')} tab. Each manilha also has its signal drawn next to it on the score screen.`]]],
 ['Table mode',[
@@ -443,7 +444,7 @@ g==='p'?['¿Qué es la manilha?','Es la carta que sigue a la que se dio vuelta e
 ...(g==='p'?[['¿Qué manilha es la más fuerte?','Trébol (zap), después corazón (copilha), picas (espadilha) y diamante (pica-fumo).']]:[]),
 ['¿Cuánto vale cada canto?',`La mano vale ${p(V[0])}. El truco vale ${V[1]}, y las subas valen ${V.slice(2).join(', ').replace(/, (\d+)$/,' y $1')}. Quien no quiere da el valor anterior.${g==='m'?' Podés cambiar esos valores en el menú.':''}`],
 ['¿Qué pasa si empatan?','Si empatan la primera, gana quien haga la segunda. Si empatan la segunda o la tercera, gana quien hizo la primera. Si empatan las tres, lo más común es que nadie sume.'],
-[`¿Qué es la ${mao.toLowerCase()}?`,`Con ${p(L)}, la pareja mira las cartas del compañero y decide si juega. Si juega, la mano vale ${p(V[1])}. Si no quiere, la otra pareja gana ${p(V[0])}. Nadie puede cantar truco. Con las dos parejas en ${L}, todos juegan a ciegas.`],
+[`¿Qué es la ${mao.toLowerCase()}?`,`Con ${p(L)}, la pareja mira las cartas del compañero y decide si juega. Si juega, la mano vale ${p(V[1])}. Si no quiere, la otra pareja gana ${p(1)}. Podés elegir otros valores en el aviso que aparece en la pantalla. Nadie puede cantar truco. Con las dos parejas en ${L}, todos juegan a ciegas.`],
 ['¿Hasta cuánto va la partida?',`Ahora está en ${p(A)}. Podés cambiarlo en el menú o en ${b('Minhas preferências')}.`],
 ['¿Dónde veo las señas?',`En la pestaña ${b('Sinais')}. Cada manilha también tiene su seña dibujada al lado, en la pantalla del puntaje.`]]],
 ['Modo mesa',[
@@ -506,7 +507,8 @@ e:['El truc sigue siendo muy popular en la zona de Valencia. Cataluña y las Isl
 // Textos com 6 jogadores: a dupla vira trio.
 const TRIO={'Trocar o nome da dupla {0}':'Trocar o nome do trio {0}',
 'As duas duplas chegaram a {0}. Todos jogam no escuro, sem ver as cartas, e ninguém pode trucar. Quem ganhar a mão vence a partida.':'Os dois trios chegaram a {0}. Todos jogam no escuro, sem ver as cartas, e ninguém pode trucar. Quem ganhar a mão vence a partida.',
-'{0} {1} olhar as cartas do parceiro antes de decidir. Se a dupla jogar, a mão vale {2}. Se correr, a outra dupla ganha {3}. Ninguém pode trucar nesta mão.':'{0} {1} olhar as cartas dos parceiros antes de decidir. Se o trio jogar, a mão vale {2}. Se correr, o outro trio ganha {3}. Ninguém pode trucar nesta mão.',
+'{0} {1} olhar as cartas do parceiro antes de decidir. Ninguém pode trucar nesta mão.':'{0} {1} olhar as cartas dos parceiros antes de decidir. Ninguém pode trucar nesta mão.',
+'Se correr, a outra dupla ganha':'Se correr, o outro trio ganha',
 'Cada dupla pode combinar os próprios sinais. Se a outra dupla já conhece estes, inventem outros.':'Cada trio pode combinar os próprios sinais. Se o outro trio já conhece estes, inventem outros.',
 '{0} porque a outra dupla correu':'{0} porque o outro trio correu',
 '{0} porque a outra dupla não quis {1}':'{0} porque o outro trio não quis {1}',
@@ -514,7 +516,8 @@ const TRIO={'Trocar o nome da dupla {0}':'Trocar o nome do trio {0}',
 'Toque em Truco e diga quem pediu. O app grita, e o botão da dupla passa de +{0} para +{1}. Se aumentarem, toque no pedido seguinte. Se correrem, toque em quem correu.':'Toque em Truco e diga quem pediu. O app grita, e o botão do trio passa de +{0} para +{1}. Se aumentarem, toque no pedido seguinte. Se correrem, toque em quem correu.'};
 Object.assign(TX,{'Trocar o nome do trio {0}':['Change the name of side {0}','Cambiar el nombre del trío {0}'],
 'Os dois trios chegaram a {0}. Todos jogam no escuro, sem ver as cartas, e ninguém pode trucar. Quem ganhar a mão vence a partida.':['Both sides have reached {0}. Everyone plays blind, without looking at their cards, and nobody can call truco. Whoever wins the hand wins the game.','Los dos tríos llegaron a {0}. Todos juegan a ciegas, sin ver las cartas, y nadie puede cantar truco. Quien gane la mano gana la partida.'],
-'{0} {1} olhar as cartas dos parceiros antes de decidir. Se o trio jogar, a mão vale {2}. Se correr, o outro trio ganha {3}. Ninguém pode trucar nesta mão.':['{0} {1} look at their partners’ cards before deciding. If they play, the hand is worth {2}. If they fold, the other side wins {3}. Nobody can call truco in this hand.','{0} {1} ver las cartas de los compañeros antes de decidir. Si el trío juega, la mano vale {2}. Si no quiere, el otro trío gana {3}. Nadie puede cantar truco en esta mano.'],
+'{0} {1} olhar as cartas dos parceiros antes de decidir. Ninguém pode trucar nesta mão.':['{0} {1} look at each other’s cards before deciding. Nobody can call truco in this hand.','{0} {1} ver las cartas de los compañeros antes de decidir. Nadie puede cantar truco en esta mano.'],
+'Se correr, o outro trio ganha':['If they fold, the other side wins','Si no quiere, el otro trío gana'],
 'Cada trio pode combinar os próprios sinais. Se o outro trio já conhece estes, inventem outros.':['Each side can agree on its own signals. If the other side already knows these, make up new ones.','Cada trío puede acordar sus propias señas. Si el otro trío ya conoce estas, inventen otras.'],
 '{0} porque o outro trio correu':['{0} because the other side folded','{0} porque el otro trío no quiso'],
 '{0} porque o outro trio não quis {1}':['{0} because the other side refused {1}','{0} porque el otro trío no quiso {1}'],
