@@ -493,6 +493,11 @@ $('#tu').addEventListener('pointermove',e=>{if(!tq||e.pointerId!==tq.id)return;c
 $('#tu').addEventListener('pointerup',e=>{const q=tq;tq=null;tuPuxa(0);if(!q||e.pointerId!==q.id)return;const x=e.clientX-q.x;if(Math.abs(x)<45||Math.abs(x)<Math.abs(e.clientY-q.y)*1.3)return;td=Date.now();tuVai(x<0?1:-1)});
 $('#tu').addEventListener('pointercancel',()=>{tq=null;tuPuxa(0)});
 $('#tu').addEventListener('click',e=>{if(Date.now()-td<350){e.preventDefault();e.stopPropagation()}},true);
+// Bolinhas: tocar vai direto ao passo; segurar e arrastar o dedo por cima passa de um para o outro.
+{const tb=$('#tb');let id=null;const vai=x=>{const l=[...tb.children].map(e=>{const r=e.getBoundingClientRect();return Math.abs((r.left+r.right)/2-x)}),n=l.indexOf(Math.min(...l));if(n!==ps){tuVai(n-ps);treme(8)}};
+ tb.addEventListener('pointerdown',e=>{if(e.button||id!=null)return;e.stopPropagation();e.preventDefault();id=e.pointerId;try{tb.setPointerCapture(id)}catch(x){}tb.classList.add('pg');vai(e.clientX)});
+ tb.addEventListener('pointermove',e=>{if(e.pointerId===id){e.stopPropagation();vai(e.clientX)}});
+ for(const t of['pointerup','pointercancel','lostpointercapture'])tb.addEventListener(t,e=>{if(e.pointerId===id){e.stopPropagation();id=null;tb.classList.remove('pg')}})}
 $('#tp').addEventListener('click',fechaTutorial);$('#tn').addEventListener('click',()=>{if(!tuVai(1))fechaTutorial()});
 document.addEventListener('keydown',e=>{if($('#tu').hidden)return;if(e.key==='Escape')fechaTutorial();if(e.key==='ArrowRight')tuVai(1);if(e.key==='ArrowLeft')tuVai(-1);if(e.key==='Tab')prende(e,'#tu')});
 
