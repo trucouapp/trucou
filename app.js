@@ -105,9 +105,11 @@ const dois=n=>String(n).padStart(2,'0');
 const relogio=ms=>{const s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor(s/60)%60;return (h?h+':':'')+dois(m)+':'+dois(s%60)};
 const porExtenso=ms=>{const s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor(s/60)%60;return h?`${h} h ${dois(m)} min`:m?`${m} min ${dois(s%60)} s`:`${s} s`};
 function cro(){const c=D().cr,on=!!c?.i,b=$('#cro'),t=tempo(c);b.hidden=acabou()||!!hist;b.className=on?'on':'';
- b.innerHTML=`<svg viewBox="0 0 12 14" aria-hidden="true"><path d="${on?'M1 1h3.500v12H1zM7.500 1H11v12H7.500z':'M1 0l11 7-11 7z'}"/></svg><span>${c?relogio(t):T('Iniciar')}</span>`;b.setAttribute('aria-label',T(on?'Pausar o cronômetro':c?'Continuar o cronômetro':'Iniciar o cronômetro'))}
+ b.innerHTML=`<svg viewBox="0 0 12 14" aria-hidden="true"><path d="${on?'M1 1h3.500v12H1zM7.500 1H11v12H7.500z':'M1 0l11 7-11 7z'}"/></svg><span>${c?relogio(t):T('Iniciar')}</span>`;b.setAttribute('aria-label',T(on?'Pausar o cronômetro':c?'Continuar o cronômetro':'Iniciar o cronômetro'));croMesa()}
+// Modo mesa: o mesmo cronômetro, copiado para o meio da mesa.
+const croMesa=()=>{const m=$('#mcr'),b=$('#cro');if(m){m.innerHTML=b.innerHTML;m.className=b.className;m.setAttribute('aria-label',b.getAttribute('aria-label'))}};
 $('#cro').addEventListener('click',()=>{const d=D();d.cr=d.cr?.i?{t:tempo(d.cr),i:0}:{t:tempo(d.cr),i:Date.now()};cro();save()});
-setInterval(()=>{const c=D().cr;if(c?.i&&!document.hidden){const e=$('#cro span');if(e)e.textContent=relogio(tempo(c))}},250);
+setInterval(()=>{const c=D().cr;if(c?.i&&!document.hidden){for(const e of document.querySelectorAll('#cro span,#mcr span'))e.textContent=relogio(tempo(c))}},250);
 
 // Pedidos: q = dupla que pediu truco na mão. Os aumentos sempre alternam entre as duplas.
 const dono=k=>D().q==null?-1:(D().q+k-1)%2;
@@ -130,12 +132,20 @@ function nota(c,t,f){const o=c.createOscillator(),o2=c.createOscillator(),m=c.cr
  m.gain.value=.5;for(const[hz,q,v]of[[950,5,1.6],[1750,7,1.1],[2900,8,.5]]){const b=c.createBiquadFilter(),w=c.createGain();b.type='bandpass';b.Q.value=q;b.frequency.setValueAtTime(hz*.75,t);b.frequency.linearRampToValueAtTime(hz*1.1,t+.06);b.frequency.linearRampToValueAtTime(hz*.7,t+.25);w.gain.value=v;m.connect(b).connect(w).connect(g)}
  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(1,t+.018);g.gain.setValueAtTime(.9,t+.11);g.gain.exponentialRampToValueAtTime(.0001,t+.26);sai.gain.value=.9;g.connect(sai).connect(c.destination)}
 const som={};
-const ctx=()=>{ax=ax||new(window.AudioContext||window.webkitAudioContext)();if(ax.state!=='running')ax.resume().catch(()=>{});return ax};
+// iPhone: "playback" faz o som sair mesmo com o botão de silencioso ligado. Depois que o app vai para segundo plano, o áudio do Safari
+// pode voltar mudo ou travado; por isso ele é descartado ao sair e refeito no toque seguinte.
+let axT=0,axA=0;
+const larga=()=>{const a=ax;ax=null;if(a)try{a.close().catch(()=>{})}catch(e){}};
+const travado=()=>{const n=performance.now(),p=ax.state==='running'&&axA&&n-axA>400&&ax.currentTime===axT;axT=ax.currentTime;axA=n;return p};
+const ctx=()=>{if(ax&&(/closed|interrupted/.test(ax.state)||travado()))larga();
+ if(!ax){try{const s=navigator.audioSession;if(s){s.type='auto';s.type='playback'}}catch(e){}ax=new(window.AudioContext||window.webkitAudioContext)();axA=0;try{const o=ax.createBufferSource();o.buffer=ax.createBuffer(1,1,22050);o.connect(ax.destination);o.start()}catch(e){}}
+ if(ax.state!=='running')ax.resume().catch(()=>{});return ax};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)larga()});
 const vozes=()=>{try{return speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith(lang))}catch(e){return[]}};vozes();
 const SOTAQUE={pt:[/BR/i],en:[/US/i],es:[/AR/i,/419|MX|US|UY|CL|CO/i]};
 let vez=0;
 // O iPhone só libera o som a partir de um toque: o primeiro já deixa tudo pronto.
-document.addEventListener('click',()=>{if(liga('voz')||liga('placar'))try{ctx()}catch(e){}},true);
+for(const t of['touchend','click'])document.addEventListener(t,()=>{if(AJ.some(([k])=>/^(voz|placar|alerta)$/.test(k)&&liga(k)))try{ctx()}catch(e){}},{capture:true,passive:true});
 // Voz gravada (a mesma nos três idiomas). O que não existe no idioma usa a gravação em português; nome escrito pela pessoa sai na voz do celular.
 const temClipe=k=>VOZ[lang][k]?lang:VOZ.pt[k]?'pt':'';
 const clipe=async k=>{const l=temClipe(k);return som[l+k]=som[l+k]||await ctx().decodeAudioData(Uint8Array.from(atob(VOZ[l][k]),x=>x.charCodeAt(0)).buffer)};
@@ -149,7 +159,7 @@ let tn=0;
 async function diz(partes){clearTimeout(tn);const n=++vez;cala();for(const p of partes){if(n!==vez)return;try{await(typeof p==='string'?fala1(p,n):clipes(p,n))}catch(e){}}}
 function fala(texto,l){if(!liga('voz'))return;return diz(l.length&&l.every(temClipe)?[l]:[texto])}
 function quac(){for(const p of document.querySelectorAll('.pato')){p.classList.remove('fala');p.getBoundingClientRect();p.classList.add('fala')}
- try{ax=ax||new(window.AudioContext||window.webkitAudioContext)();const toca=()=>[0,.3,.6,1.05].forEach((x,i)=>nota(ax,ax.currentTime+.03+x,[300,285,270,320][i]));ax.state==='suspended'?ax.resume().then(toca,()=>{}):toca()}catch(e){}}
+ try{ctx();const toca=()=>[0,.3,.6,1.05].forEach((x,i)=>nota(ax,ax.currentTime+.03+x,[300,285,270,320][i]));ax.state!=='running'?ax.resume().then(toca,()=>{}):toca()}catch(e){}}
 
 /* ---------- placar ---------- */
 const TROFEU=c=>`<svg class="tf ${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v7a5 5 0 0 1-10 0zM7 5H3q0 6 4.500 6M17 5h4q0 6-4.500 6M12 15v4M8 21q0-2 4-2t4 2z" stroke="var(--at)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
@@ -441,10 +451,10 @@ function meioMesa(){const d=D(),V=vals(),N=niveis(),A=alvo(),e=est(),fe=e==='e',
  if(!fe&&n>0){const o=dono(n);(on?[+e]:o<0?[0,1]:[1-o]).forEach(i=>h+=bt(`cor,${i},${on?V[0]:V[n-1]}`,`${nm(i)} ${vb(i,'correr')}`,{c:'fu'}))}
  return h}
 function desenhaMesa(){if(!mesaAberta())return;const d=D(),q=falta(),a=document.activeElement?.closest?.('#ms')?document.activeElement.dataset.a||document.activeElement.id:null,L=i=>`<div class="la"><h2 style="--n:${Math.max(6,S.nomes[i].length)}">${nm(i)}</h2><div class="num pega" data-p="${i}" role="button" tabindex="0" aria-label="${nmTxt(i)}, ${pts(i?d.b:d.a)}">${i?d.b:d.a}</div><div class="tg" role="img" aria-label="${T('Partidas ganhas')}: ${i?d.wb:d.wa}">${q>1?Array.from({length:q},(_,k)=>TROFEU(k<(i?d.wb:d.wa)?'on':'')).join(''):''}</div></div>`,c=(d.dc||0)%S.jog;
- $('#mi').innerHTML=`${L(0)}<div class="me2 ${acabou()||est()||d.n>0?'ch':''}">${melhor()>1&&!acabou()?`<p class="mm">${T('Melhor de {0}',melhor())}</p>`:''}${meioMesa()}${seg('desf',T('Desfazer'),T('Segure'),{id:'dsm',d:!d.un.length})}</div>${L(1)}<div class="ba"><div><button type="button" class="b" id="mx">${T('Modo normal')}</button>${seg('zerap',T('Zerar partida'),T('Segure'),{id:'zpm'})}</div><div class="qd">${liga('mesa')&&!acabou()?`<p>${T('Dá as cartas')}: <b>${c+1}, ${nm(c%2)}</b></p>`:''}${cred()}</div><div>${seg('zerar',T('Zerar tudo'),T('Segure'),{id:'ztm'})}<button type="button" class="b" id="mv">${T('Virar')}</button></div></div>`;
+ $('#mi').innerHTML=`${L(0)}<div class="me2 ${acabou()||est()||d.n>0?'ch':''}">${acabou()?'':`<div class="mt"><button type="button" id="mcr"></button>${melhor()>1?`<p class="mm">${T('Melhor de {0}',melhor())}</p>`:''}</div>`}${meioMesa()}${seg('desf',T('Desfazer'),T('Segure'),{id:'dsm',d:!d.un.length})}</div>${L(1)}<div class="ba"><div><button type="button" class="b" id="mx">${T('Modo normal')}</button>${seg('zerap',T('Zerar partida'),T('Segure'),{id:'zpm'})}</div><div class="qd">${liga('mesa')&&!acabou()?`<p>${T('Dá as cartas')}: <b>${c+1}, ${nm(c%2)}</b></p>`:''}${cred()}</div><div>${seg('zerar',T('Zerar tudo'),T('Segure'),{id:'ztm'})}<button type="button" class="b" id="mv">${T('Virar')}</button></div></div>`;croMesa();
  if(a)($(`#ms [data-a="${a}"]`)||document.getElementById(a)||$('#mx')).focus({preventScroll:true})}
 const nmTxt=i=>esc(S.nomes[i]);
-$('#ms').addEventListener('click',e=>{if(e.target.closest('#mx'))fechaMesa();if(e.target.closest('#mv')){vira2^=1;medeMesa()}});
+$('#ms').addEventListener('click',e=>{if(e.target.closest('#mx'))fechaMesa();if(e.target.closest('#mcr'))$('#cro').click();if(e.target.closest('#mv')){vira2^=1;medeMesa()}});
 document.addEventListener('keydown',e=>{if(!mesaAberta()||['#as','#av','#pr','#gr.q'].some(q=>$(q)&&!$(q).hidden))return;if(e.key==='Escape')fechaMesa();if(e.key==='Tab')prende(e,'#ms');if(/^( |Enter)$/.test(e.key)&&e.target.matches('#ms .pega')){e.preventDefault();$('#gan'+e.target.dataset.p)?.click()}},true);
 
 /* ---------- tutorial ---------- */
