@@ -1,5 +1,5 @@
 /* Trucou! uso sem internet. A versão muda sozinha a cada montagem. */
-const VERSAO='trucou-4d28fe3b80';
+const VERSAO='trucou-cc5ff17c1e';
 const ARQUIVOS=[
  "./",
  "./app.js",
@@ -12,6 +12,8 @@ const ARQUIVOS=[
  "./inter800.woff2",
  "./lilita.woff2",
  "./manifest.json",
+ "./nuvem.js",
+ "./privacidade.html",
  "./style.css",
  "./textos.js",
  "./trucou-regras-argentino-en.png",

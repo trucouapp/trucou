@@ -1,0 +1,80 @@
+rules_version = '2';
+// Trucou! Cada pessoa lê somente os próprios dados e os dos grupos em que está.
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function eu() { return request.auth.uid; }
+    // Entra somente quem confirmou o e-mail. No login do Google, ele já vem confirmado.
+    function ok() { return request.auth != null && request.auth.token.email_verified == true; }
+    function novo() { return request.resource.data; }
+    function velho() { return resource.data; }
+    function nome(s) { return s is string && s.size() >= 1 && s.size() <= 24; }
+    function grupo(g) { return get(/databases/$(db)/documents/grupos/$(g)).data; }
+    function membro(g) { return eu() in grupo(g).membros; }
+    function mudou() { return novo().diff(velho()).affectedKeys(); }
+
+    match /pessoas/{u} {
+      function valida() {
+        return novo().keys().hasOnly(['nome', 'grupos', 'aceite', 'criado']) && nome(novo().nome)
+          && novo().grupos is list && novo().grupos.size() <= 20 && novo().aceite is number;
+      }
+      allow get, delete: if ok() && eu() == u;
+      allow create, update: if ok() && eu() == u && valida();
+
+      // Vitórias e derrotas da pessoa. Quem grava é o membro do grupo que marcou o placar.
+      match /disputas/{d} {
+        allow read: if ok() && eu() == u;
+        allow delete: if ok() && (resource == null || eu() == u || velho().por == eu());
+        allow create, update: if ok() && novo().por == eu() && (resource == null || velho().por == eu())
+          && novo().keys().hasOnly(['i', 'g', 'r', 'gid', 'gn', 'por'])
+          && novo().i is number && novo().g in ['p', 'm', 'u', 'r', 'y', 'e'] && novo().r in ['v', 'p']
+          && nome(novo().gn) && membro(novo().gid) && u in grupo(novo().gid).membros;
+      }
+    }
+
+    // O código leva ao grupo. Ninguém pode listar os códigos, somente abrir um que já conhece.
+    match /codigos/{c} {
+      allow get: if ok();
+      allow create: if ok() && c.matches('^[A-HJ-NP-Z2-9]{8}$') && novo().keys().hasOnly(['gid'])
+        && getAfter(/databases/$(db)/documents/grupos/$(novo().gid)).data.codigo == c
+        && getAfter(/databases/$(db)/documents/grupos/$(novo().gid)).data.dono == eu();
+      allow delete: if ok() && grupo(velho().gid).dono == eu();
+    }
+
+    match /grupos/{g} {
+      function base() {
+        return novo().keys().hasOnly(['nome', 'dono', 'codigo', 'membros', 'convidados', 'criado']) && nome(novo().nome)
+          && novo().membros is map && novo().membros.size() <= 60
+          && novo().convidados is list && novo().convidados.size() <= 60;
+      }
+      function gente() { return novo().membros.diff(velho().membros).affectedKeys(); }
+      // Entrar, trocar o próprio nome ou sair: mexe somente na própria linha.
+      function mexeEmMim() {
+        return mudou().hasOnly(['membros']) && gente().hasOnly([eu()])
+          && (eu() in velho().membros || eu() in novo().membros)
+          && (!(eu() in novo().membros) || nome(novo().membros[eu()]))
+          && (eu() in novo().membros || velho().dono != eu());
+      }
+      allow get: if ok() && eu() in velho().membros;
+      allow create: if ok() && base() && novo().dono == eu() && novo().membros.keys().hasOnly([eu()])
+        && nome(novo().membros[eu()]) && novo().codigo.matches('^[A-HJ-NP-Z2-9]{8}$');
+      allow update: if ok() && base() && (
+        mexeEmMim()
+        || (eu() in velho().membros && mudou().hasOnly(['convidados']))
+        // Quem criou o grupo muda o nome dele, tira pessoas e passa o grupo adiante. Não pode incluir ninguém.
+        || (velho().dono == eu() && mudou().hasOnly(['nome', 'dono', 'membros'])
+            && novo().dono in novo().membros
+            && novo().membros.keys().toSet().difference(velho().membros.keys().toSet()).size() == 0
+            && novo().membros.diff(velho().membros).changedKeys().hasOnly([eu()])));
+      allow delete: if ok() && velho().dono == eu();
+
+      match /disputas/{d} {
+        function lado(l) { return l is list && l.size() >= 1 && l.size() <= 3; }
+        allow read: if ok() && membro(g);
+        allow create, update: if ok() && membro(g) && novo().por == eu() && (resource == null || velho().por == eu())
+          && novo().keys().hasOnly(['i', 'g', 'v', 'p', 'por']) && novo().i is number
+          && novo().g in ['p', 'm', 'u', 'r', 'y', 'e'] && lado(novo().v) && lado(novo().p);
+        allow delete: if ok() && (resource == null || velho().por == eu() || grupo(g).dono == eu());
+      }
+    }
+  }
+}
