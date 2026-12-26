@@ -24,14 +24,15 @@ const minus=s=>lang==='en'?s:s.toLowerCase();
 // base = idioma do app; MAPA = idioma escolhido para um truco; AGORA = resposta à pergunta do idioma (argentino, uruguaio e espanhol) sem "Recordar", vale até sair dele.
 let base=loc,MAPA={},AGORA=guardado('trucou-agora')||'';
 try{const m=guardado('trucou-idiomas');if(m)MAPA=JSON.parse(m)||{};else{const v=guardado('trucou-volta'),a=guardado('trucou-argentino');if(lang==='es'&&eIdioma(v)){base=v;AGORA='es'}if(a==='es'){MAPA.r='es';guardar('trucou-recorda',1)}if(a==='nao')MAPA.r=base}}catch(e){}
-const PEDE='rye',idiomaDe=g=>PEDE.includes(g)&&g===S.g&&eIdioma(AGORA)?AGORA:eIdioma(MAPA[g])?MAPA[g]:base;
+// Cada truco estrangeiro entra no idioma do país dele. A janela oferece os outros, e a escolha vale até sair ou, com "Recordar", para sempre.
+const PEDE='rye',PAIS={r:'es',y:'uy',e:'esp'},idiomaDe=g=>PEDE.includes(g)&&g===S.g&&eIdioma(AGORA)?AGORA:eIdioma(MAPA[g])?MAPA[g]:PAIS[g]||base;
 const gravaIdioma=()=>{guardar('trucou-idioma',base);guardar('trucou-idiomas',JSON.stringify(MAPA));guardar('trucou-agora',AGORA)};
 const muda=x=>{loc=x;const n=familia(x);if(n===lang)return;const era=lang;lang=n;S.nomes=S.nomes.map((x,i)=>x===NOMES[era][i]?NOMES[lang][i]:x);vozes();if(dl)pede(nomeArq())};
 function alinha(){if(!PEDE.includes(S.g))AGORA='';if(!novoAqui)gravaIdioma();muda(idiomaDe(S.g))}
 
 /* ---------- jogos ---------- */
 const NP={c:['♣'],h:['♥'],s:['♠'],d:['♦']},RED={h:1,d:1};
-const JOGOS=[['p','Paulista'],['m','Mineiro'],['u','Gaúcho'],['r','Argentino'],['y','Uruguaio'],['e','Espanhol']],CHAVES=JOGOS.map(x=>x[0]),NOME={p:'paulista',m:'mineiro',u:'gaúcho',r:'argentino',y:'uruguaio',e:'espanhol'},OUTRO={u:'Truco cego',e:'Truc valenciano'};
+const JOGOS=[['p','Paulista'],['m','Mineiro'],['u','Gaúcho'],['r','Argentino'],['y','Uruguaio'],['e','Espanhol']],CHAVES=JOGOS.map(x=>x[0]),NOME={p:'paulista',m:'mineiro',u:'gaúcho',r:'argentino',y:'uruguaio',e:'espanhol'},OUTRO={u:'Gaudério',e:'Truc valenciano'};
 const OT=[...'32AKJQ7654'],OE=['3','2','A','12','11','10','7','6','5','4'],OV=['3','7','6','5','4'],CIC=[...'4567QJKA23'];
 const MODOS={p:[1,3,6,9,12],a:[2,4,8,12],b:[2,4,8,10,12],c:[1,3,6,9,12],e:[1,2,3,4],v:[1,2,3,4,99]};
 // Joc fora, do truco espanhol: vale a disputa inteira. 99 é a marca dele na lista de valores.
@@ -278,7 +279,7 @@ const ABAS=[['Placar',truco],['Sinais',sinais],['Regras',regras]];
 // Em cima ficam os três brasileiros. O quarto botão abre os demais e mostra o nome do que estiver em uso.
 const SETA='<svg viewBox="0 0 20 12" aria-hidden="true"><path d="M2 2l8 8 8-8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const abaOutros=()=>{const j=JOGOS.slice(3).find(x=>x[0]===S.g);return `<button type="button" class="b" id="jx" data-a="outros" aria-haspopup="dialog" aria-pressed="${!!j}">${j?`${T(j[1])}<small>${T('Outros')} ${SETA}</small>`:`<span>${T('Outros')} ${SETA}</span>`}</button>`};
-function abreOutros(){$('#ouh').textContent=T('Outros trucos');$('#ouf').textContent=T('Fechar');$('#oul').innerHTML=JOGOS.slice(3).map(([k,n])=>`<button type="button" data-a="jogo,${k}" id="j${k}" aria-pressed="${S.g===k}">${BANDEIRA[{y:'uy',e:'esp'}[k]||'es']}<span>${T(n)}${OUTRO[k]?`<small>${OUTRO[k]}</small>`:''}</span></button>`).join('');$('#ou').hidden=false;$('#oul button').focus({preventScroll:true})}
+function abreOutros(){$('#ouh').textContent=T('Outros trucos');$('#ouf').textContent=T('Fechar');$('#oul').innerHTML=JOGOS.slice(3).map(([k,n])=>`<button type="button" data-a="jogo,${k}" id="j${k}" aria-pressed="${S.g===k}">${BANDEIRA[PAIS[k]]}<span>${T(n)}${OUTRO[k]?`<small>${OUTRO[k]}</small>`:''}</span></button>`).join('');$('#ou').hidden=false;$('#oul button').focus({preventScroll:true})}
 const fechaOutros=()=>{$('#ou').hidden=true;$('#jx').focus({preventScroll:true})};
 $('#ou').addEventListener('click',e=>{if(e.target.id==='ou'||e.target.id==='ouf')fechaOutros()});
 document.addEventListener('keydown',e=>{if($('#ou').hidden)return;if(e.key==='Escape')fechaOutros();if(e.key==='Tab')prende(e,'#ou')});
@@ -320,7 +321,7 @@ function venceu(){const t=+guardado(VISTO);if(!t||Date.now()-t<LIMITE)return fal
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return marca();if(venceu()){alinha();abertura();pa=pv=null;$('#ms').hidden||fechaMesa();$('#av').hidden=$('#gr').hidden=$('#pr').hidden=true;ir(0);render(1);if(!novoAqui&&$('#op').hidden)entra()}marca()});
 addEventListener('pagehide',marca);setInterval(()=>{if(!document.hidden)marca()},15000);
 const F={
- outros:()=>{abreOutros();return 2},jogo:k=>{$('#ou').hidden=true;const era=S.g;if(era!==k)AGORA='';S.g=k;if(hist!==3)ir(0);alinha();if(PEDE.includes(k)&&era!==k&&lang!=='es'&&!MAPA[k])setTimeout(()=>abreIdioma('es'));return 1},hist:()=>{ir(1);return 1},rank:()=>{ir(2);return 1},mesa:()=>{abreMesa();return 2},volta:()=>{ir(0);return 1},aba:i=>{if(+i===3){ir(3);return 1}if(hist){ir(0);render(1)}const e=$('#parte'+i);if(+i)e.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});else $('#tela').scrollTo({top:0,behavior:'smooth'});return 2},
+ outros:()=>{abreOutros();return 2},jogo:k=>{$('#ou').hidden=true;const era=S.g;if(era!==k)AGORA='';S.g=k;if(hist!==3)ir(0);alinha();if(PEDE.includes(k)&&era!==k&&base!==PAIS[k]&&!MAPA[k])setTimeout(()=>abreIdioma('es'));return 1},hist:()=>{ir(1);return 1},rank:()=>{ir(2);return 1},mesa:()=>{abreMesa();return 2},volta:()=>{ir(0);return 1},aba:i=>{if(+i===3){ir(3);return 1}if(hist){ir(0);render(1)}const e=$('#parte'+i);if(+i)e.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});else $('#tela').scrollTo({top:0,behavior:'smooth'});return 2},
  nv:k=>{const d=D(),N=niveis();k=+k;if(k>d.n){if(d.q==null){grita(N[k],T('Quem pediu?'),i=>`quem,${i},${k}`);return 2}d.n=k;const o=dono(k);grita(N[k],'',null,`${nm(o)} ${vb(o,'pedir')}<br>${T('A mão vale {0}',ptv(vals()[k]))}`)}else{d.n=k;if(!k)d.q=null}},
  quem:(i,k)=>{const d=D();d.n=+k;d.q=(+i+ +k-1)%2},naoPediu:()=>2,
  ev:k=>{const d=D();if(!d.ev){grita(evs()[k],T(k==='f'?'Quem cantou?':'Quem pediu?'),i=>`quemEv,${i},${k}`);return 2}if(!podeEv(d.ev.c).includes(k))return 2;d.ev.c.push(k);const o=donoEv();grita(evs()[k],'',null,`${nm(o)} ${vb(o,'pedir')}<br>${valeEv(d.ev.c)<0?T('Vale a partida'):T('Vale {0}',pts(valeEv(d.ev.c)))}`)},
@@ -406,7 +407,7 @@ document.addEventListener('keydown',e=>{if($('#as').hidden)return;if(e.key==='Es
 let deOnde='#glo';
 const lembrado=()=>guardado('trucou-lembrar')!=='0';
 function abreIdioma(de){deOnde=de==='es'?'#jx':'#glo';$('#li').className=novoAqui?'':'pop';$('#lh').innerHTML=novoAqui?'<span lang="pt">Escolha o idioma</span><br><span lang="en">Choose your language</span><br><span lang="es">Elegí tu idioma</span>':de==='es'?`<span lang="es">${S.g==='e'?'¿Quieres jugar en español?':'¿Querés jugar en español?'}</span>`:T('Trocar o idioma');
- $('#lo').innerHTML=IDIOMAS.map(([k,n,o])=>`<button type="button" data-l="${k}" lang="${LOCAL[k]}" ${!novoAqui?`aria-pressed="${k===loc}"`:''}>${BANDEIRA[k]}<span>${n}<small>${o}</small></span></button>`).join('');$('#ll').hidden=de!=='es';$('#lr').checked=false;$('#lt').textContent='Recordar mi elección';$('#lt').lang='es';$('#lf').hidden=novoAqui;$('#lf').textContent=de==='es'?'Cerrar':T('Fechar');$('#li').hidden=false;$('#lo button').focus({preventScroll:true})}
+ $('#lo').innerHTML=(de==='es'?[...IDIOMAS].sort((a,b)=>(b[0]===PAIS[S.g])-(a[0]===PAIS[S.g])):IDIOMAS).map(([k,n,o])=>`<button type="button" data-l="${k}" lang="${LOCAL[k]}" ${!novoAqui?`aria-pressed="${k===loc}"`:''}>${BANDEIRA[k]}<span>${n}<small>${o}</small></span></button>`).join('');$('#ll').hidden=de!=='es';$('#lr').checked=false;$('#lt').textContent='Recordar mi elección';$('#lt').lang='es';$('#lf').hidden=novoAqui;$('#lf').textContent=de==='es'?'Cerrar':T('Fechar');$('#li').hidden=false;$('#lo button').focus({preventScroll:true})}
 const fechaIdioma=()=>{$('#li').hidden=true;$(deOnde).focus({preventScroll:true})};
 // Resposta da janela: na primeira vez e pelo globo muda o app (ou só o truco, se ele tem idioma próprio); no argentino, no uruguaio e no espanhol, somente ele.
 function responde(n){if(novoAqui)base=n;else if(PEDE.includes(S.g)&&(deOnde!=='#glo'?!$('#lr').checked:!MAPA[S.g]))AGORA=n;else if(PEDE.includes(S.g)||MAPA[S.g]){if(deOnde!=='#glo')guardar('trucou-recorda',1);MAPA[S.g]=n;AGORA=''}else base=n;novoAqui=false;alinha()}
