@@ -18,7 +18,7 @@
   "related_applications": [
     {
       "platform": "webapp",
-      "url": "https://trucouapp.github.io/trucou/manifest.json"
+      "url": "https://trucouapp.web.app/manifest.json"
     }
   ],
   "icons": [
