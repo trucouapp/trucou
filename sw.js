@@ -1,5 +1,5 @@
 /* Trucou! uso sem internet. A versão muda sozinha a cada montagem. */
-const VERSAO='trucou-2317aa3e37';
+const VERSAO='trucou-982ae404ea';
 const ARQUIVOS=[
  "./",
  "./app.js",
@@ -36,5 +36,5 @@ self.addEventListener('fetch',e=>{const q=e.request,u=new URL(q.url);if(q.method
  // Imagens, letras e vozes quase nunca mudam: vêm do aparelho.
  if(/\.(png|woff2)$|vozes\.js$/.test(u.pathname)){e.respondWith(salvo().then(r=>r||fetch(q).then(x=>guarda(q,x))));return}
  // O resto tenta a internet primeiro, por até 3 segundos, para receber as novidades; sem ela, usa o que está guardado.
- const rede=fetch(q).then(x=>guarda(q,x));e.waitUntil(rede.catch(()=>{}));
+ const rede=fetch(q.url,{cache:'no-cache',credentials:'same-origin'}).then(x=>guarda(q,x));e.waitUntil(rede.catch(()=>{}));
  e.respondWith(Promise.race([rede,new Promise((_,nao)=>setTimeout(nao,3000))]).then(x=>x.ok?x:Promise.reject()).catch(async()=>await salvo()||rede))});
