@@ -1,0 +1,40 @@
+/* Trucou! uso sem internet. A versão muda sozinha a cada montagem. */
+const VERSAO='trucou-a5bfbdcc71';
+const ARQUIVOS=[
+ "./",
+ "./app.js",
+ "./apple-touch-icon.png",
+ "./icon-192.png",
+ "./icon-512.png",
+ "./index.html",
+ "./inter500.woff2",
+ "./inter600.woff2",
+ "./inter800.woff2",
+ "./lilita.woff2",
+ "./manifest.json",
+ "./style.css",
+ "./textos.js",
+ "./trucou-regras-argentino-en.png",
+ "./trucou-regras-argentino-es.png",
+ "./trucou-regras-argentino.png",
+ "./trucou-regras-gaucho-en.png",
+ "./trucou-regras-gaucho-es.png",
+ "./trucou-regras-gaucho.png",
+ "./trucou-regras-mineiro-en.png",
+ "./trucou-regras-mineiro-es.png",
+ "./trucou-regras-mineiro.png",
+ "./trucou-regras-paulista-en.png",
+ "./trucou-regras-paulista-es.png",
+ "./trucou-regras-paulista.png",
+ "./vozes.js"
+];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSAO).then(c=>c.addAll(ARQUIVOS.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(l=>Promise.all(l.filter(k=>k.startsWith('trucou-')&&k!==VERSAO).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+const guarda=async(q,r)=>{if(r.ok){const c=await caches.open(VERSAO);await c.put(q,r.clone())}return r};
+self.addEventListener('fetch',e=>{const q=e.request,u=new URL(q.url);if(q.method!=='GET'||u.origin!==location.origin||!u.href.startsWith(self.registration.scope))return;
+ const salvo=()=>caches.match(q,{ignoreSearch:true,cacheName:VERSAO}).then(r=>r||(q.mode==='navigate'?caches.match('./index.html',{cacheName:VERSAO}):undefined));
+ // Imagens, letras e vozes quase nunca mudam: vêm do aparelho.
+ if(/\.(png|woff2)$|vozes\.js$/.test(u.pathname)){e.respondWith(salvo().then(r=>r||fetch(q).then(x=>guarda(q,x))));return}
+ // O resto tenta a internet primeiro, por até 3 segundos, para receber as novidades; sem ela, usa o que está guardado.
+ const rede=fetch(q).then(x=>guarda(q,x));e.waitUntil(rede.catch(()=>{}));
+ e.respondWith(Promise.race([rede,new Promise((_,nao)=>setTimeout(nao,3000))]).then(x=>x.ok?x:Promise.reject()).catch(async()=>await salvo()||rede))});
