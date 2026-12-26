@@ -39,9 +39,16 @@ const KEY='truco-sueca-1';let S=ini;
 const save=()=>guardar(KEY,JSON.stringify(S));
 // Ajustes liga e desliga. Ficam guardados mesmo quando se zera tudo.
 const AJ=[['mesa','Mostrar quem dá as cartas',1],['voz','Falar os pedidos',1],['placar','Falar o placar a cada mão',1],['vibra','Vibrar ao tocar nos botões',1],['tela','Manter a tela acesa',1],['abre','Som ao abrir',1]];
-let avisoBrilho=false;
-let brilha=()=>{};
+// Cores: o modo branco troca tudo por branco e preto. O brilho de verdade só muda no aplicativo do Android e do iPhone (Nativo).
+const brilha=()=>{document.documentElement.toggleAttribute('data-b',!!S.cfg?.branco);try{window.Nativo?.brilho?.(!!S.cfg?.brilho)}catch(e){}};
 const liga=k=>S.cfg?.[k]??AJ.find(x=>x[0]===k)[2];
+// Som do aplicativo inteiro. Fica fora dos ajustes: zerar, sair ou deixar de lembrar as preferências não mexe nele.
+// Só volta no próprio botão, na chave do menu ou em "Resetar minhas preferências".
+let mudo=guardado('trucou-mudo')==='1';
+const som1=k=>!mudo&&liga(k);
+function mudaSom(m,quieto){mudo=!!m;guardar('trucou-mudo',+mudo);if(mudo){clearTimeout(tn);vez++;cala();larga()}else{try{ctx()}catch(e){}if(!quieto&&temClipe('trucou'))diz([['trucou']])}desenhaSom();for(const e of document.querySelectorAll('#cfgsom'))e.checked=!mudo}
+const ALTO=m=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path class="ch" d="M3 9h4l6-5v16l-6-5H3z"/>${m?'<path d="M16.500 9l5 6M21.500 9l-5 6"/>':'<path d="M16.500 8.500q3 3.500 0 7M19 5.500q5.500 6.500 0 13"/>'}</svg>`;
+function desenhaSom(){for(const b of document.querySelectorAll('#som,#mso,#abs')){b.innerHTML=ALTO(mudo);b.className='bso'+(mudo?' mu':'');b.setAttribute('aria-label',T(mudo?'Ligar o som':'Desligar o som'))}}
 const D=()=>S[S.g],ES=()=>S.g==='u'||S.g==='r';
 const vals=()=>ES()?MODOS.e:S.g==='p'?MODOS.p:MODOS[S.modo]||MODOS.a,niveis=()=>ES()?RN.e:RN[vals().length];
 const pts=n=>T(+n===1?'{0} tento/mi':'{0} tentos/mis',n);
@@ -104,12 +111,18 @@ const para=d=>{if(d.cr?.i)d.cr={...d.cr,t:tempo(d.cr),i:0,r:1}},retoma=d=>{if(d.
 const dois=n=>String(n).padStart(2,'0');
 const relogio=ms=>{const s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor(s/60)%60;return (h?h+':':'')+dois(m)+':'+dois(s%60)};
 const porExtenso=ms=>{const s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor(s/60)%60;return h?`${h} h ${dois(m)} min`:m?`${m} min ${dois(s%60)} s`:`${s} s`};
-function cro(){const c=D().cr,on=!!c?.i,b=$('#cro'),t=tempo(c);b.hidden=acabou()||!!hist;b.className=on?'on':'';
+$('#som').addEventListener('click',()=>mudaSom(!mudo));
+function cro(){desenhaSom();const c=D().cr,on=!!c?.i,b=$('#cro'),t=tempo(c);b.hidden=acabou()||!!hist;b.className=(on?'on':c?'ja':'')+(t>=36e5?' h':'');
  b.innerHTML=`<svg viewBox="0 0 12 14" aria-hidden="true"><path d="${on?'M1 1h3.500v12H1zM7.500 1H11v12H7.500z':'M1 0l11 7-11 7z'}"/></svg><span>${c?relogio(t):T('Iniciar')}</span>`;b.setAttribute('aria-label',T(on?'Pausar o cronômetro':c?'Continuar o cronômetro':'Iniciar o cronômetro'));croMesa()}
 // Modo mesa: o mesmo cronômetro, copiado para o meio da mesa.
 const croMesa=()=>{const m=$('#mcr'),b=$('#cro');if(m){m.innerHTML=b.innerHTML;m.className=b.className;m.setAttribute('aria-label',b.getAttribute('aria-label'))}};
-$('#cro').addEventListener('click',()=>{const d=D();d.cr=d.cr?.i?{t:tempo(d.cr),i:0}:{t:tempo(d.cr),i:Date.now()};cro();save()});
-setInterval(()=>{const c=D().cr;if(c?.i&&!document.hidden){for(const e of document.querySelectorAll('#cro span,#mcr span'))e.textContent=relogio(tempo(c))}},250);
+$('#cro').addEventListener('click',()=>{const d=D();const h=d.cr?.h||0;d.cr=d.cr?.i?{t:tempo(d.cr),i:0,h}:{t:tempo(d.cr),i:Date.now(),h};cro();save()});
+setInterval(()=>{const c=D().cr;if(c?.i&&!document.hidden){for(const e of document.querySelectorAll('#cro span,#mcr span'))e.textContent=relogio(tempo(c));const h=Math.floor(tempo(c)/9e5);if(h>(c.h||0)){c.h=h;save();cro();avisaHora(tempo(c))}}},250);
+// Aviso a cada 15 minutos de partida: some sozinho em 6 segundos ou no X.
+let th=0;const fechaHora=()=>{clearTimeout(th);$('#hr').hidden=true};
+const duracao=t=>{const h=Math.floor(t/36e5),m=Math.floor(t/6e4)%60,a=h?T(h>1?'{0} horas':'{0} hora',h):'',b=m?T(m>1?'{0} minutos':'{0} minuto',m):'';return a&&b?T('{0} e {1}',a,b):a||b};
+function avisaHora(t){$('#hr').innerHTML=`<div role="alert"><button type="button" id="hrx" aria-label="${T('Fechar')}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="#17130F" stroke-width="3" stroke-linecap="round"/></svg></button><h2>${T('Atenção!')}</h2><p>${T('Esta partida já tem {0}.',`<b>${duracao(t)}</b>`)}</p><i></i></div>`;$('#hr').hidden=false;treme([200,100,200]);clearTimeout(th);th=setTimeout(fechaHora,6000)}
+$('#hr').addEventListener('click',e=>{if(e.target.closest('#hrx'))fechaHora()});
 
 // Pedidos: q = dupla que pediu truco na mão. Os aumentos sempre alternam entre as duplas.
 const dono=k=>D().q==null?-1:(D().q+k-1)%2;
@@ -145,7 +158,7 @@ const vozes=()=>{try{return speechSynthesis.getVoices().filter(v=>v.lang.toLower
 const SOTAQUE={pt:[/BR/i],en:[/US/i],es:[/AR/i,/419|MX|US|UY|CL|CO/i]};
 let vez=0;
 // O iPhone só libera o som a partir de um toque: o primeiro já deixa tudo pronto.
-for(const t of['touchend','click'])document.addEventListener(t,()=>{if(AJ.some(([k])=>/^(voz|placar|alerta|abre)$/.test(k)&&liga(k)))try{ctx()}catch(e){}},{capture:true,passive:true});
+for(const t of['touchend','click'])document.addEventListener(t,()=>{if(!mudo&&AJ.some(([k])=>/^(voz|placar|alerta|abre)$/.test(k)&&liga(k)))try{ctx()}catch(e){}},{capture:true,passive:true});
 // Voz gravada (a mesma nos três idiomas). O que não existe no idioma usa a gravação em português; nome escrito pela pessoa sai na voz do celular.
 const temClipe=k=>VOZ[lang][k]?lang:VOZ.pt[k]?'pt':'';
 const clipe=async k=>{const l=temClipe(k);return som[l+k]=som[l+k]||await ctx().decodeAudioData(Uint8Array.from(atob(VOZ[l][k]),x=>x.charCodeAt(0)).buffer)};
@@ -156,18 +169,10 @@ async function clipes(l,n){const c=ctx(),b=await Promise.all(l.map(clipe));if(c.
 const fala1=(texto,n)=>new Promise(ok=>{const v=vozes();if(!v.length||n!==vez)return ok();try{const u=new SpeechSynthesisUtterance(texto);let foi=0;u.voice=SOTAQUE[lang].map(r=>v.find(x=>r.test(x.lang))).find(Boolean)||v[0];u.lang=u.voice.lang;u.rate=1;u.pitch=.8;u.volume=1;u.onstart=()=>{foi=1};u.onend=u.onerror=ok;speechSynthesis.speak(u);setTimeout(()=>{if(!foi)ok()},1200);setTimeout(ok,900+texto.length*95)}catch(e){ok()}});
 // partes: grupos de gravações, como ['nos','n3'], ou um texto para a voz do celular.
 let tn=0;
-async function diz(partes){clearTimeout(tn);const n=++vez;cala();for(const p of partes){if(n!==vez)return;try{await(typeof p==='string'?fala1(p,n):clipes(p,n))}catch(e){}}}
-function fala(texto,l){if(!liga('voz'))return;return diz(l.length&&l.every(temClipe)?[l]:[texto])}
-// Vinheta da abertura, criada aqui mesmo: embaralhar, tapa na mesa e dois acordes de viola. Sem arquivo e sem direito autoral de terceiros.
-function vinheta(){try{const c=ctx(),R=c.sampleRate,t=c.currentTime+.05,sai=c.createGain(),lim=c.createDynamicsCompressor();sai.gain.value=.42;sai.connect(lim).connect(c.destination);
- const buf=(s,f)=>{const b=c.createBuffer(1,Math.ceil(R*s),R);f(b.getChannelData(0));return b},toca=(b,q,v,n)=>{const o=c.createBufferSource(),g=c.createGain();o.buffer=b;g.gain.value=v;(n?o.connect(n):o).connect(g).connect(sai);o.start(q)};
- const est=buf(.02,d=>{for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**3}),agudo=c.createBiquadFilter();agudo.type='bandpass';agudo.frequency.value=3200;agudo.Q.value=.8;
- for(let i=0;i<16;i++)toca(est,t+.5*(1-(1-i/16)**1.6),.35+i*.03,agudo);
- toca(buf(.3,d=>{let f=0;for(let i=0;i<d.length;i++){const x=i/R;f+=2*Math.PI*(55+110*Math.exp(-x*40))/R;d[i]=Math.sin(f)*Math.exp(-x*14)+(Math.random()*2-1)*.5*Math.exp(-x*90)}}),t+.54,.9);
- const corda=(f,s)=>buf(s,d=>{const N=Math.round(R/f),p=Float32Array.from({length:N},()=>Math.random()*2-1);for(let k=0;k<2;k++)for(let i=N-1;i;i--)p[i]=(p[i]+p[i-1])/2;for(let i=0,j=0;i<d.length;i++){d[i]=p[j]*Math.min(1,(d.length-i)/(R*.15));const m=(j+1)%N;p[j]=(p[j]+p[m])*.498;j=m}});
- const acorde=(q,n,s,v)=>n.forEach((f,i)=>toca(corda(f,s),q+i*.016,v));acorde(t+.56,[196,246.94,293.66,392],.3,.42);acorde(t+.8,[196,293.66,392,493.88,587.33,783.99],1.5,.46)}catch(e){}}
+async function diz(partes){if(mudo)return;clearTimeout(tn);const n=++vez;cala();for(const p of partes){if(n!==vez)return;try{await(typeof p==='string'?fala1(p,n):clipes(p,n))}catch(e){}}}
+function fala(texto,l){if(!som1('voz'))return;return diz(l.length&&l.every(temClipe)?[l]:[texto])}
 function quac(){for(const p of document.querySelectorAll('.pato')){p.classList.remove('fala');p.getBoundingClientRect();p.classList.add('fala')}
- try{ctx();const toca=()=>[0,.3,.6,1.05].forEach((x,i)=>nota(ax,ax.currentTime+.03+x,[300,285,270,320][i]));ax.state!=='running'?ax.resume().then(toca,()=>{}):toca()}catch(e){}}
+ if(mudo)return;try{ctx();const toca=()=>[0,.3,.6,1.05].forEach((x,i)=>nota(ax,ax.currentTime+.03+x,[300,285,270,320][i]));ax.state!=='running'?ax.resume().then(toca,()=>{}):toca()}catch(e){}}
 
 /* ---------- placar ---------- */
 const TROFEU=c=>`<svg class="tf ${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v7a5 5 0 0 1-10 0zM7 5H3q0 6 4.500 6M17 5h4q0 6-4.500 6M12 15v4M8 21q0-2 4-2t4 2z" stroke="var(--at)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
@@ -175,14 +180,14 @@ const resumo=d=>{const n=d.wa+d.wb,g=d.wb>d.wa?1:0,q=Math.max(falta(),d.wa,d.wb)
 const rodape=()=>{const d=D(),b=(id,t)=>`<button class="b sg" id="${id}" type="button" aria-describedby="dz"><i></i><span>${t}</span></button>`;return `<div class="lin">${bt('hist',T('Histórico'),{id:'bh'})}${bt('rank','Ranking',{id:'brk'})}</div><div class="lin" style="margin-top:8px">${bt('mesa',T('Modo mesa'),{id:'bms'})}</div>${acabou()?'':resumo(d)}<section class="seg2"><h2>${T('Corrigir e zerar')}<small id="dz">${T('Segure o botão para funcionar')}</small></h2>${seg('desf',T('Desfazer a última'),'',{id:'dsf',d:!d.un.length})}<div class="lin" style="margin-top:8px">${b('zerap',T('Zerar a partida'))}${b('zerar',T('Zerar tudo'))}</div></section>`};
 // Menu: tudo o que se ajusta fica aqui.
 function cred(){return `<p class="cred">${T('Desenvolvido por {0}','<a href="https://www.instagram.com/thiegohpsantos/" target="_blank" rel="noopener">@thiegohpsantos</a>')}</p>`}
-const ajustes=()=>`<h2>${T('Ajustes')}</h2><div class="t ajs"><div class="br"><span>${T('Brilho da tela')}</span><div class="g2" role="group" aria-label="${T('Brilho da tela')}">${[['Automático',0],['Máximo',1]].map(([n,v])=>`<button data-a="brilho,${v}" id="br${v}" aria-pressed="${!!S.cfg?.brilho===!!v}">${T(n)}</button>`).join('')}</div>${avisoBrilho?`<p role="status">${T('O brilho muda só no aplicativo.')}</p>`:''}</div>${AJ.map(([k,n])=>`<label class="sw"><span>${T(n)}</span><input type="checkbox" id="cfg-${k}" ${liga(k)?'checked':''}></label>`).join('')}</div>`;
+const ajustes=()=>`<h2>${T('Ajustes')}</h2><div class="t ajs">${[['Cores da tela','cores',[['Colorido',0],['Branco',1]],S.cfg?.branco,'co'],...(window.Nativo?.brilho?[['Brilho da tela','brilho',[['Automático',0],['Máximo',1]],S.cfg?.brilho,'br']]:[])].map(([t,a,o,v0,id])=>`<div class="br"><span>${T(t)}</span><div class="g2" role="group" aria-label="${T(t)}">${o.map(([n,v])=>`<button data-a="${a},${v}" id="${id}${v}" aria-pressed="${!!v0===!!v}">${T(n)}</button>`).join('')}</div></div>`).join('')}<label class="sw"><span>${T('Som do aplicativo')}</span><input type="checkbox" id="cfgsom" ${mudo?'':'checked'}></label>${AJ.map(([k,n])=>`<label class="sw"><span>${T(n)}</span><input type="checkbox" id="cfg-${k}" ${liga(k)?'checked':''}></label>`).join('')}</div>`;
 function menu(){const d=D(),A=alvo(),mx=Math.max(d.a,d.b),O=(l,s,f,x)=>l.map(v=>`<option value="${v}" ${v===s?'selected':''} ${x(v)?'disabled':''}>${f(v)}</option>`).join('');
  return `${mx<A?`<h2>${T('Partida')}<small>${T('Só nesta disputa')}</small></h2><label class="sl">${T('Quantas partidas')}<select id="mel">${O([1,3,5,7,9],melhor(),x=>x===1?T('Uma só'):T('Melhor de {0}',x),x=>x<=d.wa+d.wb||Math.floor(x/2)+1<=Math.max(d.wa,d.wb))}</select></label><label class="sl">${T('A partida vai até')}<select id="alvo">${O(ES()?[12,15,18,24,30]:[12,15,18,24],A,pts,x=>x<=mx)}</select></label>${S.g==='m'?`<label class="sl">${T('Quanto vale a mão')}<select id="modo">${[['a','2, 4, 8 e 12'],['b','2, 4, 8, 10 e 12'],['c','1, 3, 6, 9 e 12']].map(([v,t])=>`<option value="${v}" ${v===S.modo?'selected':''}>${T(t)}</option>`).join('')}</select></label>`:''}`:''}<h2>${T('Jogadores')}</h2><label class="sl">${T('Quantos jogadores')}<select id="jog">${O([2,4,6],S.jog,x=>x,()=>0)}</select></label><div class="lin">${bt('sorteio',T('Sortear duplas'),{id:'bso'})}</div>
  ${ajustes()}<h2>${T('Idioma de cada truco')}</h2>${idiomas()}<div class="t ajs" style="margin-top:10px"><label class="sw"><span>${T('Lembrar minhas preferências')}</span><input type="checkbox" id="olm" ${lembrado()?'checked':''}></label></div><div class="lin" style="margin-top:10px">${bt('prefs',T('Minhas preferências'),{id:'bpf'})}${seg('reseta',T('Resetar minhas preferências'),T('Segure para resetar'),{id:'brs'})}</div>
  <h2>${T('Ajuda')}</h2><div class="lin" style="margin-top:0">${bt('ajuda',T('Perguntas frequentes'),{id:'bfq'})}${bt('tutorial',T('Ver o tutorial'),{id:'btu'})}</div><h2>${T('Avaliar o app')}</h2><div class="t av" style="margin-top:0">${estrelas()}</div>`}
 const fechaMenu=()=>{if($('#mn').hidden)return;$('#mn').hidden=true;$('#men').focus({preventScroll:true})};
 const desenhaMenu=()=>{if($('#mn').hidden)return;const f=document.activeElement?.id,y=$('#mc').scrollTop;$('#mc').innerHTML=menu();$('#mc').scrollTop=y;if(f)document.getElementById(f)?.focus({preventScroll:true})};
-$('#men').addEventListener('click',()=>{avisoBrilho=false;$('#mn').hidden=false;$('#mc').innerHTML=menu();$('#mc').scrollTop=0;$('#mf').focus({preventScroll:true})});
+$('#men').addEventListener('click',()=>{$('#mn').hidden=false;$('#mc').innerHTML=menu();$('#mc').scrollTop=0;$('#mf').focus({preventScroll:true})});
 $('#mf').addEventListener('click',fechaMenu);$('#mn').addEventListener('click',e=>{if(e.target.id==='mn')fechaMenu()});
 document.addEventListener('keydown',e=>{if($('#mn').hidden||['#so','#fo','#li','#tu','#as','#av','#pr'].some(q=>!$(q).hidden))return;if(e.key==='Escape')fechaMenu();if(e.key==='Tab')prende(e,'#mn')},true);
 let hist=0;
@@ -270,10 +275,12 @@ const ir=h=>{if(hist===h)return;hist=h;try{location.hash=['placar','historico','
 addEventListener('hashchange',()=>{const h=pagina();if(h!==hist){hist=h;render(1)}});
 let ta=0;
 const some=()=>{clearTimeout(ta);const a=$('#abre');a.classList.add('sai');ta=setTimeout(()=>{a.hidden=true},350)};
-// O navegador só libera som depois de um toque. Por isso, com "Som ao abrir" ligado, a abertura espera o toque para tocar a vinheta e falar "Trucou!".
+// O navegador só libera som depois de um toque. Por isso, com "Som ao abrir" ligado, a abertura espera o toque para falar "Trucou!".
+// O alto-falante da abertura liga e desliga o som sem entrar no app.
 let espAb=0;
-function abertura(quer=liga('abre')){const a=$('#abre');$('#abc').innerHTML=(quer?`<p id="abt">${T('Toque para começar')}</p>`:'')+cred();clearTimeout(ta);a.hidden=false;a.classList.remove('sai');espAb=quer?1:0;if(!quer)ta=setTimeout(some,2600)}
-$('#abre').addEventListener('click',e=>{if(e.target.closest('a'))return;if(espAb){espAb=0;vinheta();clearTimeout(tn);if(temClipe('trucou'))tn=setTimeout(()=>diz([['trucou']]),900);clearTimeout(ta);ta=setTimeout(some,450)}else some()});
+function abertura(quer=liga('abre')){const a=$('#abre');espAb=quer&&!mudo?1:0;$('#abc').innerHTML=`<p id="abt" ${espAb?'':'hidden'}>${T('Toque para começar')}</p>`+cred();desenhaSom();clearTimeout(ta);a.hidden=false;a.classList.remove('sai');if(!espAb)ta=setTimeout(some,2600)}
+$('#abre').addEventListener('click',e=>{if(e.target.closest('a'))return;if(e.target.closest('#abs')){mudaSom(!mudo,1);clearTimeout(ta);espAb=1;$('#abt').hidden=false;return}
+ if(espAb){espAb=0;if(liga('abre')&&temClipe('trucou'))diz([['trucou']]);clearTimeout(ta);ta=setTimeout(some,450)}else some()});
 const parada=d=>!(d.a||d.b||d.wa||d.wb||d.log.length||d.cr||d.n||d.ev);
 const limpo=()=>({wa:0,wb:0,ps:[],a:0,b:0,n:0,log:[],q:null,st:null,cr:null,pr:0,ev:null,ej:0,dc:0,T:0,M:0,rk:0});
 function limpa(js){const nm=S.nomes;for(const j of js){const{un,...d}=S[j];empilha(S[j],{...d,nm,aj:{jog:S.jog,cfg:{...S.cfg},...(j==='m'?{modo:S.modo}:j==='p'?{vira:S.vira}:{})}});Object.assign(S[j],limpo());if(j==='m')S.modo=PMODO();if(j==='p')S.vira=null}S.nomes=[...NOMES[lang]];S.jog=PJOG();S.cfg={...S.cfg,anti:PANTI()}}
@@ -296,7 +303,7 @@ const F={
  desf:()=>{const d=D(),x=d.un.pop();if(x){const rk=d.rk;const{nm:q,aj,...o}=JSON.parse(x),A=o.T||PADRAO(S.g),fimAntes=acabou();Object.assign(S,aj);S[S.g]={...o,un:d.un};if(q)S.nomes=q;else if(o.a<A&&o.b<A){D().cr=!o.cr&&d.cr?.s?null:d.cr;D().pr=d.pr;if(fimAntes)retoma(D())}if(rk>0&&D().rk!==rk&&campeao()<0)tira(rk)}},
  nova:()=>{guarda();const d=D(),f=fechou(),{T:A,M}=d;Object.assign(d,f?{...limpo(),dc:d.dc}:{...limpo(),dc:d.dc,wa:d.wa,wb:d.wb,ps:d.ps,cr:d.cr?{t:0,i:Date.now()}:null},f?{T:0,M:0}:{T:A,M});if(f&&S.g==='m'){const u=JSON.parse(d.un.at(-1));d.un[d.un.length-1]=JSON.stringify({...u,aj:{modo:S.modo}});S.modo=PMODO()}novaMao();return 1},
  zerar:()=>{limpa([S.g]);ir(0);return 1},
- nome:i=>{S.nomes[i]=NOMES[lang][i]},sentido:()=>{S.cfg={...S.cfg,anti:S.cfg?.anti?0:1}},brilho:v=>{S.cfg={...S.cfg,brilho:+v};brilha();avisoBrilho=false},da:i=>{D().dc=+i},sorteio:()=>{abreSorteio();return 2},pulaOp:()=>{pulaOp();return 2},reseta:()=>{fechaMenu();for(const k of['trucou-oculta','trucou-recorda'])guardar(k,0);guardar('trucou-lembrar',1);MAPA={};AGORA='';const m=$('#op').hidden||peloMenu;volta0();abreOp(m);return 2},prefs:()=>{fechaMenu();abreOp(1);return 2},ajuda:()=>{fechaMenu();ir(3);return 1},tutorial:()=>{fechaMenu();abreTutorial();return 2},
+ nome:i=>{S.nomes[i]=NOMES[lang][i]},sentido:()=>{S.cfg={...S.cfg,anti:S.cfg?.anti?0:1}},brilho:v=>{S.cfg={...S.cfg,brilho:+v};brilha()},cores:v=>{S.cfg={...S.cfg,branco:+v};brilha()},da:i=>{D().dc=+i},sorteio:()=>{abreSorteio();return 2},pulaOp:()=>{pulaOp();return 2},reseta:()=>{fechaMenu();mudo=false;guardar('trucou-mudo',0);desenhaSom();for(const k of['trucou-oculta','trucou-recorda'])guardar(k,0);guardar('trucou-lembrar',1);MAPA={};AGORA='';const m=$('#op').hidden||peloMenu;volta0();abreOp(m);return 2},prefs:()=>{fechaMenu();abreOp(1);return 2},ajuda:()=>{fechaMenu();ir(3);return 1},tutorial:()=>{fechaMenu();abreTutorial();return 2},
  zerap:()=>{guarda();const d=D(),{T:A,M,wa,wb,ps}=d;if(acabou())return F.nova();Object.assign(d,limpo(),{T:A,M,wa,wb,ps});novaMao();return 1},
  vira:v=>{S.vira=S.vira===v?null:v},quac:()=>2,nota:n=>{quantas=+n;guardar('trucou-nota',n);document.querySelectorAll('.nts').forEach(e=>[...e.children].forEach((x,i)=>{x.classList.toggle('on',i<quantas);x.setAttribute('aria-pressed',i+1===quantas)}));return 2},baixar:()=>{baixa();return 2},compartilha:k=>{compartilha(k);return 2},apaga:()=>{RK=[];guarda2();for(const j of CHAVES)if(S[j].rk)S[j].rk=-1}};
 
@@ -313,8 +320,8 @@ async function baixa(){const n=nomeArq(),st=t=>{const p=$('#bs');if(p)p.textCont
 
 /* ---------- compartilhar o resultado ---------- */
 const imagem=svg=>new Promise((ok,nao)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=nao;i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});
-async function prancha(titulo){const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),cs=getComputedStyle(document.documentElement),cor=n=>cs.getPropertyValue(n).trim();
- const bg=cor('--bg'),ti=cor('--ti'),tx=cor('--tx'),at=cor('--at'),ac=cor('--ac'),on=cor('--on');
+async function prancha(titulo){const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),rz=document.documentElement,br=rz.hasAttribute('data-b');rz.removeAttribute('data-b');const cs=getComputedStyle(rz),cor=n=>cs.getPropertyValue(n).trim();
+ const bg=cor('--bg'),ti=cor('--ti'),tx=cor('--tx'),at=cor('--at'),ac=cor('--ac'),on=cor('--on');rz.toggleAttribute('data-b',br);
  const DF='"Lilita One",Impact,sans-serif',CF='Inter,system-ui,sans-serif';await Promise.all([`60px ${DF}`,`600 30px ${CF}`,`800 30px ${CF}`].map(q=>document.fonts?.load(q).catch(()=>{})));
  const cx=(l,y,w,h,q,cr)=>{x.fillStyle=cr;x.beginPath();x.roundRect(l,y,w,h,q);x.fill()};
  // escreve centralizado e encolhe até caber na largura
@@ -402,7 +409,7 @@ let antesOp=null;
 function pulaOp(){congela();S.pad={...antesOp.pad};S.cfg={...antesOp.cfg};solto();S.cfg={...S.cfg,anti:antesOp.cfg.anti||0};$('#olr').checked=$('#onr').checked=true;fechaOp();render();acesa();brilha()}
 let peloMenu=false;
 function abreOp(m){peloMenu=!!m;antesOp={pad:{...S.pad},cfg:{...S.cfg}};$('#mc').innerHTML='';$('#olr').checked=lembrado();$('#onr').checked=oculta();$('#op').hidden=false;desenhaOp();$('#oc').scrollTop=0;$('#oi').focus({preventScroll:true})}
-function fechaOp(){guardar('trucou-lembrar',+$('#olr').checked);guardar('trucou-oculta',+$('#onr').checked);$('#op').hidden=true;$('#oc').innerHTML='';avisoBrilho=false}
+function fechaOp(){guardar('trucou-lembrar',+$('#olr').checked);guardar('trucou-oculta',+$('#onr').checked);$('#op').hidden=true;$('#oc').innerHTML=''}
 function entra(){const p=parada(D());if(p&&!lembrado())volta0();if(p&&!oculta())abreOp()}
 $('#oi').addEventListener('click',fechaOp);
 // Quem não quer mais ver a tela quase sempre quer manter o que escolheu: marca junto, e dá para desmarcar.
@@ -433,6 +440,13 @@ document.addEventListener('keyup',e=>{if(e.target.matches?.(ZQ))solta()});
 
 /* ---------- tocar e deslizar no placar ---------- */
 // Toque soma o que a mão vale; deslizar para cima soma o truco; deslizar para baixo tira 1.
+// iPhone: o Safari não tem vibração. O único toque tátil que um site consegue é o de uma chave (input switch) acionada pelo dedo.
+// Cada botão ganha por cima um rótulo invisível dessa chave. O toque no rótulo dá o estalo e, logo em seguida, aciona o botão de verdade.
+if(!('vibrate' in navigator)&&!window.Nativo&&'switch' in HTMLInputElement.prototype&&(/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.maxTouchPoints>1)){
+ const ch=document.createElement('input');ch.type='checkbox';ch.setAttribute('switch','');ch.id='hps';ch.tabIndex=-1;ch.setAttribute('aria-hidden','true');document.body.append(ch);for(const t of['click','input','change'])ch.addEventListener(t,e=>e.stopPropagation());
+ const poe=n=>{for(const b of n.matches?.('button,.pega')?[n]:n.querySelectorAll?.('button,.pega')||[])if(!b.querySelector(':scope>.hp')){const l=document.createElement('label');l.className='hp';l.htmlFor='hps';l.setAttribute('aria-hidden','true');b.append(l)}};
+ poe(document.body);new MutationObserver(l=>{for(const m of l){if(m.target.matches?.('button,.pega'))poe(m.target);for(const n of m.addedNodes)poe(n)}}).observe(document.body,{childList:true,subtree:true});
+ addEventListener('click',e=>{const l=e.target;if(!l.classList?.contains('hp'))return;const b=l.parentElement;e.stopImmediatePropagation();if(!liga('vibra')||b.disabled)e.preventDefault();setTimeout(()=>b.click())},true)}
 const treme=x=>{if(liga('vibra'))try{navigator.vibrate?.(x)}catch(e){}};
 let gs=null;
 document.addEventListener('pointerdown',e=>{const p=e.target.closest('.pega');if(p&&!e.button&&!acabou())gs={i:p.dataset.p,y:e.clientY,x:e.clientX,id:e.pointerId}});
@@ -445,7 +459,7 @@ document.addEventListener('click',e=>{if(e.target.closest('button,select')&&!e.t
 
 /* ---------- falar o placar ---------- */
 // v = quanto mudou: fala "mais um", "menos um" antes do placar, se houver a gravação.
-function narra(v){if(!liga('placar'))return;const mais=v?(v>0?'mais':'menos')+Math.abs(v):'',ant=mais&&temClipe(mais)?[[mais]]:[];const d=D(),q=['nos','eles'],num=[d.a,d.b];clearTimeout(tn);tn=setTimeout(()=>{if(d.a===d.b)return diz([...ant,['empate','n'+d.a]]);const l=[...ant];for(const i of[0,1]){const pd=S.nomes[i]===NOMES[lang][i];if(pd)l.push([q[i],'n'+num[i]]);else l.push(porInteiro(i),['n'+num[i]])}diz(l)},50)}
+function narra(v){if(!som1('placar'))return;const mais=v?(v>0?'mais':'menos')+Math.abs(v):'',ant=mais&&temClipe(mais)?[[mais]]:[];const d=D(),q=['nos','eles'],num=[d.a,d.b];clearTimeout(tn);tn=setTimeout(()=>{if(d.a===d.b)return diz([...ant,['empate','n'+d.a]]);const l=[...ant];for(const i of[0,1]){const pd=S.nomes[i]===NOMES[lang][i];if(pd)l.push([q[i],'n'+num[i]]);else l.push(porInteiro(i),['n'+num[i]])}diz(l)},50)}
 
 /* ---------- modo mesa ---------- */
 // O celular fica deitado no meio da mesa. Com a tela em pé (no aplicativo ela não gira), o conteúdo é que gira 90 graus; "Virar" mostra para o outro lado.
@@ -462,10 +476,10 @@ function meioMesa(){const d=D(),V=vals(),N=niveis(),A=alvo(),e=est(),fe=e==='e',
  if(!fe&&n>0){const o=dono(n);(on?[+e]:o<0?[0,1]:[1-o]).forEach(i=>h+=bt(`cor,${i},${on?V[0]:V[n-1]}`,`${nm(i)} ${vb(i,'correr')}`,{c:'fu'}))}
  return h}
 function desenhaMesa(){if(!mesaAberta())return;const d=D(),q=falta(),a=document.activeElement?.closest?.('#ms')?document.activeElement.dataset.a||document.activeElement.id:null,L=i=>`<div class="la"><h2 style="--n:${Math.max(6,S.nomes[i].length)}">${nm(i)}</h2><div class="num pega" data-p="${i}" role="button" tabindex="0" aria-label="${nmTxt(i)}, ${pts(i?d.b:d.a)}">${i?d.b:d.a}</div><div class="tg" role="img" aria-label="${T('Partidas ganhas')}: ${i?d.wb:d.wa}">${q>1?Array.from({length:q},(_,k)=>TROFEU(k<(i?d.wb:d.wa)?'on':'')).join(''):''}</div></div>`,c=(d.dc||0)%S.jog;
- $('#mi').innerHTML=`${L(0)}<div class="me2 ${acabou()||est()||d.n>0?'ch':''}">${acabou()?'':`<div class="mt"><button type="button" id="mcr"></button>${melhor()>1?`<p class="mm">${T('Melhor de {0}',melhor())}</p>`:''}</div>`}${meioMesa()}${seg('desf',T('Desfazer'),T('Segure'),{id:'dsm',d:!d.un.length})}</div>${L(1)}<div class="ba"><div><button type="button" class="b" id="mx">${T('Modo normal')}</button>${seg('zerap',T('Zerar partida'),T('Segure'),{id:'zpm'})}</div><div class="qd">${liga('mesa')&&!acabou()?`<p>${T('Dá as cartas')}: <b>${c+1}, ${nm(c%2)}</b></p>`:''}${cred()}</div><div>${seg('zerar',T('Zerar tudo'),T('Segure'),{id:'ztm'})}<button type="button" class="b" id="mv">${T('Virar')}</button></div></div>`;croMesa();
+ $('#mi').innerHTML=`${L(0)}<div class="me2 ${acabou()||est()||d.n>0?'ch':''}">${acabou()?'':`<div class="mt"><button type="button" id="mcr"></button><button type="button" id="mso"></button>${melhor()>1?`<p class="mm">${T('Melhor de {0}',melhor())}</p>`:''}</div>`}${meioMesa()}${seg('desf',T('Desfazer'),T('Segure'),{id:'dsm',d:!d.un.length})}</div>${L(1)}<div class="ba"><div><button type="button" class="b" id="mx">${T('Modo normal')}</button>${seg('zerap',T('Zerar partida'),T('Segure'),{id:'zpm'})}</div><div class="qd">${liga('mesa')&&!acabou()?`<p>${T('Dá as cartas')}: <b>${c+1}, ${nm(c%2)}</b></p>`:''}${cred()}</div><div>${seg('zerar',T('Zerar tudo'),T('Segure'),{id:'ztm'})}<button type="button" class="b" id="mv">${T('Virar')}</button></div></div>`;croMesa();desenhaSom();
  if(a)($(`#ms [data-a="${a}"]`)||document.getElementById(a)||$('#mx')).focus({preventScroll:true})}
 const nmTxt=i=>esc(S.nomes[i]);
-$('#ms').addEventListener('click',e=>{if(e.target.closest('#mx'))fechaMesa();if(e.target.closest('#mcr'))$('#cro').click();if(e.target.closest('#mv')){vira2^=1;medeMesa()}});
+$('#ms').addEventListener('click',e=>{if(e.target.closest('#mx'))fechaMesa();if(e.target.closest('#mcr'))$('#cro').click();if(e.target.closest('#mso'))mudaSom(!mudo);if(e.target.closest('#mv')){vira2^=1;medeMesa()}});
 document.addEventListener('keydown',e=>{if(!mesaAberta()||['#as','#av','#pr','#gr.q'].some(q=>$(q)&&!$(q).hidden))return;if(e.key==='Escape')fechaMesa();if(e.key==='Tab')prende(e,'#ms');if(/^( |Enter)$/.test(e.key)&&e.target.matches('#ms .pega')){e.preventDefault();$('#gan'+e.target.dataset.p)?.click()}},true);
 
 /* ---------- tutorial ---------- */
@@ -480,7 +494,7 @@ const PASSOS=[
  ()=>[T('Modo mesa'),`<div class="cel" role="img" aria-label="${T('Celular virando de lado')}"><div class="ap"><div class="te"><div class="t1"><b>9</b><b>7</b><i></i><i></i><i></i></div><div class="t2"><b>9</b><b>7</b></div></div></div></div><p>${T('Deixe o celular deitado no meio da mesa, com o placar bem grande. Virar mostra para o outro lado, e Modo normal volta.')}</p>`],
  ()=>[T('Errou? Segure para corrigir'),`<div class="hd"><i></i><span>${T('Desfazer a última')}</span></div><p>${T('Segure o botão até encher. Assim funcionam o desfazer e os botões de zerar, e ninguém apaga o placar sem querer. Para tirar só 1, toque em −1.')}</p>`],
  ()=>[T('Quem perder é pato'),`${bt('quac',PATO,{l:T('Fazer o pato grasnar'),c:'pb pt2'})}<p><b>${T('Toque no pato para ele grasnar.')}</b></p><p>${T('No fim da disputa, o app mostra o pato, o resumo e uma imagem para compartilhar. A vitória entra no ranking do grupo.')}</p>`],
- ()=>[T('Do seu jeito'),dedo('<path d="M12 18h36M12 30h36M12 42h36" stroke="#17130F" stroke-width="6" stroke-linecap="round"/>','No menu: partida, duplas, voz, vibração e brilho')+dedo('<circle cx="30" cy="30" r="21" fill="none" stroke="#17130F" stroke-width="5"/><path d="M9 30h42M30 9q11 10 11 21T30 51Q19 41 19 30T30 9z" fill="none" stroke="#17130F" stroke-width="4"/>','No globo: o idioma, que pode ser um em cada truco')+dedo('<path d="M20 22q0-11 10.500-11T41 21.500Q41 28 34 31q-4 2-4 7" fill="none" stroke="#17130F" stroke-width="6" stroke-linecap="round"/><circle cx="30" cy="49" r="4.500" fill="#17130F"/>','Na aba Ajuda: as respostas para as dúvidas')]];
+ ()=>[T('Do seu jeito'),dedo('<path d="M12 18h36M12 30h36M12 42h36" stroke="#17130F" stroke-width="6" stroke-linecap="round"/>','No menu: partida, duplas, voz, vibração e cores')+dedo('<circle cx="30" cy="30" r="21" fill="none" stroke="#17130F" stroke-width="5"/><path d="M9 30h42M30 9q11 10 11 21T30 51Q19 41 19 30T30 9z" fill="none" stroke="#17130F" stroke-width="4"/>','No globo: o idioma, que pode ser um em cada truco')+dedo('<path d="M20 22q0-11 10.500-11T41 21.500Q41 28 34 31q-4 2-4 7" fill="none" stroke="#17130F" stroke-width="6" stroke-linecap="round"/><circle cx="30" cy="49" r="4.500" fill="#17130F"/>','Na aba Ajuda: as respostas para as dúvidas')]];
 let ps=0;
 function abreTutorial(){ps=0;passo();$('#tu').hidden=false;$('#tn').focus({preventScroll:true})}
 function passo(){const[t,h]=PASSOS[ps](),u=ps===PASSOS.length-1;$('#tt').textContent=t;$('#tc').innerHTML=h;$('#tb').innerHTML=PASSOS.map((_,i)=>`<i class="${i===ps?'on':''}"></i>`).join('');$('#tp').textContent=T('Pular tutorial');$('#tp').style.visibility=u?'hidden':'';$('#tn').className=u?'':'li2';$('#tn').innerHTML=u?T('Vamos jogar'):`<svg viewBox="0 0 34 18" aria-hidden="true"><path d="M32 9H4M12 2L4 9l8 7" fill="none" stroke="#17130F" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${T('Deslize para o lado')}</span>`}
@@ -533,7 +547,7 @@ document.addEventListener('input',e=>{const m=/^nome([01])$/.exec(e.target.id);i
 document.addEventListener('focusin',e=>{if(/^nome/.test(e.target.id))e.target.select()});
 document.addEventListener('focusout',e=>{const m=/^nome([01])$/.exec(e.target.id);if(m)e.target.value=S.nomes[m[1]]});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&/^nome/.test(e.target.id))e.target.blur()});
-document.addEventListener('change',e=>{const an=est();if(e.target.id==='olm')guardar('trucou-lembrar',+e.target.checked);if(e.target.id==='modo'){S.modo=e.target.value;S.m.n=0;render();avisa(an)}if(e.target.id==='mel'){guarda();D().M=+e.target.value;render()}if(e.target.id==='jog'){S.jog=+e.target.value;D().dc=(D().dc||0)%S.jog;render()}if(e.target.id.startsWith('cfg-')){const k=e.target.id.slice(4);S.cfg={...S.cfg,[k]:+e.target.checked};save();if(k==='mesa')render();if(k==='tela')acesa();if(k==='placar'&&liga(k))narra();if(k==='vibra')treme(40)}if(e.target.id==='alvo'){guarda();D().T=+e.target.value;render();avisa(an)}});
+document.addEventListener('change',e=>{const an=est();if(e.target.id==='cfgsom')mudaSom(!e.target.checked);if(e.target.id==='olm')guardar('trucou-lembrar',+e.target.checked);if(e.target.id==='modo'){S.modo=e.target.value;S.m.n=0;render();avisa(an)}if(e.target.id==='mel'){guarda();D().M=+e.target.value;render()}if(e.target.id==='jog'){S.jog=+e.target.value;D().dc=(D().dc||0)%S.jog;render()}if(e.target.id.startsWith('cfg-')){const k=e.target.id.slice(4);S.cfg={...S.cfg,[k]:+e.target.checked};save();if(k==='mesa')render();if(k==='tela')acesa();if(k==='placar'&&liga(k))narra();if(k==='vibra')treme(40)}if(e.target.id==='alvo'){guarda();D().T=+e.target.value;render();avisa(an)}});
 
 /* ---------- textos do aplicativo instalado ---------- */
 Object.assign(TX,{
@@ -591,7 +605,7 @@ try{navigator.storage?.persist?.().catch(()=>{})}catch(e){}
 AJ.push(['alerta','Alerta no fim da partida',1]);
 let tal=0,luz=null,depoisAl=null;
 // Som gerado na hora pela Web Audio API, sem arquivo. O primeiro toque na tela já liberou o áudio (ver ctx, em "som e voz").
-function bipe(){try{const c=ctx(),toca=()=>{const t=c.currentTime+.03;[[0,784],[.17,784],[.34,1175]].forEach(([d,f],i)=>{for(const[tipo,v]of[['square',.16],['triangle',.5]]){const o=c.createOscillator(),g=c.createGain(),fim=t+d+(i===2?.55:.13);o.type=tipo;o.frequency.value=f;g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(v,t+d+.015);g.gain.setValueAtTime(v,fim-.06);g.gain.exponentialRampToValueAtTime(.0001,fim);o.connect(g).connect(c.destination);o.start(t+d);o.stop(fim+.02)}})};c.state==='running'?toca():c.resume().then(toca,()=>{})}catch(e){}}
+function bipe(){if(mudo)return;try{const c=ctx(),toca=()=>{const t=c.currentTime+.03;[[0,784],[.17,784],[.34,1175]].forEach(([d,f],i)=>{for(const[tipo,v]of[['square',.16],['triangle',.5]]){const o=c.createOscillator(),g=c.createGain(),fim=t+d+(i===2?.55:.13);o.type=tipo;o.frequency.value=f;g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(v,t+d+.015);g.gain.setValueAtTime(v,fim-.06);g.gain.exponentialRampToValueAtTime(.0001,fim);o.connect(g).connect(c.destination);o.start(t+d);o.stop(fim+.02)}})};c.state==='running'?toca():c.resume().then(toca,()=>{})}catch(e){}}
 function vibraAlerta(){if(liga('vibra')&&'vibrate' in navigator)try{navigator.vibrate([400,150,400])}catch(e){}}
 async function seguraTela(){if(luz||!('wakeLock' in navigator))return;try{const l=await navigator.wakeLock.request('screen');if($('#al2').hidden)l.release();else luz=l}catch(e){}}
 function fechaAlerta(){if($('#al2').hidden)return;clearTimeout(tal);$('#al2').hidden=true;luz?.release?.().catch?.(()=>{});luz=null;const f=depoisAl;depoisAl=null;f?.();if(!mesaAberta())$('.fim button')?.focus({preventScroll:true})}
@@ -601,13 +615,9 @@ function alerta(){const c=campeao(),d=D(),g=d.a>=alvo()?0:1,q=c>=0?c:g,fim=()=>{
 $('#al2').addEventListener('click',e=>{if(!e.target.closest('a'))fechaAlerta()});
 document.addEventListener('keydown',e=>{if($('#al2').hidden)return;if(e.key==='Tab')e.preventDefault();if(e.key==='Escape')fechaAlerta();e.stopImmediatePropagation()},true);
 
-/* ---------- brilho máximo simulado ---------- */
-// O navegador não muda o brilho do aparelho: "Máximo" troca as cores por branco e preto, com o maior contraste possível.
-brilha=()=>{document.documentElement.toggleAttribute('data-b',!!S.cfg?.brilho);pintaBarra()};
+/* ---------- cor da barra do sistema ---------- */
 const pintaBarra=()=>{const m=$('meta[name=theme-color]'),v=getComputedStyle(document.documentElement).getPropertyValue('--li').trim();if(m&&m.content!==v)m.content=v};
 {const antes=render;render=t=>{antes(t);pintaBarra()}}
-// As imagens de resultado saem sempre com as cores do truco.
-{const colorida=f=>()=>{const r=document.documentElement,b=r.hasAttribute('data-b');r.removeAttribute('data-b');try{return f()}finally{r.toggleAttribute('data-b',b)}};retrato=colorida(retrato);retratoRk=colorida(retratoRk)}
 
 /* ---------- instalar na tela inicial ---------- */
 const instalado=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
