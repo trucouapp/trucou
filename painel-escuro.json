@@ -4,7 +4,7 @@
  "short_name": "Painel Administrativo Trucou!",
  "description": "Área do administrador do Trucou!",
  "lang": "pt-BR",
- "start_url": "./painel.html",
+ "start_url": "./painel.html?cor=escuro",
  "scope": "./painel",
  "display": "standalone",
  "background_color": "#000000",
