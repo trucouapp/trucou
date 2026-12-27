@@ -4,7 +4,12 @@ service cloud.firestore {
   match /databases/{db}/documents {
     function eu() { return request.auth.uid; }
     // Entra somente quem confirmou o e-mail. No login do Google, ele já vem confirmado.
-    function ok() { return request.auth != null && request.auth.token.email_verified == true; }
+    function conf() { return request.auth != null && request.auth.token.email_verified == true; }
+    // Conta suspensa: bloqueada pelo identificador e pelo e-mail, para não voltar com um cadastro novo no mesmo endereço.
+    function presa() { return exists(/databases/$(db)/documents/banidos/$(request.auth.uid)) || exists(/databases/$(db)/documents/banidos/$(request.auth.token.email.lower())); }
+    function ok() { return conf() && !presa(); }
+    // O administrador do Trucou!
+    function chefe() { return conf() && request.auth.token.email == 'trucouapp@gmail.com'; }
     function novo() { return request.resource.data; }
     function velho() { return resource.data; }
     function nome(s) { return s is string && s.size() >= 1 && s.size() <= 24; }
@@ -17,7 +22,7 @@ service cloud.firestore {
     // E-mails sem anúncios, liberados à mão depois do pagamento. A pessoa vê somente o próprio.
     match /livres/{e} {
       function meu() { return ok() && request.auth.token.email.lower() == e; }
-      function dono() { return ok() && request.auth.token.email == 'trucouapp@gmail.com'; }
+      function dono() { return chefe(); }
       // Quem está com a liberação e troca o e-mail da conta leva a liberação junto: o endereço antigo sai no mesmo pedido.
       function minha(d) { return d.get('u', '') == eu(); }
       allow get: if meu() || dono() || (ok() && resource != null && minha(velho()));
@@ -32,14 +37,57 @@ service cloud.firestore {
       allow delete: if meu() || dono() || (ok() && resource != null && minha(velho()));
     }
 
+    // Contas suspensas. A própria pessoa vê somente se está suspensa; quem suspende é o administrador.
+    match /banidos/{b} {
+      allow get: if conf() && (b == eu() || b == request.auth.token.email.lower());
+      allow read, delete: if chefe();
+      allow create, update: if chefe() && b != eu() && b != 'trucouapp@gmail.com' && b.size() <= 200
+        && novo().keys().hasOnly(['i', 'n', 'u', 'e']) && novo().i is number && novo().n is string && novo().u is string && novo().e is string;
+    }
+
+    // ---------- patrocinadores ----------
+    // Lista pública e curta, que o aplicativo lê uma vez por abertura. As imagens ficam em anuncios/{id}.
+    match /vitrine/lista {
+      allow get: if true;
+      allow write: if chefe() && novo().keys().hasOnly(['i', 'j']) && novo().i is number && novo().j is string && novo().j.size() < 60000;
+    }
+    match /anuncios/{a} {
+      allow get: if true;
+      allow list, delete: if chefe();
+      allow create, update: if chefe() && a.matches('^[A-Za-z0-9]{8,40}$')
+        && novo().keys().hasOnly(['n', 'k', 'e', 'h', 'v', 'de', 'ate', 'on', 'r', 'i', 'img'])
+        && novo().n is string && novo().n.size() >= 1 && novo().n.size() <= 40
+        && novo().k is string && novo().k.matches('^https://.+') && novo().k.size() <= 300
+        && novo().e in ['f', '7', '14'] && novo().h in ['e', 'n', 'o', 't'] && novo().v is int && novo().v >= 1 && novo().v <= 20
+        && novo().de is string && novo().ate is string && novo().de <= novo().ate && novo().on is bool
+        && novo().img is string && novo().img.matches('^data:image/(jpeg|png);base64,.+') && novo().img.size() < 400000;
+    }
+    // Contagens anônimas: somente somas pequenas, no dia de hoje. Ninguém além do dono consegue ler.
+    function antes(k) { return resource == null ? 0 : resource.data.get(k, 0); }
+    function soma(k, m) { return novo().get(k, 0) is int && novo().get(k, 0) >= antes(k) && novo().get(k, 0) <= antes(k) + m; }
+    function dia(t) { return string(t.year() * 10000 + t.month() * 100 + t.day()); }
+    function hoje(d) { return d == dia(request.time) || d == dia(request.time - duration.value(1, 'd')) || d == dia(request.time + duration.value(1, 'd')); }
+    match /vistas/{a}/dias/{d} {
+      allow read, delete: if chefe();
+      allow create, update: if hoje(d) && novo().keys().hasOnly(['v', 't']) && soma('v', 60) && soma('t', 60)
+        && exists(/databases/$(db)/documents/anuncios/$(a));
+    }
+    // Uso do aplicativo: aparelhos no dia (a) e partidas em cada horário (e, n, o). Sem nome, conta ou aparelho.
+    match /uso/{d} {
+      allow read: if chefe();
+      allow create, update: if hoje(d) && novo().keys().hasOnly(['a', 'e', 'n', 'o']) && soma('a', 1) && soma('e', 60) && soma('n', 60) && soma('o', 60);
+    }
+
     match /pessoas/{u} {
       function valida() {
-        return novo().keys().hasOnly(['nome', 'grupos', 'aceite', 'criado', 'foto', 'livreEm']) && nome(novo().nome)
+        return novo().keys().hasOnly(['nome', 'grupos', 'aceite', 'criado', 'foto', 'livreEm', 'email']) && nome(novo().nome)
           && (!('foto' in novo()) || foto(novo().foto))
           && (!('livreEm' in novo()) || (novo().livreEm is string && novo().livreEm.size() <= 200))
+          && (!('email' in novo()) || novo().email == request.auth.token.email.lower() || (resource != null && novo().email == resource.data.get('email', '')))
           && novo().grupos is list && novo().grupos.size() <= 20 && novo().aceite is number;
       }
       allow get, delete: if ok() && eu() == u;
+      allow read: if chefe();
       allow create, update: if ok() && eu() == u && valida();
 
       // Vitórias e derrotas da pessoa. Quem grava é o membro do grupo que marcou o placar.
@@ -49,7 +97,7 @@ service cloud.firestore {
         allow create, update: if ok() && novo().por == eu() && (resource == null || velho().por == eu())
           && novo().keys().hasOnly(['i', 'g', 'r', 'gid', 'gn', 'por'])
           && novo().i is number && novo().g in ['p', 'm', 'u', 'r', 'y', 'e', 's', 'b', 'j', 'a', 't', 'd', 'n', 'q', 'l', 'f', 'c', 'k', 'h', 'w', 'o', 'i', 'z', 'x'] && novo().r in ['v', 'p']
-          && nome(novo().gn) && membro(novo().gid) && u in grupo(novo().gid).membros;
+          && nome(novo().gn) && membro(novo().gid) && !('ban' in grupo(novo().gid)) && u in grupo(novo().gid).membros;
       }
     }
 
@@ -64,7 +112,7 @@ service cloud.firestore {
 
     match /grupos/{g} {
       function base() {
-        return novo().keys().hasOnly(['nome', 'dono', 'codigo', 'membros', 'convidados', 'criado', 'foto', 'fotos']) && nome(novo().nome)
+        return novo().keys().hasOnly(['nome', 'dono', 'codigo', 'membros', 'convidados', 'criado', 'foto', 'fotos', 'ban']) && nome(novo().nome)
           && (!('foto' in novo()) || foto(novo().foto)) && (!('fotos' in novo()) || novo().fotos is map)
           && novo().membros is map && novo().membros.size() <= 60
           && novo().convidados is list && novo().convidados.size() <= 60;
@@ -83,14 +131,18 @@ service cloud.firestore {
           && (eu() in novo().membros || velho().dono != eu());
       }
       allow get: if ok() && eu() in velho().membros;
-      allow create: if ok() && base() && novo().dono == eu() && novo().membros.keys().hasOnly([eu()])
+      // Grupo suspenso (ban): continua visível para quem está nele, mas ninguém entra, muda ou grava resultados. Só dá para sair.
+      function solto() { return !('ban' in velho()); }
+      allow read: if chefe();
+      allow update: if chefe() && mudou().hasOnly(['ban']) && (!('ban' in novo()) || novo().ban is number);
+      allow create: if ok() && base() && !('ban' in novo()) && novo().dono == eu() && novo().membros.keys().hasOnly([eu()])
         && novo().get('fotos', {}).keys().hasOnly([eu()]) && (!(eu() in novo().get('fotos', {})) || foto(novo().fotos[eu()]))
         && nome(novo().membros[eu()]) && novo().codigo.matches('^[A-HJ-NP-Z2-9]{8}$');
       allow update: if ok() && base() && (
-        mexeEmMim()
-        || (eu() in velho().membros && mudou().hasOnly(['convidados']))
+        (mexeEmMim() && (solto() || !(eu() in novo().membros)))
+        || (solto() && eu() in velho().membros && mudou().hasOnly(['convidados']))
         // Quem criou o grupo muda o nome e a foto dele, tira pessoas e passa o grupo adiante. Não pode incluir ninguém.
-        || (velho().dono == eu() && mudou().hasOnly(['nome', 'dono', 'membros', 'foto', 'fotos']) && minhaFoto()
+        || (velho().dono == eu() && (solto() || (novo().dono != eu() && !(eu() in novo().membros) && novo().nome == velho().nome)) && mudou().hasOnly(['nome', 'dono', 'membros', 'foto', 'fotos']) && minhaFoto()
             && novo().dono in novo().membros
             && novo().membros.keys().toSet().difference(velho().membros.keys().toSet()).size() == 0
             && novo().membros.diff(velho().membros).changedKeys().hasOnly([eu()])));
@@ -99,7 +151,7 @@ service cloud.firestore {
       match /disputas/{d} {
         function lado(l) { return l is list && l.size() >= 1 && l.size() <= 3; }
         allow read: if ok() && membro(g);
-        allow create, update: if ok() && membro(g) && novo().por == eu() && (resource == null || velho().por == eu())
+        allow create, update: if ok() && membro(g) && !('ban' in grupo(g)) && novo().por == eu() && (resource == null || velho().por == eu())
           && novo().keys().hasOnly(['i', 'g', 'v', 'p', 'por']) && novo().i is number
           && novo().g in ['p', 'm', 'u', 'r', 'y', 'e', 's', 'b', 'j', 'a', 't', 'd', 'n', 'q', 'l', 'f', 'c', 'k', 'h', 'w', 'o', 'i', 'z', 'x'] && lado(novo().v) && lado(novo().p);
         allow delete: if ok() && (resource == null || velho().por == eu() || grupo(g).dono == eu());
