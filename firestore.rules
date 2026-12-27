@@ -10,6 +10,8 @@ service cloud.firestore {
     function nome(s) { return s is string && s.size() >= 1 && s.size() <= 24; }
     function grupo(g) { return get(/databases/$(db)/documents/grupos/$(g)).data; }
     function membro(g) { return eu() in grupo(g).membros; }
+    // Foto: somente a chave de um dos bonequinhos do aplicativo, nunca uma imagem.
+    function foto(s) { return s is string && s.matches('^[a-z]{2,10}$'); }
     function mudou() { return novo().diff(velho()).affectedKeys(); }
 
     // E-mails sem anúncios, liberados à mão depois do pagamento. A pessoa vê somente o próprio.
@@ -25,7 +27,8 @@ service cloud.firestore {
 
     match /pessoas/{u} {
       function valida() {
-        return novo().keys().hasOnly(['nome', 'grupos', 'aceite', 'criado']) && nome(novo().nome)
+        return novo().keys().hasOnly(['nome', 'grupos', 'aceite', 'criado', 'foto']) && nome(novo().nome)
+          && (!('foto' in novo()) || foto(novo().foto))
           && novo().grupos is list && novo().grupos.size() <= 20 && novo().aceite is number;
       }
       allow get, delete: if ok() && eu() == u;
@@ -53,26 +56,33 @@ service cloud.firestore {
 
     match /grupos/{g} {
       function base() {
-        return novo().keys().hasOnly(['nome', 'dono', 'codigo', 'membros', 'convidados', 'criado']) && nome(novo().nome)
+        return novo().keys().hasOnly(['nome', 'dono', 'codigo', 'membros', 'convidados', 'criado', 'foto', 'fotos']) && nome(novo().nome)
+          && (!('foto' in novo()) || foto(novo().foto)) && (!('fotos' in novo()) || novo().fotos is map)
           && novo().membros is map && novo().membros.size() <= 60
           && novo().convidados is list && novo().convidados.size() <= 60;
       }
       function gente() { return novo().membros.diff(velho().membros).affectedKeys(); }
+      // Cada pessoa mexe somente na própria foto.
+      function minhaFoto() {
+        return novo().get('fotos', {}).diff(velho().get('fotos', {})).affectedKeys().hasOnly([eu()])
+          && (!(eu() in novo().get('fotos', {})) || foto(novo().fotos[eu()]));
+      }
       // Entrar, trocar o próprio nome ou sair: mexe somente na própria linha.
       function mexeEmMim() {
-        return mudou().hasOnly(['membros']) && gente().hasOnly([eu()])
+        return mudou().hasOnly(['membros', 'fotos']) && minhaFoto() && gente().hasOnly([eu()])
           && (eu() in velho().membros || eu() in novo().membros)
           && (!(eu() in novo().membros) || nome(novo().membros[eu()]))
           && (eu() in novo().membros || velho().dono != eu());
       }
       allow get: if ok() && eu() in velho().membros;
       allow create: if ok() && base() && novo().dono == eu() && novo().membros.keys().hasOnly([eu()])
+        && novo().get('fotos', {}).keys().hasOnly([eu()]) && (!(eu() in novo().get('fotos', {})) || foto(novo().fotos[eu()]))
         && nome(novo().membros[eu()]) && novo().codigo.matches('^[A-HJ-NP-Z2-9]{8}$');
       allow update: if ok() && base() && (
         mexeEmMim()
         || (eu() in velho().membros && mudou().hasOnly(['convidados']))
-        // Quem criou o grupo muda o nome dele, tira pessoas e passa o grupo adiante. Não pode incluir ninguém.
-        || (velho().dono == eu() && mudou().hasOnly(['nome', 'dono', 'membros'])
+        // Quem criou o grupo muda o nome e a foto dele, tira pessoas e passa o grupo adiante. Não pode incluir ninguém.
+        || (velho().dono == eu() && mudou().hasOnly(['nome', 'dono', 'membros', 'foto', 'fotos']) && minhaFoto()
             && novo().dono in novo().membros
             && novo().membros.keys().toSet().difference(velho().membros.keys().toSet()).size() == 0
             && novo().membros.diff(velho().membros).changedKeys().hasOnly([eu()])));
