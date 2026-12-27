@@ -12,6 +12,17 @@ service cloud.firestore {
     function membro(g) { return eu() in grupo(g).membros; }
     function mudou() { return novo().diff(velho()).affectedKeys(); }
 
+    // E-mails sem anúncios, liberados à mão depois do pagamento. A pessoa vê somente o próprio.
+    match /livres/{e} {
+      function meu() { return ok() && request.auth.token.email.lower() == e; }
+      function dono() { return ok() && request.auth.token.email == 'trucouapp@gmail.com'; }
+      allow get: if meu() || dono();
+      allow list: if dono();
+      allow create, update: if dono() && e == e.lower() && e.size() <= 200 && e.matches('^[^@ ]+@[^@ ]+[.][^@ ]+$')
+        && novo().keys().hasOnly(['i']) && novo().i is number;
+      allow delete: if meu() || dono();
+    }
+
     match /pessoas/{u} {
       function valida() {
         return novo().keys().hasOnly(['nome', 'grupos', 'aceite', 'criado']) && nome(novo().nome)
@@ -26,7 +37,7 @@ service cloud.firestore {
         allow delete: if ok() && (resource == null || eu() == u || velho().por == eu());
         allow create, update: if ok() && novo().por == eu() && (resource == null || velho().por == eu())
           && novo().keys().hasOnly(['i', 'g', 'r', 'gid', 'gn', 'por'])
-          && novo().i is number && novo().g in ['p', 'm', 'u', 'r', 'y', 'e', 's'] && novo().r in ['v', 'p']
+          && novo().i is number && novo().g in ['p', 'm', 'u', 'r', 'y', 'e', 's', 'b', 'j', 'a', 't', 'd', 'n', 'q', 'l', 'f', 'c', 'k', 'h', 'w', 'o', 'i', 'z', 'x'] && novo().r in ['v', 'p']
           && nome(novo().gn) && membro(novo().gid) && u in grupo(novo().gid).membros;
       }
     }
@@ -72,7 +83,7 @@ service cloud.firestore {
         allow read: if ok() && membro(g);
         allow create, update: if ok() && membro(g) && novo().por == eu() && (resource == null || velho().por == eu())
           && novo().keys().hasOnly(['i', 'g', 'v', 'p', 'por']) && novo().i is number
-          && novo().g in ['p', 'm', 'u', 'r', 'y', 'e', 's'] && lado(novo().v) && lado(novo().p);
+          && novo().g in ['p', 'm', 'u', 'r', 'y', 'e', 's', 'b', 'j', 'a', 't', 'd', 'n', 'q', 'l', 'f', 'c', 'k', 'h', 'w', 'o', 'i', 'z', 'x'] && lado(novo().v) && lado(novo().p);
         allow delete: if ok() && (resource == null || velho().por == eu() || grupo(g).dono == eu());
       }
     }
