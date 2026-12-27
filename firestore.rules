@@ -18,17 +18,25 @@ service cloud.firestore {
     match /livres/{e} {
       function meu() { return ok() && request.auth.token.email.lower() == e; }
       function dono() { return ok() && request.auth.token.email == 'trucouapp@gmail.com'; }
-      allow get: if meu() || dono();
+      // Quem está com a liberação e troca o e-mail da conta leva a liberação junto: o endereço antigo sai no mesmo pedido.
+      function minha(d) { return d.get('u', '') == eu(); }
+      allow get: if meu() || dono() || (ok() && resource != null && minha(velho()));
       allow list: if dono();
       allow create, update: if dono() && e == e.lower() && e.size() <= 200 && e.matches('^[^@ ]+@[^@ ]+[.][^@ ]+$')
         && novo().keys().hasOnly(['i']) && novo().i is number;
-      allow delete: if meu() || dono();
+      allow update: if meu() && mudou().hasOnly(['u']) && novo().u == eu() && (!('u' in velho()) || minha(velho()));
+      allow create: if meu() && novo().keys().hasOnly(['i', 'u', 'de']) && novo().u == eu() && novo().de is string && novo().de != e
+        && minha(get(/databases/$(db)/documents/livres/$(novo().de)).data)
+        && get(/databases/$(db)/documents/livres/$(novo().de)).data.i == novo().i
+        && !existsAfter(/databases/$(db)/documents/livres/$(novo().de));
+      allow delete: if meu() || dono() || (ok() && resource != null && minha(velho()));
     }
 
     match /pessoas/{u} {
       function valida() {
-        return novo().keys().hasOnly(['nome', 'grupos', 'aceite', 'criado', 'foto']) && nome(novo().nome)
+        return novo().keys().hasOnly(['nome', 'grupos', 'aceite', 'criado', 'foto', 'livreEm']) && nome(novo().nome)
           && (!('foto' in novo()) || foto(novo().foto))
+          && (!('livreEm' in novo()) || (novo().livreEm is string && novo().livreEm.size() <= 200))
           && novo().grupos is list && novo().grupos.size() <= 20 && novo().aceite is number;
       }
       allow get, delete: if ok() && eu() == u;
