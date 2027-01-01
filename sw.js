@@ -1,5 +1,5 @@
 /* Trucou! uso sem internet. A versão muda sozinha a cada montagem. */
-const VERSAO='trucou-7f140f6e09';
+const VERSAO='trucou-295315c6c2';
 const ARQUIVOS=[
  "./",
  "./app.js",
