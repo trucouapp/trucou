@@ -96,7 +96,7 @@ service cloud.firestore {
         allow delete: if ok() && (resource == null || eu() == u || velho().por == eu());
         allow create, update: if ok() && novo().por == eu() && (resource == null || velho().por == eu())
           && novo().keys().hasOnly(['i', 'g', 'r', 'gid', 'gn', 'por'])
-          && novo().i is number && novo().g in ['p', 'm', 'u', 'r', 'y', 'e', 's', 'b', 'j', 'a', 't', 'd', 'n', 'q', 'l', 'f', 'c', 'k', 'h', 'w', 'o', 'i', 'z', 'x'] && novo().r in ['v', 'p']
+          && novo().i is number && novo().g in ['p', 'm', 'u', 'r', 'y', 'e', 's', 'b', 'j', 'a', 't', 'd', 'n', 'q', 'l', 'f', 'c', 'k', 'h', 'w', 'o', 'i', 'z', 'x', 'V'] && novo().r in ['v', 'p']
           && nome(novo().gn) && membro(novo().gid) && !('ban' in grupo(novo().gid)) && u in grupo(novo().gid).membros;
       }
     }
@@ -153,7 +153,7 @@ service cloud.firestore {
         allow read: if ok() && membro(g);
         allow create, update: if ok() && membro(g) && !('ban' in grupo(g)) && novo().por == eu() && (resource == null || velho().por == eu())
           && novo().keys().hasOnly(['i', 'g', 'v', 'p', 'por']) && novo().i is number
-          && novo().g in ['p', 'm', 'u', 'r', 'y', 'e', 's', 'b', 'j', 'a', 't', 'd', 'n', 'q', 'l', 'f', 'c', 'k', 'h', 'w', 'o', 'i', 'z', 'x'] && lado(novo().v) && lado(novo().p);
+          && novo().g in ['p', 'm', 'u', 'r', 'y', 'e', 's', 'b', 'j', 'a', 't', 'd', 'n', 'q', 'l', 'f', 'c', 'k', 'h', 'w', 'o', 'i', 'z', 'x', 'V'] && lado(novo().v) && lado(novo().p);
         allow delete: if ok() && (resource == null || velho().por == eu() || grupo(g).dono == eu());
       }
     }
