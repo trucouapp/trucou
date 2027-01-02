@@ -448,8 +448,9 @@ const FORTESX={q:[['s','A','ldir','Língua para a direita'],['b','A','lesq','Lí
 const manilha=()=>S.vira&&CIC().includes(S.vira)?CIC()[(CIC().indexOf(S.vira)+1)%CIC().length]:'';
 // Dicas do placar: a força das cartas, as manilhas e os sinais. O padrão é ligado; quem desliga fica com o placar limpo.
 const comDica=()=>guardado('trucou-dica')!=='0',semDica=()=>'';
-// A lâmpada fica no alto, ao lado do idioma, somente nos jogos em que há o que mostrar.
-function lampada(){const b=$('#lpd'),on=comDica();b.hidden=!!hist||MU();b.innerHTML=LAMPADA(on);b.classList.toggle('off',!on);b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',T('Dicas'))}
+// O olho fica no alto, ao lado do idioma: aberto mostra mais coisa, cortado mostra menos. Aparece somente nos jogos em que há o que mostrar.
+const OLHO=on=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12q4-6.500 10-6.500T22 12q-4 6.500-10 6.500T2 12z"/><circle cx="12" cy="12" r="3"/>${on?'':'<path class="co" d="M4 20.500L20 3.500"/><path d="M4 20.500L20 3.500"/>'}</svg>`;
+function lampada(){const b=$('#lpd'),on=comDica();b.hidden=!!hist||MU();b.innerHTML=OLHO(on);b.classList.toggle('off',!on);b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',T('Mostrar a força e as manilhas'))}
 const forca=()=>`<div class="fo"><span role="img" aria-label="${T('mais forte')}">+</span><div>${T('Força')}<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 7L14 0v14zM12 5h188v4H12z" fill="var(--at)"/></svg></div><span role="img" aria-label="${T('mais fraca')}">−</span></div>`;
 // Mão no escuro: os bichinhos ficam vendados, porque ninguém pode ver as cartas. A venda acompanha o rosto que está inclinado ou menor.
 const L6='stroke="#2a1c10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"';
@@ -1655,9 +1656,9 @@ function forcasT(){const{P,R}=PR,H=P.H,g=S.g,o={man:[],esp:[],com:[]};
  if(ehT()){if(H.esc)return o;const m=new Map;for(const c of MOTOR.baralho(R)){if(H.vira&&c.v===H.vira.v&&c.n===H.vira.n)continue;const f=MOTOR.forca(R,H,c);(m.get(f)||m.set(f,[]).get(f)).push(c)}for(const[f,c]of[...m].sort((a,b)=>b[0]-a[0]))(f<20?o.com:!R.es||MOTOR.peca(R,H,c[0])?o.man:o.esp).push(f<20?{v:c[0].v}:c[0])}
  else if(g==='f'){o.man=['c','h','s','d'].map(n=>({v:H.man,n}));o.com=[...'32AKJQ7654'].filter(v=>v!==H.man).map(v=>({v}))}
  else if(/[sbhw]/.test(g))o.com=(/[sb]/.test(g)?[...'A7KJQ65432']:['A','K','Q','J','10',...'98765432']).map(v=>({v}));return o}
-// Com a dica desligada, a mesa mostra somente o vira. A tabela continua no botão de interrogação, para quem quiser consultar.
-const ordemF=()=>{if(!PR.d)return'';const{esp,com}=forcasT();return com.length?`<div class="fz2" role="group" aria-label="${T('Da mais forte para a mais fraca')}"><em aria-hidden="true">+</em><div>${esp.map(c=>chT(c,'e')).join('')}${com.map(c=>chT(c)).join('')}</div><em aria-hidden="true">−</em></div>`:''};
-const placaM=()=>{if(!PR.d)return'';const{man}=forcasT();return man.length?`<div class="pm4" role="group" aria-label="${T(PR.R.es?'Peças':'Manilhas')}: ${man.map(nomeC).join(', ')}"><small>${T(PR.R.es?'Peças':'Manilhas')}</small><div>${man.map(c=>chT(c,'e')).join('')}</div></div>`:''};
+// A ordem e as manilhas ficam sempre na mesa. A lâmpada controla a dica da jogada e o nome da manilha na carta.
+const ordemF=()=>{const{esp,com}=forcasT();return com.length?`<div class="fz2" role="group" aria-label="${T('Da mais forte para a mais fraca')}"><em aria-hidden="true">+</em><div>${esp.map(c=>chT(c,'e')).join('')}${com.map(c=>chT(c)).join('')}</div><em aria-hidden="true">−</em></div>`:''};
+const placaM=()=>{const{man}=forcasT();return man.length?`<div class="pm4" role="group" aria-label="${T(PR.R.es?'Peças':'Manilhas')}: ${man.map(nomeC).join(', ')}"><small>${T(PR.R.es?'Peças':'Manilhas')}</small><div>${man.map(c=>chT(c,'e')).join('')}</div></div>`:''};
 // O que fica no meio da mesa, conforme o jogo.
 function meioT(){const{P,R,N}=PR,H=P.H,g=S.g,em=(x,y,h,k='',r=0)=>`<div class="ps ${k}" style="left:${x}%;top:${y}%"><div style="transform:rotate(${r}deg)">${h}</div></div>`,[mx,my]=MT[N];
  const jog=(cs,win,mn)=>CA[N].map(([x,y],q)=>{const c=cs[q];if(!c)return'';const k=win==null?'':win===-1?'em':win.includes(q)?'ga':'pe';return em(x,y,`<div data-cj="${q}">${c.c?costas(k,`role="img" aria-label="${T('Carta coberta')}"`):cara(c,k+(PR.d&&mn(c)?' mn':''),`role="img" aria-label="${nomeP(q)}: ${nomeC(c)}"`)}</div>`,'cj'+(k==='ga'?' gz':''))}).join('');
