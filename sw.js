@@ -1,5 +1,5 @@
 /* Trucou! uso sem internet. A versão muda sozinha a cada montagem. */
-const VERSAO='trucou-53aeb47d19';
+const VERSAO='trucou-328a2ecfd9';
 const ARQUIVOS=[
  "./",
  "./app.js",
@@ -16,6 +16,7 @@ const ARQUIVOS=[
  "./privacidade.html",
  "./style.css",
  "./textos.js",
+ "./vip.html",
  "./vozes.js"
 ];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSAO).then(c=>c.addAll(ARQUIVOS.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
